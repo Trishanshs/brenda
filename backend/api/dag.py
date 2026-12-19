@@ -233,11 +233,10 @@ def list_dag_registry(rt: BrendaRuntime = Depends(get_runtime)) -> dict:
         cron_node = next((n for n in (graph.get("nodes") or []) if n.get("type") == "trigger_cron"), None)
         next_run = None
         missed_policy = None
-        needs_config = False
+        needs_config = _workflow_needs_configuration(graph)
         if cron_node:
             cp = cron_node.get("params") or {}
             missed_policy = str(cp.get("missed_run_policy") or "skip")
-            needs_config = _workflow_needs_configuration(graph)
             if cp.get("cron") and not needs_config:
                 try:
                     from core.cron_utils import next_cron_run
