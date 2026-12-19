@@ -149,9 +149,11 @@ def _build_generate_system_prompt() -> str:
     catalog_lines = []
     for n in DAG_NODE_CATALOG:
         dp = dict(n["default_params"])
-        # Strip literal sample URLs so the LLM emits {{ url }} instead of hardcoding them
+        # Strip literal sample URLs and sample views so the LLM emits placeholders instead of hardcoding them
         if n["type"] in ("web_fetch", "brain_ingest_url", "http_request") and "url" in dp:
             dp["url"] = "{{ url }}"
+        if n["type"] == "ledger_query" and "sql" in dp:
+            dp["sql"] = "SELECT * FROM Tasks LIMIT 10"
         catalog_lines.append(f'- "{n["type"]}" ({n["label"]}, {n["category"]}): default_params={json.dumps(dp)}')
     return (
         "You are a DAG workflow architect. Build a workflow using ONLY the node types below.\n"
@@ -514,6 +516,17 @@ def generate_dag(req: GenerateDAGRequest, rt: BrendaRuntime = Depends(get_runtim
             "refused": True,
             "reason": "Unsafe request refused: Brenda cannot build agents that hack networks, steal credentials/logins, or permanently delete disk files.",
         }
+    # 1b. Build-time capability honesty: tell user BEFORE calling the LLM if no node can do it
+    from core.dag_executor import check_request_capability, sanitize_generated_graph
+
+    cap_gap = check_request_capability(prompt_text)
+    if cap_gap:
+        return {
+            "cannot_do": True,
+            "capability": cap_gap["capability"],
+            "message": cap_gap["message"],
+            "reason": cap_gap["message"],
+        }
     # 2. Ambiguity gate: return ONE quick clarifying question for vague requests
     if len(prompt_text.split()) <= 7 and not _CONCRETE_CAP_RE.search(prompt_text):
         return {
@@ -541,13 +554,18 @@ def generate_dag(req: GenerateDAGRequest, rt: BrendaRuntime = Depends(get_runtim
         try:
             parsed = _extract_json_object(raw)
             graph = _validate_and_layout_graph(parsed.get("graph", parsed))
-            from core.dag_executor import sanitize_generated_graph
-
-            graph, notices = sanitize_generated_graph(graph, prompt=prompt_text)
+            graph, notices, changes = sanitize_generated_graph(graph, prompt=prompt_text, return_changes=True)
             graph = _validate_and_layout_graph(graph)
             name = str(parsed.get("name") or "Generated Workflow").strip()[:150] or "Generated Workflow"
             description = str(parsed.get("description") or req.prompt.strip()).strip()[:300]
-            return {"name": name, "description": description, "graph": graph, "notices": notices, "attempts": attempt + 1}
+            return {
+                "name": name,
+                "description": description,
+                "graph": graph,
+                "notices": notices,
+                "sanitizer_changes": changes,
+                "attempts": attempt + 1,
+            }
         except (ValueError, json.JSONDecodeError) as e:
             last_err = e
             if attempt == 0:

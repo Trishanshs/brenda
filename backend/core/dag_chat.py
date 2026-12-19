@@ -195,9 +195,19 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
     from core.dag_executor import (
         DAG_NODE_CATALOG,
         DAGExecutor,
+        check_request_capability,
         get_workflow_safety_tier,
         sanitize_generated_graph,
     )
+
+    cap_gap = check_request_capability(prompt)
+    if cap_gap:
+        return {
+            "role": "assistant",
+            "kind": "cannot_do",
+            "capability": cap_gap["capability"],
+            "reply": cap_gap["message"],
+        }
 
     messages = [
         {"role": "system", "content": _build_generate_system_prompt()},
@@ -211,7 +221,7 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
     except Exception as e:
         return {"role": "assistant", "reply": f"Could not generate draft agent: {e}", "kind": "error"}
 
-    graph, notices = sanitize_generated_graph(graph, prompt=prompt)
+    graph, notices, changes = sanitize_generated_graph(graph, prompt=prompt, return_changes=True)
     nodes = graph.get("nodes") or []
     safety_tier = get_workflow_safety_tier(graph)
     allowed = {n["type"] for n in DAG_NODE_CATALOG}
@@ -220,6 +230,7 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
         validation["warnings"] = list(validation.get("warnings") or []) + notices
     name = str(parsed.get("name") or "Draft Agent").strip()[:100]
     desc = str(parsed.get("description") or prompt.strip()).strip()[:240]
+    changes_md = ("\nChanges made: " + "; ".join(changes)) if changes else ""
     return {
         "role": "assistant",
         "kind": "dag_draft",
@@ -228,6 +239,7 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
             f"{desc}\n\n"
             f"Validation: `{'valid' if validation['valid'] else 'invalid'}`"
             + (f" · Warnings: {'; '.join(validation['warnings'])}" if validation.get("warnings") else "")
+            + changes_md
             + "\nReview it in Agent Maker and save when ready (not auto-saved)."
         ),
         "draft_agent": {
@@ -235,6 +247,7 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
             "description": desc,
             "graph": graph,
             "notices": notices,
+            "sanitizer_changes": changes,
             "validation": validation,
             "safety_tier": safety_tier,
             "saved": False,

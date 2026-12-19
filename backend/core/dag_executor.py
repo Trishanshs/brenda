@@ -234,12 +234,49 @@ def _remove_and_rewire(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
     return kept, edges_out
 
 
-def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[Dict[str, Any], List[str]]:
-    """Generic post-generation structural repairs + honest capability notices."""
+def check_request_capability(prompt: str) -> Optional[Dict[str, str]]:
+    """Build-time honesty: report capabilities no DAG node supports BEFORE calling the LLM."""
+    p = (prompt or "").lower()
+    if re.search(r"\b(remove|delete|dedup|deduplicate|purge|clean out)\b", p) and re.search(r"\b(ledger|rows?|table|contacts?|tasks?)\b", p):
+        return {
+            "capability": "ledger_delete",
+            "message": "I can't delete or deduplicate ledger rows yet — there is no delete node. Closest alternative: run a read-only query to list duplicate rows for manual cleanup.",
+        }
+    if re.search(r"\b(delete|remove|purge)\b", p) and re.search(r"\b(drafts?|docs?|documents?|files?)\b", p):
+        return {
+            "capability": "draft_delete",
+            "message": "I can't delete existing drafts yet — there is no draft_delete node. Closest alternative: list old drafts so you can review and remove them manually.",
+        }
+    if re.search(r"\b(mark|update|set all|toggle|complete all)\b", p) and re.search(r"\b(ledger|rows?|table|tasks?)\b", p):
+        return {
+            "capability": "ledger_update",
+            "message": "I can't update existing ledger rows yet — there is no update node. Closest alternative: query the matching rows so you can update them in Ledger.",
+        }
+    if re.search(r"\bemail\b", p) and re.search(r"\b(send|deliver|forward|mail)\b", p) and not re.search(r"\bsubject\b", p):
+        return {
+            "capability": "email_send",
+            "message": "I can't send emails yet — there is no email_send node. Closest alternative: save the email text as a draft for you to review and send.",
+        }
+    if re.search(r"\b(change|changes|changed|diff)\b", p) and re.search(r"\b(page|pages|site|url|urls|website)\b", p):
+        return {
+            "capability": "stateful_diff",
+            "message": "I can't detect page changes across runs yet because web_fetch does not store previous page snapshots. Closest alternative: fetch the pages on a schedule and notify you with the latest content.",
+        }
+    return None
+
+
+def sanitize_generated_graph(
+    graph: Dict[str, Any],
+    prompt: str = "",
+    *,
+    return_changes: bool = False,
+) -> Any:
+    """Generic post-generation structural repairs + honest capability notices + change log."""
     p_low = (prompt or "").lower()
     nodes = [dict(n) for n in (graph.get("nodes") or []) if isinstance(n, dict)]
     edges = [dict(e) for e in (graph.get("edges") or []) if isinstance(e, dict)]
     notices: List[str] = []
+    changes: List[str] = []
 
     # 1. Strip sample URL literals from web_fetch / brain_ingest_url / set_variable
     for n in nodes:
@@ -249,8 +286,10 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
             if isinstance(v, str) and _SAMPLE_LITERAL_RE.search(v):
                 if ntype in ("web_fetch", "brain_ingest_url", "http_request"):
                     params[k] = "{{ url }}"
+                    changes.append(f"Replaced sample URL literal in {ntype} node '{n.get('id')}' with '{{{{ url }}}}'.")
                 elif ntype == "set_variable":
                     params[k] = ""
+                    changes.append(f"Cleared sample URL literal in set_variable node '{n.get('id')}'.")
         n["params"] = params
 
     # 2. Drop parse_json nodes reading HTML/article text from web_fetch / multi_url_fetch
@@ -261,6 +300,9 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
             for n in nodes
             if n.get("type") == "parse_json" and any(f"node.{hid}." in str((n.get("params") or {}).get("raw") or "") for hid in html_ids)
         }
+        if bad_pj:
+            for bid in sorted(bad_pj):
+                changes.append(f"Removed parse_json node '{bid}' because web_fetch returns article text, not JSON.")
         nodes, edges = _remove_and_rewire(nodes, edges, bad_pj)
 
     # 3. Drop unused set_variable nodes whose key is never referenced elsewhere
@@ -269,11 +311,12 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
         if n.get("type") != "set_variable":
             continue
         key = str((n.get("params") or {}).get("key") or "").strip()
+        nid_s = str(n.get("id") or "")
         if not key:
-            drop_sv.add(str(n.get("id") or ""))
+            drop_sv.add(nid_s)
+            changes.append(f"Removed empty set_variable node '{nid_s}'.")
             continue
         others = json.dumps([o.get("params") or {} for o in nodes if o.get("id") != n.get("id")])
-        nid_s = str(n.get("id") or "")
         if (
             f"{{{{ {key} }}}}" not in others
             and f"{{{{{key}}}}}" not in others
@@ -281,11 +324,15 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
             and f"node.{nid_s}." not in others
         ):
             drop_sv.add(nid_s)
+            changes.append(f"Removed unused set_variable node '{nid_s}' ('{key}' is never referenced).")
     nodes, edges = _remove_and_rewire(nodes, edges, drop_sv)
 
     # 4. Posting an existing draft never creates a new draft
     if any(n.get("type") == "draft_read" for n in nodes) and any(n.get("type") == "http_request" for n in nodes):
         dc_ids = {str(n.get("id") or "") for n in nodes if n.get("type") == "draft_create"}
+        if dc_ids:
+            for did in sorted(dc_ids):
+                changes.append(f"Removed draft_create node '{did}' because posting an existing draft should not create a new one.")
         nodes, edges = _remove_and_rewire(nodes, edges, dc_ids)
 
     # 5. Capability checks (honest notices; never fake delete/update with ledger_add_row)
@@ -295,11 +342,17 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
         verb = "delete/deduplicate" if asks_delete else "update"
         notices.append(f"Capability gap: Brenda does not have a ledger {verb} node yet. Showing read-only query instead of adding rows.")
         add_ids = {str(n.get("id") or "") for n in nodes if n.get("type") == "ledger_add_row"}
+        if add_ids:
+            for aid in sorted(add_ids):
+                changes.append(f"Removed ledger_add_row node '{aid}' because request asks to {verb}, not add rows.")
         nodes, edges = _remove_and_rewire(nodes, edges, add_ids)
 
     if re.search(r"\bemail\b", p_low) and re.search(r"\bsend\b", p_low) and not any(n.get("type") == "email_send" for n in nodes):
         notices.append("Capability gap: No email_send node is available yet. Save a draft or add an http_request webhook after a human gate.")
         fake_ingest = {str(n.get("id") or "") for n in nodes if n.get("type") in ("brain_ingest_url", "web_fetch") and "{{ url }}" in json.dumps(n.get("params") or {}) and "url" not in p_low and "http" not in p_low}
+        if fake_ingest:
+            for fid in sorted(fake_ingest):
+                changes.append(f"Removed unrelated URL node '{fid}' from email request.")
         nodes, edges = _remove_and_rewire(nodes, edges, fake_ingest)
 
     if re.search(r"\b(change|changes|changed|diff)\b", p_low) and any(n.get("type") in ("web_fetch", "multi_url_fetch") for n in nodes):
@@ -315,6 +368,7 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
         nodes.append({"id": nid_new, "type": "notify", "x": 60 + 260 * len(nodes), "y": 120, "params": {"title": "Scheduled Alert", "message": src_ref}})
         if last_id:
             edges.append({"source": last_id, "target": nid_new})
+        changes.append(f"Added notify node '{nid_new}' because scheduled alert requests should send a notification.")
 
     # 7. Gate placement: NO gates on read-only graphs; exactly ONE gate right before first write/external-effect node
     def _is_write(n: Dict[str, Any]) -> bool:
@@ -326,6 +380,9 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
         return False
 
     gate_ids = {str(n.get("id") or "") for n in nodes if n.get("type") == "human_gate"}
+    if gate_ids:
+        for gid_old in sorted(gate_ids):
+            changes.append(f"Removed human_gate node '{gid_old}' to normalize gate placement.")
     nodes, edges = _remove_and_rewire(nodes, edges, gate_ids)
 
     first_write = next((n for n in nodes if _is_write(n)), None)
@@ -341,11 +398,14 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
         if not rewired and nodes and str(nodes[0]["id"]) != gid and str(nodes[0]["id"]) != fw_id:
             edges.append({"source": str(nodes[0]["id"]), "target": gid})
         edges.append({"source": gid, "target": fw_id})
+        changes.append(f"Placed human_gate node '{gid}' immediately before write node '{fw_id}' ({first_write.get('type')}).")
 
     # Sort edges & preserve top-level metadata
     out_graph = dict(graph)
     out_graph["nodes"] = nodes
     out_graph["edges"] = edges
+    if return_changes:
+        return out_graph, notices, changes
     return out_graph, notices
 
 
@@ -1379,7 +1439,7 @@ class DAGExecutor:
             skipped: List[Dict[str, str]] = []
             for u in url_list:
                 try:
-                    art = fetch_public_article(u, max_chars=max_chars, min_chars=min_chars)
+                    art = fetch_public_article(u, max_chars=max_chars, min_chars=min_chars, allowed_hosts=allowed_local_hosts)
                     items.append({"url": art["url"], "title": art["title"], "text": art["text"], "raw_chars": art["raw_chars"]})
                 except ValueError as e:
                     msg = str(e)

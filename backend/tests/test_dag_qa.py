@@ -1090,6 +1090,35 @@ def test_remove_and_rewire_updates_node_refs_and_keeps_used_set_variable() -> No
     assert DAGExecutor.validate_graph(clean_sv)["valid"] is True
 
 
+def test_build_time_capability_honesty_and_sanitizer_changes() -> None:
+    from core.dag_executor import check_request_capability, sanitize_generated_graph
+
+    assert check_request_capability("Remove duplicate rows from my Contacts ledger table")["capability"] == "ledger_delete"
+    assert check_request_capability("Mark all tasks in my Tasks ledger as done")["capability"] == "ledger_update"
+    assert check_request_capability("Send my summary draft to my email every morning")["capability"] == "email_send"
+    assert check_request_capability("Check three URLs daily and notify me if any page changes")["capability"] == "stateful_diff"
+    assert check_request_capability("Delete all drafts older than a month")["capability"] == "draft_delete"
+    # Legit requests MUST pass
+    assert check_request_capability("Turn my pasted notes into a LinkedIn post and an email subject line") is None
+    assert check_request_capability("Search my Brain for pricing and give me a bullet summary") is None
+
+    g = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "web_fetch", "params": {"url": "https://httpbin.org/get"}},
+            {"id": "3", "type": "parse_json", "params": {"raw": "{{ node.2.text }}"}},
+            {"id": "4", "type": "human_gate", "params": {"prompt": "ok?"}},
+            {"id": "5", "type": "llm_generate", "params": {"prompt": "Sum {{ node.3.text }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}, {"source": "3", "target": "4"}, {"source": "4", "target": "5"}],
+    }
+    clean, _, changes = sanitize_generated_graph(g, "Take a URL and summarize", return_changes=True)
+    assert any("parse_json" in c for c in changes)
+    assert any("sample URL literal" in c for c in changes)
+    assert any("human_gate" in c for c in changes)
+    assert DAGExecutor.validate_graph(clean)["valid"] is True
+
+
 def test_http_request_sends_idempotency_key_header(db: SovereignDB) -> None:
     import threading
     from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -1098,11 +1127,16 @@ def test_http_request_sends_idempotency_key_header(db: SovereignDB) -> None:
 
     class _H(BaseHTTPRequestHandler):
         def do_POST(self):
+            n = int(self.headers.get("Content-Length") or "0")
+            if n:
+                self.rfile.read(n)
             got_headers.append(self.headers.get("Idempotency-Key"))
+            body = b'{"ok":true}'
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(b'{"ok":true}')
+            self.wfile.write(body)
 
         def log_message(self, *a):
             pass
