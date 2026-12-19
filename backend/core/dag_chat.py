@@ -405,6 +405,11 @@ def _execute_dag_agent(
         preview = ""
         if btype == "ledger_add_row":
             raw_prev = bparams.get("rows_json") or bparams.get("row") or bparams.get("values") or ""
+            if isinstance(raw_prev, str) and "{{" in raw_prev:
+                try:
+                    raw_prev = rt.dag.resolve_template(raw_prev, st_b.get("node_results") or {}, st_b.get("inputs") or {}, strict=False)
+                except Exception:
+                    pass
             preview = str(raw_prev)[:160]
         elif btype == "draft_create":
             preview = str(bparams.get("title") or "")[:120]
