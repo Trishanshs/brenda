@@ -10,7 +10,7 @@ import re
 import sqlite3
 import time
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +99,6 @@ class SovereignLedgerMixin:
 
     @staticmethod
     def _slugify(name: str) -> str:
-        import re
         s = str(name).strip().lower()
         has_leading = s.startswith('_')
         slug = re.sub(r'[^a-zA-Z0-9_]+', '_', s).strip('_')
@@ -113,7 +112,6 @@ class SovereignLedgerMixin:
 
     @staticmethod
     def _col_slug(name: str, used_names: set) -> str:
-        import re
         slug = re.sub(r'[^a-zA-Z0-9]+', '_', str(name).strip().lower()).strip('_')
         if not slug:
             slug = "col"
@@ -820,7 +818,6 @@ Give a concise, data-driven answer."""
         Execute read-only SQL queries against SQLite views/tables using a read-only URI connection.
         Enforces LIMIT 500, rejects mutations, and returns execution metrics.
         """
-        import time
         start_time = time.time()
         
         clean_sql = sql.strip().rstrip(';').strip()
@@ -922,7 +919,6 @@ Rules:
         user_prompt = f"Question: {question}\nSQLite Query:"
         
         def _clean_sql_response(raw_resp: str) -> str:
-            import re
             cleaned = re.sub(r'```(?:sql)?', '', raw_resp, flags=re.IGNORECASE).strip('`\n\r ')
             lines = [l.strip() for l in cleaned.splitlines() if l.strip() and not l.strip().startswith('--')]
             return " ".join(lines)

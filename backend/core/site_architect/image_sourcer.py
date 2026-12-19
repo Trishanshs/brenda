@@ -22,7 +22,7 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -420,7 +420,6 @@ def source_images_for_content(
     client = PexelsClient(api_key=pexels_api_key)
     sections = content_matrix.get("sections", [])
     image_index = 0
-    all_credits = []
 
     for idx, section in enumerate(sections):
         layout = section.get("layout_type", "")

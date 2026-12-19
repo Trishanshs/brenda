@@ -7,7 +7,7 @@ using the Tier-2 Reasoner model (32k context, temperature 0.1).
 import json
 import logging
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger("LedgerArchitect")
 

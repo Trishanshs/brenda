@@ -14,11 +14,10 @@ regenerate the failing field or auto-fix it (e.g. contrast adjustment).
 from __future__ import annotations
 
 import re
-import math
 from typing import Any, Dict, List, Optional, Tuple
 from dataclasses import dataclass, field
 
-from icon_registry import get_icon_name, get_unique_icons, ICON_MAP
+from icon_registry import get_icon_name, get_unique_icons
 
 
 # ─────────────────────────────────────────────

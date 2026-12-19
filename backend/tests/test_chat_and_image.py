@@ -1,7 +1,6 @@
 """Tests for Brenda Chat Streaming, NL Router, Tool Registry, and Image Service."""
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 

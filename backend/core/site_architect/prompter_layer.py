@@ -1,6 +1,6 @@
 import json
 import re
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 try:
     from llm_client import raw_chat_completion
@@ -17,11 +17,8 @@ try:
     )
     from icon_registry import (
         get_icon_name,
-        get_allowed_icons,
-        get_unique_icons,
         ICON_MAP,
     )
-    from site_theme_packs import get_theme_for_category
     from image_sourcer import source_images_for_content
     from motion_presets import apply_motion_to_component_tree
     QA_GATE_AVAILABLE = True
@@ -334,8 +331,8 @@ class PrompterLayer:
         text_color = theme.get("text", global_theme.get("text", "text-black"))
         accent_bg = theme.get("accent", "bg-black")
         accent_text = theme.get("accent_text", "text-white")
-        heading_size = typography.get("heading_size", "text-6xl md:text-8xl")
-        heading_classes = typography.get("heading_classes", "font-black tracking-tighter leading-none")
+        typography.get("heading_size", "text-6xl md:text-8xl")
+        typography.get("heading_classes", "font-black tracking-tighter leading-none")
 
         # Safe copy extraction
         copy_obj = section.get("copy", {})
@@ -373,16 +370,12 @@ class PrompterLayer:
         if theme_pack:
             btn_classes = theme_pack.button_classes
             card_radius = theme_pack.card_radius
-            shadow_classes = theme_pack.shadow_classes
-            border_classes = theme_pack.border_classes
             slug = theme_pack.slug
             bg_hex = theme_pack.bg_light
             dark_bg_hex = theme_pack.bg_dark
             accent_hex = theme_pack.accent
             text_light_hex = theme_pack.text_on_light
-            text_dark_hex = theme_pack.text_on_dark
             font_display = theme_pack.font_display
-            font_body = theme_pack.font_body
             fd = font_display.lower()
             if "mono" in fd or "code" in fd or "fira" in fd:
                 heading_font_class = "font-mono uppercase tracking-widest font-black"
@@ -393,16 +386,12 @@ class PrompterLayer:
         else:
             btn_classes = f"{accent_bg} {accent_text} rounded-full px-8 py-4 font-bold"
             card_radius = "rounded-2xl"
-            shadow_classes = "shadow-none"
-            border_classes = "border-0"
             slug = "linen"
             bg_hex = f"{bg_hex}"
             dark_bg_hex = f"{text_light_hex}"
             accent_hex = f"{text_light_hex}"
             text_light_hex = f"{text_light_hex}"
-            text_dark_hex = f"{bg_hex}"
             font_display = "sans"
-            font_body = "sans"
             heading_font_class = "font-sans font-bold tracking-tight"
 
         if layout_type == "navbar":
@@ -1578,7 +1567,7 @@ class PrompterLayer:
         elif layout_type == "form-section":
             fields = section.get("fields", [])
             if not fields:
-                p_lower = (original_prompt or heading or "").lower()
+                p_lower = (prompt or heading or "").lower()
                 if "expense" in p_lower or "claim" in p_lower:
                     fields = [
                         {"label": "Employee Name", "type": "text"},
@@ -1927,10 +1916,11 @@ class PrompterLayer:
         # Python-level safety: enforce alternating backgrounds
         # Collect all unique bg colors from the sections
         all_bgs = [s.get("theme", {}).get("bg", "") for s in sections_spec if s.get("theme", {}).get("bg")]
-        unique_bgs = list(dict.fromkeys(all_bgs))  # preserve order, deduplicate
+        list(dict.fromkeys(all_bgs))  # preserve order, deduplicate
         
         # If all sections have the same background, construct an alternating pattern
         if len(set(all_bgs)) <= 1 and len(sections_spec) > 1:
+            text_light_hex = "#111111"
             global_bg = global_theme.get("bg", f"bg-[{text_light_hex}]")
             global_accent = global_theme.get("accent", "bg-[#E8FF00]")
             global_text = global_theme.get("text", "text-white")

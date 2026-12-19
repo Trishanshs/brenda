@@ -202,7 +202,7 @@ def apply_motion_to_component_tree(
     enhanced_children = []
 
     for section in children:
-        section_id = section.get("id", "")
+        section.get("id", "")
         # Infer layout type from section ID or props
         layout_type = _infer_layout_type(section)
         preset = get_preset_for_section(layout_type)

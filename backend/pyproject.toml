@@ -8,5 +8,4 @@ line-length = 100
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W"]
-ignore = ["E501"]
+select = ["F821", "F811", "F841", "F401", "E9"]

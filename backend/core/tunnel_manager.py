@@ -1,7 +1,6 @@
 import subprocess
 import time
 import os
-import sys
 import logging
 import platform
 import tarfile

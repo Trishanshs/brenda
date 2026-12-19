@@ -3,12 +3,11 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
-from core.chat_parser import ParsedMention, ROUTER_JSON_SCHEMA, route_nl_intent, validate_tool_args
+from core.chat_parser import ROUTER_JSON_SCHEMA, route_nl_intent, validate_tool_args
 from core.tool_registry import tool_registry
 from main import create_app
 from runtime import build_runtime, reset_runtime
