@@ -395,14 +395,41 @@ def _execute_dag_agent(
             None,
         )
         blocked_run_id = blocked_cp["run_id"] if blocked_cp else ""
+        st_b = (blocked_cp or {}).get("state") or {}
+        failed_nid = str(st_b.get("failed_at_node") or "")
+        node_map = {str(n.get("id") or ""): n for n in ((wf.get("graph") or {}).get("nodes") or []) if isinstance(n, dict)}
+        bnode = node_map.get(failed_nid) or {}
+        btype = str(bnode.get("type") or "")
+        bparams = bnode.get("params") or {}
+        target_table = str(bparams.get("table_name") or "") if btype == "ledger_add_row" else ""
+        preview = ""
+        if btype == "ledger_add_row":
+            raw_prev = bparams.get("rows_json") or bparams.get("row") or bparams.get("values") or ""
+            preview = str(raw_prev)[:160]
+        elif btype == "draft_create":
+            preview = str(bparams.get("title") or "")[:120]
+        reason_raw = initial_taint_reason or "untrusted_content"
+        reason_plain = (
+            "this text was pasted" if reason_raw == "user_pasted"
+            else "this content came from an external source"
+        )
+        summary_msg = (
+            f"I paused before saving because {reason_plain}. This will add to {target_table}: {preview or '(new row)'}"
+            if target_table
+            else f"I paused before saving because {reason_plain}."
+        )
         return {
             "role": "assistant",
-            "reply": f"`@dag-{wf_slug}` paused for safety: {err_str}",
+            "reply": summary_msg,
             "kind": "taint_blocked",
             "taint_block": {
                 "run_id": blocked_run_id,
                 "handle": f"@dag-{wf_slug}",
-                "reason": initial_taint_reason or "untrusted_content",
+                "reason": reason_raw,
+                "summary": summary_msg,
+                "node_type": btype,
+                "target_table": target_table,
+                "preview": preview,
                 "error": err_str,
             },
         }

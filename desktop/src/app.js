@@ -2215,14 +2215,44 @@ async function sendChat(overrideMsg = null) {
               const tCard = document.createElement("div");
               tCard.className = "taint-block-card";
               tCard.style.cssText = "margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(245,158,11,0.5);background:rgba(245,158,11,0.1);font-size:0.82rem;";
-              tCard.innerHTML = `<strong>Paused for safety — untrusted content</strong><div style="opacity:0.85;margin-top:4px;">Reason: <code>${tb.reason}</code></div>`;
+              const plainSummary = tb.summary || (
+                tb.target_table
+                  ? `I paused before saving because ${tb.reason === "user_pasted" ? "this text was pasted" : "this content is untrusted"}. This will add to ${tb.target_table}: ${tb.preview || "(new row)"}`
+                  : `I paused before saving because ${tb.reason === "user_pasted" ? "this text was pasted" : "this content is untrusted"}.`
+              );
+              const msgDiv = document.createElement("div");
+              msgDiv.textContent = plainSummary;
+              tCard.appendChild(msgDiv);
+              const details = document.createElement("details");
+              details.style.cssText = "margin-top:6px;font-size:0.72rem;opacity:0.78;";
+              const detSum = document.createElement("summary");
+              detSum.textContent = "Technical details";
+              detSum.style.cursor = "pointer";
+              const detBody = document.createElement("div");
+              detBody.style.marginTop = "3px";
+              detBody.textContent = `reason=${tb.reason || "untrusted"} · run=${tb.run_id || "-"} · node=${tb.node_type || "-"}`;
+              details.append(detSum, detBody);
+              tCard.appendChild(details);
               if (tb.run_id) {
+                const btnRow = document.createElement("div");
+                btnRow.style.cssText = "display:flex;gap:8px;margin-top:8px;";
                 const approveBtn = document.createElement("button");
                 approveBtn.type = "button";
-                approveBtn.textContent = "Approve Write";
-                approveBtn.style.cssText = "margin-top:8px;padding:5px 11px;border-radius:6px;border:none;background:#d97706;color:#fff;font-weight:600;cursor:pointer;";
+                approveBtn.textContent = "Approve";
+                approveBtn.style.cssText = "padding:5px 12px;border-radius:6px;border:none;background:#d97706;color:#fff;font-weight:600;cursor:pointer;";
+                const rejectBtn = document.createElement("button");
+                rejectBtn.type = "button";
+                rejectBtn.textContent = "Reject";
+                rejectBtn.style.cssText = "padding:5px 12px;border-radius:6px;border:1px solid rgba(128,128,128,0.45);background:transparent;color:inherit;font-weight:600;cursor:pointer;";
+                rejectBtn.onclick = () => {
+                  approveBtn.disabled = true;
+                  rejectBtn.disabled = true;
+                  tCard.style.cssText = "margin:6px 0;padding:5px 9px;border-radius:6px;border:1px solid rgba(128,128,128,0.35);background:rgba(128,128,128,0.08);font-size:0.76rem;display:inline-block;";
+                  tCard.textContent = "Rejected — nothing was saved.";
+                };
                 approveBtn.onclick = async () => {
                   approveBtn.disabled = true;
+                  rejectBtn.disabled = true;
                   approveBtn.textContent = "Approving…";
                   try {
                     const r = await api("/api/chat", {
@@ -2247,17 +2277,31 @@ async function sendChat(overrideMsg = null) {
                         return `<div><span>${icon}</span> <strong>#${id}</strong> ${st.node_type} <em style="opacity:0.75;">${st.status}</em>${ms}</div>`;
                       }).join("");
                     }
-                    tCard.style.cssText = "margin:6px 0;padding:4px 8px;border-radius:6px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.08);font-size:0.74rem;display:inline-block;";
+                    tCard.style.cssText = "margin:6px 0;padding:5px 9px;border-radius:6px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.08);font-size:0.76rem;display:inline-flex;gap:8px;align-items:center;";
                     tCard.textContent = "Approved";
+                    if (tb.target_table) {
+                      const tblLink = document.createElement("a");
+                      tblLink.href = "#";
+                      tblLink.textContent = `Open ${tb.target_table}`;
+                      tblLink.style.cssText = "color:#059669;text-decoration:underline;font-weight:600;";
+                      tblLink.onclick = (ev) => {
+                        ev.preventDefault();
+                        const tabBtn = document.querySelector('[data-tab="ledger"]');
+                        if (tabBtn) tabBtn.click();
+                      };
+                      tCard.appendChild(tblLink);
+                    }
                     approveBtn.disabled = true;
                     textEl.innerHTML = renderChatMarkdown(r.reply || "Completed.");
                     chatMsgsBox.scrollTop = chatMsgsBox.scrollHeight;
                   } catch (e) {
                     approveBtn.disabled = false;
+                    rejectBtn.disabled = false;
                     approveBtn.textContent = "Retry Approve";
                   }
                 };
-                tCard.appendChild(approveBtn);
+                btnRow.append(approveBtn, rejectBtn);
+                tCard.appendChild(btnRow);
               }
               assistantDiv.appendChild(tCard);
               chatMsgsBox.scrollTop = chatMsgsBox.scrollHeight;
