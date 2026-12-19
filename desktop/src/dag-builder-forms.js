@@ -410,7 +410,7 @@
     const host = _ensureFormsHost();
     if (!host || !node) return;
     if (node.type === "trigger_manual") _renderInputSchemaForm(host, node);
-    else if (node.type === "trigger_cron") _renderCronForm(host, node);
+    else if (node.type === "trigger_cron") { _renderCronForm(host, node); _renderInputSchemaForm(host, node); }
     else if (node.type === "if_branch") _renderIfBranchForm(host, node);
     else if (node.type === "http_request") _renderHttpRequestForm(host, node);
     else if (node.type === "llm_generate") _renderLlmForm(host, node);
