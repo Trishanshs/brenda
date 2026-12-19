@@ -1059,6 +1059,37 @@ def test_sanitize_generated_graph_semantic_rules() -> None:
     assert any("stored previous-page state" in msg for msg in notices_c)
 
 
+def test_remove_and_rewire_updates_node_refs_and_keeps_used_set_variable() -> None:
+    from core.dag_executor import sanitize_generated_graph
+
+    g = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "web_fetch", "params": {"url": "{{ url }}"}},
+            {"id": "3", "type": "human_gate", "params": {"prompt": "ok?"}},
+            {"id": "4", "type": "llm_generate", "params": {"prompt": "Sum {{ node.3.text }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}, {"source": "3", "target": "4"}],
+    }
+    clean, _ = sanitize_generated_graph(g, "Take a URL and tell me takeaways")
+    val = DAGExecutor.validate_graph(clean)
+    assert val["valid"] is True, val["errors"]
+    llm = next(n for n in clean["nodes"] if n["type"] == "llm_generate")
+    assert "{{ node.2.text }}" in llm["params"]["prompt"]
+
+    g_sv = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "set_variable", "params": {"key": "p", "value": "hi"}},
+            {"id": "3", "type": "format_text", "params": {"template": "{{ node.2.value }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}],
+    }
+    clean_sv, _ = sanitize_generated_graph(g_sv, "Rewrite a paragraph")
+    assert any(n["type"] == "set_variable" for n in clean_sv["nodes"])
+    assert DAGExecutor.validate_graph(clean_sv)["valid"] is True
+
+
 def test_http_request_sends_idempotency_key_header(db: SovereignDB) -> None:
     import threading
     from http.server import BaseHTTPRequestHandler, HTTPServer

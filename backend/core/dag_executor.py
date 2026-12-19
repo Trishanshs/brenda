@@ -211,15 +211,27 @@ def _remove_and_rewire(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
     if not drop_ids:
         return nodes, edges
     edges_out = list(edges)
+    rewire_map: Dict[str, str] = {}
     for did in drop_ids:
-        srcs = [e.get("source") for e in edges_out if str(e.get("target") or "") == did]
-        tgts = [e.get("target") for e in edges_out if str(e.get("source") or "") == did]
+        srcs = [str(e.get("source") or "") for e in edges_out if str(e.get("target") or "") == did and str(e.get("source") or "")]
+        tgts = [str(e.get("target") or "") for e in edges_out if str(e.get("source") or "") == did and str(e.get("target") or "")]
+        if srcs:
+            rewire_map[did] = srcs[0]
         edges_out = [e for e in edges_out if str(e.get("source") or "") != did and str(e.get("target") or "") != did]
         for s in srcs:
             for t in tgts:
-                if s and t and s != t and not any(str(x.get("source")) == str(s) and str(x.get("target")) == str(t) for x in edges_out):
+                if s and t and s != t and not any(str(x.get("source")) == s and str(x.get("target")) == t for x in edges_out):
                     edges_out.append({"source": s, "target": t})
-    return [n for n in nodes if str(n.get("id") or "") not in drop_ids], edges_out
+    kept = [n for n in nodes if str(n.get("id") or "") not in drop_ids]
+    if rewire_map:
+        for n in kept:
+            raw_p = json.dumps(n.get("params") or {})
+            for old_id, new_id in rewire_map.items():
+                while new_id in rewire_map and rewire_map[new_id] != new_id:
+                    new_id = rewire_map[new_id]
+                raw_p = re.sub(rf"\bnode\.{re.escape(old_id)}\.", f"node.{new_id}.", raw_p)
+            n["params"] = json.loads(raw_p)
+    return kept, edges_out
 
 
 def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[Dict[str, Any], List[str]]:
@@ -261,8 +273,14 @@ def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[D
             drop_sv.add(str(n.get("id") or ""))
             continue
         others = json.dumps([o.get("params") or {} for o in nodes if o.get("id") != n.get("id")])
-        if f"{{{{ {key} }}}}" not in others and f"{{{{{key}}}}}" not in others and f"{{{key}}}" not in others:
-            drop_sv.add(str(n.get("id") or ""))
+        nid_s = str(n.get("id") or "")
+        if (
+            f"{{{{ {key} }}}}" not in others
+            and f"{{{{{key}}}}}" not in others
+            and f"{{{key}}}" not in others
+            and f"node.{nid_s}." not in others
+        ):
+            drop_sv.add(nid_s)
     nodes, edges = _remove_and_rewire(nodes, edges, drop_sv)
 
     # 4. Posting an existing draft never creates a new draft
