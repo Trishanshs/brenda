@@ -174,18 +174,7 @@ def draft_create_doc(request: DraftCreateRequest, rt: BrendaRuntime = Depends(ge
 def draft_get_doc(doc_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
     doc = rt.db.get_doc(doc_id)
     if not doc:
-        # Seamless fallback for DAG/legacy drafts stored in _system_drafts
-        legacy = rt.db.get_draft(doc_id)
-        if not legacy:
-            raise HTTPException(status_code=404, detail="Document not found")
-        doc = {
-            "id": legacy["id"],
-            "title": legacy.get("title", "Untitled"),
-            "content_json": rt.db.markdown_to_tiptap(legacy.get("content") or ""),
-            "tags": legacy.get("tags") or [],
-            "updated_at": legacy.get("updated_at"),
-            "created_at": legacy.get("created_at"),
-        }
+        raise HTTPException(status_code=404, detail="Document not found")
     return {"status": "success", "doc": doc}
 
 

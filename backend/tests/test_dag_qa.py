@@ -224,7 +224,8 @@ def test_draft_create_dedupe_updates_existing(db: SovereignDB) -> None:
     assert r1["node_results"]["1"]["deduped"] is False
     assert r2["node_results"]["1"]["deduped"] is True
     assert r1["node_results"]["1"]["id"] == r2["node_results"]["1"]["id"]
-    assert db.get_draft(r1["node_results"]["1"]["id"])["content"] == "v2"
+    doc = db.get_doc(r1["node_results"]["1"]["id"])
+    assert doc is not None and "v2" in json.dumps(doc["content_json"])
 
 
 # ── P4: Chat parser ─────────────────────────────────────────────────────────
@@ -372,13 +373,13 @@ def test_safe_draft_dedupe_versions_when_user_edited(db: SovereignDB) -> None:
     assert r2["node_results"]["1"]["id"] == did
     assert r2["node_results"]["1"]["action"] == "updated"
 
-    # User edits draft manually -> next DAG run creates (v2) instead of overwriting
-    db.update_draft(did, content="USER EDITED CONTENT")
+    # User edits draft manually in Draft Editor -> next DAG run creates (v2) instead of overwriting
+    db.update_doc(did, content_json=db.markdown_to_tiptap("USER EDITED CONTENT"), increment_revision=True)
     r3 = ex.execute({"nodes": [{"id": "1", "type": "draft_create", "params": {"title": "Vinod: Note", "content": "v3"}}], "edges": []})
     assert r3["node_results"]["1"]["id"] != did
     assert r3["node_results"]["1"]["action"] == "versioned_new"
     assert "(v2)" in r3["node_results"]["1"]["title"]
-    assert db.get_draft(did)["content"] == "USER EDITED CONTENT"
+    assert "USER EDITED CONTENT" in json.dumps(db.get_doc(did)["content_json"])
 
 
 def test_registry_unique_handles_and_filters_hidden() -> None:

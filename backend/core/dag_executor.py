@@ -1364,60 +1364,76 @@ class DAGExecutor:
             return {"response": text, "text": text, "model_tier": model_tier}
 
         if ntype == "draft_read":
-            doc_ref = str(params.get("doc_ref") or "")
-            doc = self.db.get_draft(doc_ref) if self.db else None
-            return {"found": bool(doc), "title": doc["title"] if doc else "", "text": doc["content"] if doc else ""}
+            doc_ref = str(params.get("doc_ref") or "").strip()
+            if not self.db:
+                return {"found": False, "title": "", "text": ""}
+            doc = self.db.get_doc(doc_ref)
+            if not doc:
+                match = next((d for d in self.db.list_docs() if (d.get("title") or "").strip().lower() == doc_ref.lower()), None)
+                doc = self.db.get_doc(match["id"]) if match else None
+            if not doc:
+                return {"found": False, "title": "", "text": ""}
+            content_json = doc.get("content_json") or {}
+            text_val = self.db.extract_text_from_tiptap(content_json) if hasattr(self.db, "extract_text_from_tiptap") else json.dumps(content_json)
+            return {"found": True, "id": doc["id"], "title": doc.get("title", ""), "text": text_val}
 
         if ntype == "draft_create":
             title = str(params.get("title") or "DAG Draft").strip()
             content = str(params.get("content") or "")
             dedupe = bool(params.get("dedupe", True))
-            content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
             if self.db:
-                dag_hashes = dict(self.db.get_setting("dag_draft_hashes", {}) or {})
+                content_json = self.db.markdown_to_tiptap(content)
+                dag_revs = dict(self.db.get_setting("dag_doc_revs", {}) or {})
+                all_docs = self.db.list_docs()
                 existing = None
                 if dedupe:
-                    for d in self.db.list_drafts():
+                    for d in all_docs:
                         if (d.get("title") or "").strip().lower() == title.lower() and "dag" in (d.get("tags") or []):
                             existing = d
                             break
                 if existing:
-                    existing_hash = hashlib.sha256((existing.get("content") or "").encode("utf-8")).hexdigest()
-                    last_dag_hash = dag_hashes.get(existing["id"])
-                    if last_dag_hash and existing_hash != last_dag_hash:
-                        # User edited the draft since the last DAG run — create a new version instead of overwriting!
-                        all_titles = {(d.get("title") or "").strip().lower() for d in self.db.list_drafts()}
+                    cur_rev = int(existing.get("revision") or 1)
+                    last_rev = dag_revs.get(existing["id"])
+                    if last_rev is not None and cur_rev != int(last_rev):
+                        # User edited this doc in the Draft Editor — create a new versioned copy!
+                        all_titles = {(d.get("title") or "").strip().lower() for d in all_docs}
                         v = 2
                         new_title = f"{title} (v{v})"
                         while new_title.lower() in all_titles:
                             v += 1
                             new_title = f"{title} (v{v})"
-                        doc = self.db.create_draft(title=new_title, content=content, tags=["dag"])
-                        dag_hashes[doc["id"]] = content_hash
-                        self.db.set_setting("dag_draft_hashes", dag_hashes)
+                        doc = self.db.create_doc(title=new_title, content_json=content_json)
+                        self.db.update_doc(doc["id"], tags=["dag"], increment_revision=False)
+                        dag_revs[doc["id"]] = int(doc.get("revision") or 1)
+                        self.db.set_setting("dag_doc_revs", dag_revs)
+                        doc["content"] = content
                         return {
                             "draft": doc,
-                            "id": doc.get("id", ""),
-                            "title": doc.get("title", new_title),
+                            "id": doc["id"],
+                            "title": new_title,
                             "deduped": False,
                             "action": "versioned_new",
                             "note": f"Existing draft '{title}' was edited by the user; created new version '{new_title}'.",
-                            "text": f"Existing draft was edited — created new version '{new_title}' ({doc.get('id', '')})",
+                            "text": f"Existing draft was edited — created new version '{new_title}' ({doc['id']})",
                         }
-                    doc = self.db.update_draft(existing["id"], title=title, content=content) or existing
-                    dag_hashes[doc["id"]] = content_hash
-                    self.db.set_setting("dag_draft_hashes", dag_hashes)
+                    self.db.update_doc(existing["id"], title=title, content_json=content_json, tags=["dag"], increment_revision=False)
+                    doc = self.db.get_doc(existing["id"]) or existing
+                    dag_revs[doc["id"]] = int(doc.get("revision") or cur_rev)
+                    self.db.set_setting("dag_doc_revs", dag_revs)
+                    doc["content"] = content
                     return {
                         "draft": doc,
-                        "id": doc.get("id", ""),
-                        "title": doc.get("title", title),
+                        "id": doc["id"],
+                        "title": title,
                         "deduped": True,
                         "action": "updated",
-                        "text": f"Updated unmodified Draft '{title}' ({doc.get('id', '')})",
+                        "text": f"Updated unmodified Draft '{title}' ({doc['id']})",
                     }
-                doc = self.db.create_draft(title=title, content=content, tags=["dag"])
-                dag_hashes[doc["id"]] = content_hash
-                self.db.set_setting("dag_draft_hashes", dag_hashes)
+                doc = self.db.create_doc(title=title, content_json=content_json)
+                self.db.update_doc(doc["id"], tags=["dag"], increment_revision=False)
+                dag_revs[doc["id"]] = int(doc.get("revision") or 1)
+                self.db.set_setting("dag_doc_revs", dag_revs)
+                doc["content"] = content
             else:
                 doc = {"id": "stub", "title": title}
             return {
