@@ -78,7 +78,7 @@ def _mock_httpx_response(status_code: int, text: str, url: str = "https://exampl
     ],
 )
 def test_web_fetch_clean_http_errors(status_code: int, expected_substr: str) -> None:
-    with patch("core.web_fetch.validate_public_url", side_effect=lambda u: u), patch(
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: u), patch(
         "core.web_fetch.httpx.Client", return_value=_mock_httpx_response(status_code, "<html>raw secret html</html>")
     ):
         with pytest.raises(ValueError) as exc:
@@ -89,7 +89,7 @@ def test_web_fetch_clean_http_errors(status_code: int, expected_substr: str) -> 
 
 def test_web_fetch_captcha_challenge_blocked() -> None:
     html = "<html><title>Just a moment...</title><body>cf-browser-verification enable javascript and cookies</body></html>"
-    with patch("core.web_fetch.validate_public_url", side_effect=lambda u: u), patch(
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: u), patch(
         "core.web_fetch.httpx.Client", return_value=_mock_httpx_response(200, html)
     ):
         with pytest.raises(ValueError, match="anti-bot/captcha"):
@@ -98,7 +98,7 @@ def test_web_fetch_captcha_challenge_blocked() -> None:
 
 def test_web_fetch_thin_content_errors_for_js_shell() -> None:
     html = "<html><title>App</title><body><script>boot()</script><noscript>You need to enable JavaScript to run this app.</noscript></body></html>"
-    with patch("core.web_fetch.validate_public_url", side_effect=lambda u: u), patch(
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: u), patch(
         "core.web_fetch.httpx.Client", return_value=_mock_httpx_response(200, html)
     ):
         with pytest.raises(ValueError, match="Content too thin"):
@@ -274,7 +274,7 @@ def test_ssrf_blocks_redirect_to_private_ip() -> None:
     client.__enter__.return_value = client
     client.get.return_value = r1
 
-    with patch("core.web_fetch.validate_public_url", side_effect=lambda u: (_ for _ in ()).throw(SSRFBlockedError("blocked")) if "127.0.0.1" in u else u), patch(
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: (_ for _ in ()).throw(SSRFBlockedError("blocked")) if "127.0.0.1" in u else u), patch(
         "core.web_fetch.httpx.Client", return_value=client
     ):
         with pytest.raises(SSRFBlockedError):
@@ -283,7 +283,7 @@ def test_ssrf_blocks_redirect_to_private_ip() -> None:
 
 def test_js_wall_phrase_rejected_regardless_of_length() -> None:
     html = "<html><body><p>JavaScript is not available. We detected that JavaScript is disabled in this browser. " + ("x " * 120) + "</p></body></html>"
-    with patch("core.web_fetch.validate_public_url", side_effect=lambda u: u), patch(
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: u), patch(
         "core.web_fetch.httpx.Client", return_value=_mock_httpx_response(200, html)
     ):
         with pytest.raises(ValueError, match="JS wall"):
@@ -298,7 +298,7 @@ def test_web_fetch_drops_infobox_and_nav_tables() -> None:
         "<p>It eliminates the need for a separate database server, making local storage simple, reliable, and fast.</p>"
         "</main></body></html>"
     )
-    with patch("core.web_fetch.validate_public_url", side_effect=lambda u: u), patch(
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: u), patch(
         "core.web_fetch.httpx.Client", return_value=_mock_httpx_response(200, html)
     ):
         art = fetch_public_article("https://en.wikipedia.org/wiki/SQLite")
@@ -789,6 +789,55 @@ def test_run_guardrails_max_nodes_llm_and_map_items(db: SovereignDB) -> None:
             "nodes": [{"id": "1", "type": "parallel_map", "params": {"items": list(range(200)), "sub_node_type": "format_text", "sub_node_params": {"template": "{item}"}}}],
             "edges": [],
         })
+
+
+def test_extract_input_schema_infers_double_brace_vars() -> None:
+    from core.dag_executor import extract_input_schema
+
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "trigger_cron", "params": {"cron": "0 9 * * 1-5"}},
+            {"id": "2", "type": "web_fetch", "params": {"url": "{{ url }}"}},
+            {"id": "3", "type": "llm_generate", "params": {"prompt": "Summarize {{ node.2.text }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}],
+    }
+    schema = extract_input_schema(graph)
+    names = [f["name"] for f in schema]
+    assert "url" in names
+    assert "node.2.text" not in names
+
+
+def test_web_fetch_honors_allowed_hosts_and_blocks_others() -> None:
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import threading
+    from core.web_fetch import SSRFBlockedError
+
+    class _Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = b"<html><title>Local Test Article</title><body><p>" + (b"Verified local article content for testing allowlist. " * 6) + b"</p></body></html>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), _Handler)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        url = f"http://127.0.0.1:{port}/article"
+        with pytest.raises(SSRFBlockedError):
+            fetch_public_article(url)
+        art = fetch_public_article(url, allowed_hosts={f"127.0.0.1:{port}"})
+        assert art["title"] == "Local Test Article"
+        assert "Verified local article content" in art["text"]
+    finally:
+        srv.shutdown()
+        srv.server_close()
 
 
 

@@ -210,11 +210,11 @@ def extract_input_schema(graph: Dict[str, Any]) -> List[Dict[str, Any]]:
             schema = (n.get("params") or {}).get("input_schema")
             if isinstance(schema, list) and schema:
                 return [s for s in schema if isinstance(s, dict) and s.get("name")]
-    # Infer simple placeholder inputs from graph params (zero agent-specific logic)
+    # Infer simple placeholder inputs from graph params (both {var} and {{ var }}, zero agent-specific logic)
     raw = json.dumps(graph or {})
     found: List[Dict[str, Any]] = []
     seen: Set[str] = set()
-    for var in _SINGLE_VAR_RE.findall(raw):
+    for var in _SINGLE_VAR_RE.findall(raw) + [p for p in _DOUBLE_VAR_RE.findall(raw) if "." not in p]:
         if var in seen:
             continue
         seen.add(var)
@@ -1522,7 +1522,7 @@ class DAGExecutor:
             if not url:
                 raise ValueError("web_fetch node requires a non-empty 'url'.")
             max_chars = int(params.get("max_chars") or 40_000)
-            article = fetch_public_article(url, max_chars=max_chars)
+            article = fetch_public_article(url, max_chars=max_chars, allowed_hosts=allowed_local_hosts)
             return {
                 "url": article["url"],
                 "title": article["title"],

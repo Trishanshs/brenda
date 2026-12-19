@@ -182,11 +182,17 @@ def _format_http_error(status_code: int, url: str) -> str:
 
 
 def fetch_public_article(
-    url: str, *, max_chars: int = 40_000, timeout_s: float = 10.0, min_chars: int = 120, max_redirects: int = 5
+    url: str,
+    *,
+    max_chars: int = 40_000,
+    timeout_s: float = 10.0,
+    min_chars: int = 120,
+    max_redirects: int = 5,
+    allowed_hosts: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
-    curr_url = validate_public_url(url)
+    curr_url = validate_public_url(url, allowed_hosts=allowed_hosts)
     t0 = time.monotonic()
-    with httpx.Client(timeout=timeout_s, follow_redirects=False, trust_env=True) as client:
+    with httpx.Client(timeout=timeout_s, follow_redirects=False, trust_env=False if allowed_hosts else True) as client:
         resp = None
         for _ in range(max_redirects + 1):
             try:
@@ -206,7 +212,7 @@ def fetch_public_article(
                     break
                 next_url = urljoin(curr_url, loc)
                 logger.info("[web_fetch] REDIRECT %s -> %s (%d)", curr_url, next_url, resp.status_code)
-                curr_url = validate_public_url(next_url)
+                curr_url = validate_public_url(next_url, allowed_hosts=allowed_hosts)
                 continue
             break
         else:
