@@ -169,6 +169,7 @@ NODE_SAFETY_CLASS: Dict[str, str] = {
     "if_branch": "read-only",
     "parallel_map": "read-only",
     "output": "read-only",
+    "notify": "writes-local",
     "transform": "read-only",
     "draft_create": "writes-local",
     "ledger_add_row": "writes-local",
@@ -200,6 +201,134 @@ def get_workflow_safety_tier(graph: Dict[str, Any]) -> str:
         if cls == "writes-local":
             tier = "writes-local"
     return tier
+
+
+_WRITE_NODE_TYPES: Set[str] = {"draft_create", "ledger_add_row", "create_table", "brain_ingest_url", "email_send", "webhook_post", "shell_exec", "mcp_call"}
+_SAMPLE_LITERAL_RE = re.compile(r"https?://(?:www\.)?(?:example\.com|httpbin\.org|news\.ycombinator\.com)[^\s\"']*", re.IGNORECASE)
+
+
+def _remove_and_rewire(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]], drop_ids: Set[str]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    if not drop_ids:
+        return nodes, edges
+    edges_out = list(edges)
+    for did in drop_ids:
+        srcs = [e.get("source") for e in edges_out if str(e.get("target") or "") == did]
+        tgts = [e.get("target") for e in edges_out if str(e.get("source") or "") == did]
+        edges_out = [e for e in edges_out if str(e.get("source") or "") != did and str(e.get("target") or "") != did]
+        for s in srcs:
+            for t in tgts:
+                if s and t and s != t and not any(str(x.get("source")) == str(s) and str(x.get("target")) == str(t) for x in edges_out):
+                    edges_out.append({"source": s, "target": t})
+    return [n for n in nodes if str(n.get("id") or "") not in drop_ids], edges_out
+
+
+def sanitize_generated_graph(graph: Dict[str, Any], prompt: str = "") -> Tuple[Dict[str, Any], List[str]]:
+    """Generic post-generation structural repairs + honest capability notices."""
+    p_low = (prompt or "").lower()
+    nodes = [dict(n) for n in (graph.get("nodes") or []) if isinstance(n, dict)]
+    edges = [dict(e) for e in (graph.get("edges") or []) if isinstance(e, dict)]
+    notices: List[str] = []
+
+    # 1. Strip sample URL literals from web_fetch / brain_ingest_url / set_variable
+    for n in nodes:
+        params = dict(n.get("params") or {})
+        ntype = str(n.get("type") or "")
+        for k, v in list(params.items()):
+            if isinstance(v, str) and _SAMPLE_LITERAL_RE.search(v):
+                if ntype in ("web_fetch", "brain_ingest_url", "http_request"):
+                    params[k] = "{{ url }}"
+                elif ntype == "set_variable":
+                    params[k] = ""
+        n["params"] = params
+
+    # 2. Drop parse_json nodes reading HTML/article text from web_fetch / multi_url_fetch
+    html_ids = {str(n.get("id") or "") for n in nodes if n.get("type") in ("web_fetch", "multi_url_fetch")}
+    if html_ids:
+        bad_pj = {
+            str(n.get("id") or "")
+            for n in nodes
+            if n.get("type") == "parse_json" and any(f"node.{hid}." in str((n.get("params") or {}).get("raw") or "") for hid in html_ids)
+        }
+        nodes, edges = _remove_and_rewire(nodes, edges, bad_pj)
+
+    # 3. Drop unused set_variable nodes whose key is never referenced elsewhere
+    drop_sv: Set[str] = set()
+    for n in nodes:
+        if n.get("type") != "set_variable":
+            continue
+        key = str((n.get("params") or {}).get("key") or "").strip()
+        if not key:
+            drop_sv.add(str(n.get("id") or ""))
+            continue
+        others = json.dumps([o.get("params") or {} for o in nodes if o.get("id") != n.get("id")])
+        if f"{{{{ {key} }}}}" not in others and f"{{{{{key}}}}}" not in others and f"{{{key}}}" not in others:
+            drop_sv.add(str(n.get("id") or ""))
+    nodes, edges = _remove_and_rewire(nodes, edges, drop_sv)
+
+    # 4. Posting an existing draft never creates a new draft
+    if any(n.get("type") == "draft_read" for n in nodes) and any(n.get("type") == "http_request" for n in nodes):
+        dc_ids = {str(n.get("id") or "") for n in nodes if n.get("type") == "draft_create"}
+        nodes, edges = _remove_and_rewire(nodes, edges, dc_ids)
+
+    # 5. Capability checks (honest notices; never fake delete/update with ledger_add_row)
+    asks_delete = bool(re.search(r"\b(remove|delete|dedup|deduplicate|purge|clean out)\b", p_low)) and "ledger" in p_low
+    asks_update = bool(re.search(r"\b(mark|update|set all|toggle|complete all)\b", p_low)) and "ledger" in p_low
+    if asks_delete or asks_update:
+        verb = "delete/deduplicate" if asks_delete else "update"
+        notices.append(f"Capability gap: Brenda does not have a ledger {verb} node yet. Showing read-only query instead of adding rows.")
+        add_ids = {str(n.get("id") or "") for n in nodes if n.get("type") == "ledger_add_row"}
+        nodes, edges = _remove_and_rewire(nodes, edges, add_ids)
+
+    if re.search(r"\bemail\b", p_low) and re.search(r"\bsend\b", p_low) and not any(n.get("type") == "email_send" for n in nodes):
+        notices.append("Capability gap: No email_send node is available yet. Save a draft or add an http_request webhook after a human gate.")
+        fake_ingest = {str(n.get("id") or "") for n in nodes if n.get("type") in ("brain_ingest_url", "web_fetch") and "{{ url }}" in json.dumps(n.get("params") or {}) and "url" not in p_low and "http" not in p_low}
+        nodes, edges = _remove_and_rewire(nodes, edges, fake_ingest)
+
+    if re.search(r"\b(change|changes|changed|diff)\b", p_low) and any(n.get("type") in ("web_fetch", "multi_url_fetch") for n in nodes):
+        notices.append("Note: Change detection requires stored previous-page state, which is not built into web_fetch yet.")
+
+    # 6. Scheduled "notify / tell me" should end in a notify node
+    has_cron = any(n.get("type") == "trigger_cron" for n in nodes)
+    asks_notify = bool(re.search(r"\b(notify|tell me|alert me)\b", p_low))
+    if has_cron and asks_notify and not any(n.get("type") == "notify" for n in nodes):
+        nid_new = str(max([int(n["id"]) for n in nodes if str(n.get("id") or "").isdigit()] or [0]) + 1)
+        last_id = str(nodes[-1]["id"]) if nodes else ""
+        src_ref = f"{{{{ node.{last_id}.text }}}}" if last_id else "Update"
+        nodes.append({"id": nid_new, "type": "notify", "x": 60 + 260 * len(nodes), "y": 120, "params": {"title": "Scheduled Alert", "message": src_ref}})
+        if last_id:
+            edges.append({"source": last_id, "target": nid_new})
+
+    # 7. Gate placement: NO gates on read-only graphs; exactly ONE gate right before first write/external-effect node
+    def _is_write(n: Dict[str, Any]) -> bool:
+        nt = str(n.get("type") or "")
+        if nt in _WRITE_NODE_TYPES:
+            return True
+        if nt == "http_request" and str((n.get("params") or {}).get("method") or "GET").upper() != "GET":
+            return True
+        return False
+
+    gate_ids = {str(n.get("id") or "") for n in nodes if n.get("type") == "human_gate"}
+    nodes, edges = _remove_and_rewire(nodes, edges, gate_ids)
+
+    first_write = next((n for n in nodes if _is_write(n)), None)
+    if first_write:
+        fw_id = str(first_write["id"])
+        gid = str(max([int(n["id"]) for n in nodes if str(n.get("id") or "").isdigit()] or [0]) + 1)
+        nodes.append({"id": gid, "type": "human_gate", "x": 360, "y": 120, "params": {"prompt": f"Approve {first_write.get('type')} action?"}})
+        rewired = False
+        for e in edges:
+            if str(e.get("target") or "") == fw_id:
+                e["target"] = gid
+                rewired = True
+        if not rewired and nodes and str(nodes[0]["id"]) != gid and str(nodes[0]["id"]) != fw_id:
+            edges.append({"source": str(nodes[0]["id"]), "target": gid})
+        edges.append({"source": gid, "target": fw_id})
+
+    # Sort edges & preserve top-level metadata
+    out_graph = dict(graph)
+    out_graph["nodes"] = nodes
+    out_graph["edges"] = edges
+    return out_graph, notices
 
 
 def extract_input_schema(graph: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -732,7 +861,15 @@ class DAGExecutor:
                         trace.append({"node_id": nid, "type": ntype, "status": "completed", "duration_ms": 0, "output_preview": "Marked done by user"})
                         continue
                     if in_flight_resolution != "retry":
-                        msg = f"Step #{nid} ({ntype}) was already in progress when the backend stopped, so its outcome is unknown. Check the destination and choose Mark done or Retry."
+                        dest = ""
+                        p_cur = node.get("params") or {}
+                        if ntype == "http_request":
+                            dest = f" Check {p_cur.get('method', 'POST')} {p_cur.get('url', '(url)')}."
+                        elif ntype == "ledger_add_row":
+                            dest = f" Check ledger table '{p_cur.get('table_name', '')}'."
+                        elif ntype == "draft_create":
+                            dest = f" Check Draft Editor for '{p_cur.get('title', '')}'."
+                        msg = f"Step #{nid} ({ntype}) was already in progress when the backend stopped, so its outcome is unknown.{dest} Choose Mark done or Retry."
                         unk_state = {
                             "run_id": rid,
                             "status": "unknown_outcome",
@@ -1072,6 +1209,8 @@ class DAGExecutor:
             body = params.get("body")
             json_body = body if isinstance(body, (dict, list)) else None
             text_body = body if isinstance(body, str) and body else None
+            if method != "GET" and run_id and node_id and not any(k.lower() == "idempotency-key" for k in headers):
+                headers["Idempotency-Key"] = f"{run_id}:{node_id}"
 
             last_err: Optional[Exception] = None
             resp = None
@@ -1610,6 +1749,15 @@ class DAGExecutor:
         if ntype == "set_variable":
             return {"key": params.get("key", "var"), "value": params.get("value", ""), "text": str(params.get("value", ""))}
 
+        if ntype == "notify":
+            title = str(params.get("title") or "Agent Update").strip()
+            msg = str(params.get("message") or params.get("text") or "").strip()
+            if self.db:
+                notes = list(self.db.get_setting("dag_notifications", []) or [])
+                notes.insert(0, {"id": f"note_{uuid.uuid4().hex[:8]}", "title": title, "summary": msg[:300], "ts": time.time(), "source": "dag_notify"})
+                self.db.set_setting("dag_notifications", notes[:50])
+            return {"title": title, "message": msg, "text": f"Notification sent: {title} — {msg[:160]}"}
+
         if ntype == "parse_json":
             parsed = json.loads(str(params.get("raw") or "{}"))
             return {"json": parsed, "text": json.dumps(parsed)}
@@ -1666,4 +1814,5 @@ DAG_NODE_CATALOG: List[Dict[str, Any]] = [
     {"type": "llm_generate", "label": "Local LLM", "tab": "Platform", "category": "AI", "default_params": {"prompt": "Summarize: {{ node.1.text }}"}},
     {"type": "human_gate", "label": "Human Gate", "tab": "Logic", "category": "CONTROL", "default_params": {"prompt": "Approve step?"}},
     {"type": "output", "label": "Final Output", "tab": "Logic", "category": "CONTROL", "default_params": {"text": "{{ node.1.text }}"}},
+    {"type": "notify", "label": "Notify", "tab": "Logic", "category": "CONTROL", "default_params": {"title": "Agent Update", "message": "{{ node.1.text }}"}},
 ]

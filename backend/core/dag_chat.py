@@ -192,7 +192,12 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
         _extract_json_object,
         _validate_and_layout_graph,
     )
-    from core.dag_executor import DAG_NODE_CATALOG, DAGExecutor, get_workflow_safety_tier
+    from core.dag_executor import (
+        DAG_NODE_CATALOG,
+        DAGExecutor,
+        get_workflow_safety_tier,
+        sanitize_generated_graph,
+    )
 
     messages = [
         {"role": "system", "content": _build_generate_system_prompt()},
@@ -206,57 +211,13 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
     except Exception as e:
         return {"role": "assistant", "reply": f"Could not generate draft agent: {e}", "kind": "error"}
 
-    # Auto-drop parse_json nodes that directly consume web_fetch text (HTML/article text is not JSON)
+    graph, notices = sanitize_generated_graph(graph, prompt=prompt)
     nodes = graph.get("nodes") or []
-    edges = graph.get("edges") or []
-    wf_ids = {str(n.get("id") or "") for n in nodes if isinstance(n, dict) and n.get("type") == "web_fetch"}
-    if wf_ids:
-        drop_ids = set()
-        for n in nodes:
-            if isinstance(n, dict) and n.get("type") == "parse_json":
-                raw_ref = str((n.get("params") or {}).get("raw") or "")
-                if any(f"node.{wid}." in raw_ref for wid in wf_ids):
-                    drop_ids.add(str(n.get("id") or ""))
-        if drop_ids:
-            for did in drop_ids:
-                srcs = [e.get("source") for e in edges if str(e.get("target") or "") == did]
-                tgts = [e.get("target") for e in edges if str(e.get("source") or "") == did]
-                edges = [e for e in edges if str(e.get("source") or "") != did and str(e.get("target") or "") != did]
-                for s in srcs:
-                    for t in tgts:
-                        if s and t and s != t:
-                            edges.append({"source": s, "target": t})
-            nodes = [n for n in nodes if str(n.get("id") or "") not in drop_ids]
-            graph["nodes"] = nodes
-            graph["edges"] = edges
-
-    # Auto-insert a human_gate before any external-effect node if the model forgot one!
     safety_tier = get_workflow_safety_tier(graph)
-    nodes = graph.get("nodes") or []
-    edges = graph.get("edges") or []
-    ext_types = {"http_request", "email_send", "webhook_post", "shell_exec", "mcp_call"}
-    has_ext = any(n.get("type") in ext_types for n in nodes) or any(
-        k in prompt.lower() for k in ("email", "webhook", "slack", "post to", "send ", "delete ")
-    )
-    has_gate = any(n.get("type") == "human_gate" for n in nodes)
-    if has_ext and not has_gate:
-        gate_id = str(max([int(n["id"]) for n in nodes if str(n["id"]).isdigit()] or [0]) + 1)
-        gate_node = {"id": gate_id, "type": "human_gate", "x": 360, "y": 120, "params": {"prompt": "Approve external action?"}}
-        target_ext = next((n for n in nodes if n.get("type") in ext_types), None)
-        nodes.append(gate_node)
-        if target_ext:
-            # Rewire incoming edge of target_ext through gate_id
-            for e in edges:
-                if e.get("target") == target_ext["id"]:
-                    e["target"] = gate_id
-            edges.append({"source": gate_id, "target": target_ext["id"]})
-        elif nodes:
-            edges.append({"source": nodes[0]["id"], "target": gate_id})
-        graph["nodes"] = nodes
-        graph["edges"] = edges
-
     allowed = {n["type"] for n in DAG_NODE_CATALOG}
     validation = DAGExecutor.validate_graph(graph, allowed_types=allowed)
+    if notices:
+        validation["warnings"] = list(validation.get("warnings") or []) + notices
     name = str(parsed.get("name") or "Draft Agent").strip()[:100]
     desc = str(parsed.get("description") or prompt.strip()).strip()[:240]
     return {
@@ -273,8 +234,9 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
             "name": name,
             "description": desc,
             "graph": graph,
+            "notices": notices,
             "validation": validation,
-            "safety_tier": get_workflow_safety_tier(graph),
+            "safety_tier": safety_tier,
             "saved": False,
         },
     }

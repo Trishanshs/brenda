@@ -991,5 +991,110 @@ def test_inflight_mutating_node_pauses_unknown_outcome_instead_of_repeating(db: 
     assert calls["n"] == 0
 
 
+def test_sanitize_generated_graph_semantic_rules() -> None:
+    from core.dag_executor import sanitize_generated_graph
+
+    # Read-only graph: strip ALL gates + unused set_variable + sample literals
+    ro = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "set_variable", "params": {"key": "unused", "value": "https://example.com"}},
+            {"id": "3", "type": "web_fetch", "params": {"url": "https://httpbin.org/get"}},
+            {"id": "4", "type": "human_gate", "params": {"prompt": "ok?"}},
+            {"id": "5", "type": "llm_generate", "params": {"prompt": "Sum {{ node.3.text }}"}},
+            {"id": "6", "type": "human_gate", "params": {"prompt": "ok2?"}},
+            {"id": "7", "type": "output", "params": {"text": "{{ node.5.text }}"}},
+        ],
+        "edges": [{"source": str(i), "target": str(i + 1)} for i in range(1, 7)],
+    }
+    clean, _ = sanitize_generated_graph(ro, "Take a URL and give me three takeaways")
+    types = [n["type"] for n in clean["nodes"]]
+    assert "human_gate" not in types
+    assert "set_variable" not in types
+    wf = next(n for n in clean["nodes"] if n["type"] == "web_fetch")
+    assert wf["params"]["url"] == "{{ url }}"
+
+    # Posting existing draft: drop draft_create, place single gate before http_request
+    post_g = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "draft_read", "params": {"doc_ref": "x"}},
+            {"id": "3", "type": "draft_create", "params": {"title": "dup", "content": "x"}},
+            {"id": "4", "type": "http_request", "params": {"method": "POST", "url": "{{ url }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}, {"source": "3", "target": "4"}],
+    }
+    clean_p, _ = sanitize_generated_graph(post_g, "Post my approved draft to my webhook")
+    ptypes = [n["type"] for n in clean_p["nodes"]]
+    assert "draft_create" not in ptypes
+    assert ptypes.count("human_gate") == 1
+
+    # Delete request: never emit ledger_add_row, return honest capability notice
+    del_g = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "ledger_query", "params": {"sql": "SELECT * FROM Contacts"}},
+            {"id": "3", "type": "ledger_add_row", "params": {"table_name": "Contacts"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}],
+    }
+    clean_d, notices_d = sanitize_generated_graph(del_g, "Remove duplicate rows from my Contacts ledger table")
+    assert all(n["type"] != "ledger_add_row" for n in clean_d["nodes"])
+    assert any("delete/deduplicate" in msg for msg in notices_d)
+
+    # Scheduled notify appends notify node with no write gate
+    cron_g = {
+        "nodes": [
+            {"id": "1", "type": "trigger_cron", "params": {"cron": "0 * * * *"}},
+            {"id": "2", "type": "web_fetch", "params": {"url": "{{ url }}"}},
+            {"id": "3", "type": "parse_json", "params": {"raw": "{{ node.2.text }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}],
+    }
+    clean_c, notices_c = sanitize_generated_graph(cron_g, "Check this site every hour and notify me if it changes")
+    ctypes = [n["type"] for n in clean_c["nodes"]]
+    assert "parse_json" not in ctypes
+    assert "notify" in ctypes
+    assert "human_gate" not in ctypes
+    assert any("stored previous-page state" in msg for msg in notices_c)
+
+
+def test_http_request_sends_idempotency_key_header(db: SovereignDB) -> None:
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    got_headers = []
+
+    class _H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            got_headers.append(self.headers.get("Idempotency-Key"))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"ok":true}')
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), _H)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        ex = DAGExecutor(db=db, llm_tiered_fn=lambda p, **kw: "ok")
+        res = ex.execute(
+            {
+                "allowed_local_hosts": [f"127.0.0.1:{port}"],
+                "nodes": [{"id": "7", "type": "http_request", "params": {"method": "POST", "url": f"http://127.0.0.1:{port}/hook", "body": "{}"}}],
+                "edges": [],
+            },
+            run_id="run_idem_1",
+        )
+        assert res["status"] == "completed"
+        assert got_headers == ["run_idem_1:7"]
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
 
 

@@ -146,10 +146,13 @@ def _validate_and_layout_graph(graph: Any) -> Dict[str, Any]:
 
 
 def _build_generate_system_prompt() -> str:
-    catalog_lines = [
-        f'- "{n["type"]}" ({n["label"]}, {n["category"]}): default_params={json.dumps(n["default_params"])}'
-        for n in DAG_NODE_CATALOG
-    ]
+    catalog_lines = []
+    for n in DAG_NODE_CATALOG:
+        dp = dict(n["default_params"])
+        # Strip literal sample URLs so the LLM emits {{ url }} instead of hardcoding them
+        if n["type"] in ("web_fetch", "brain_ingest_url", "http_request") and "url" in dp:
+            dp["url"] = "{{ url }}"
+        catalog_lines.append(f'- "{n["type"]}" ({n["label"]}, {n["category"]}): default_params={json.dumps(dp)}')
     return (
         "You are a DAG workflow architect. Build a workflow using ONLY the node types below.\n"
         + "\n".join(catalog_lines)
@@ -158,10 +161,13 @@ def _build_generate_system_prompt() -> str:
         '   {"name": "Short Title", "description": "One sentence", "graph": {"nodes": [{"id": "1", "type": "...", "params": {...}}], "edges": [{"source": "1", "target": "2"}]}}\n'
         "2. Node IDs must be string numbers starting at \"1\".\n"
         "3. Reference prior node outputs with {{ node.<id>.text }} inside params.\n"
-        "4. Security rule: if rag_search, web_fetch, brain_ingest_url, or llm_generate appears before draft_create, ledger_add_row, create_table, web_fetch, or brain_ingest_url, place a human_gate node between them.\n"
-        "5. Never invent node types outside the list. Keep the graph minimal and complete.\n"
-        "6. Do NOT hardcode sample URLs (like httpbin.org or example.com). Declare an input_schema field (e.g. {\"name\": \"url\", \"type\": \"url\", \"required\": true, \"source\": \"last_url\"}) on the trigger node and reference it as {{ url }}.\n"
-        "7. Never put parse_json after web_fetch — web_fetch returns article text, not JSON. Pass {{ node.<web_fetch_id>.text }} directly to llm_generate."
+        "4. Never add human_gate on read-only workflows. For write/external-effect workflows (draft_create, ledger_add_row, create_table, http_request POST/PUT/DELETE), place EXACTLY ONE human_gate immediately BEFORE the first write node and AFTER the last llm_generate.\n"
+        "5. Never invent node types outside the list. Keep the graph minimal and complete. Do NOT emit unused set_variable nodes.\n"
+        "6. Do NOT hardcode sample URLs (like httpbin.org, news.ycombinator.com, or example.com). Declare an input_schema field on the trigger node and reference it as {{ url }}.\n"
+        "7. Never put parse_json after web_fetch or multi_url_fetch — they return article text, not JSON.\n"
+        "8. For scheduled 'notify' / 'tell me' requests, end with a notify node.\n"
+        "9. When posting an existing draft (draft_read + http_request), do NOT emit draft_create.\n"
+        "10. For extracting decisions/replies from pasted text or emails, use llm_generate (not rag_search)."
     )
 
 
@@ -535,9 +541,13 @@ def generate_dag(req: GenerateDAGRequest, rt: BrendaRuntime = Depends(get_runtim
         try:
             parsed = _extract_json_object(raw)
             graph = _validate_and_layout_graph(parsed.get("graph", parsed))
+            from core.dag_executor import sanitize_generated_graph
+
+            graph, notices = sanitize_generated_graph(graph, prompt=prompt_text)
+            graph = _validate_and_layout_graph(graph)
             name = str(parsed.get("name") or "Generated Workflow").strip()[:150] or "Generated Workflow"
             description = str(parsed.get("description") or req.prompt.strip()).strip()[:300]
-            return {"name": name, "description": description, "graph": graph, "attempts": attempt + 1}
+            return {"name": name, "description": description, "graph": graph, "notices": notices, "attempts": attempt + 1}
         except (ValueError, json.JSONDecodeError) as e:
             last_err = e
             if attempt == 0:
