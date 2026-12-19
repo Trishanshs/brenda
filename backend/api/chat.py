@@ -405,25 +405,6 @@ def _fetch_with_follow(web_url: str, user_message: str) -> tuple[str, Optional[s
             f"Followed article ({follow_url}):\n{article_text}"
         )
         return combined, follow_url
-    except PermissionError as e:
-        err_str = str(e)
-        # Find the blocked checkpoint so UI can render a one-click Approve button (user_direct only)
-        blocked_cp = next(
-            (cp for cp in rt.db.list_dag_checkpoints(limit=10) if cp.get("workflow_id") == wf["id"] and cp.get("status") == "failed"),
-            None,
-        )
-        blocked_run_id = blocked_cp["run_id"] if blocked_cp else ""
-        return {
-            "role": "assistant",
-            "reply": f"`@dag-{wf_slug}` paused for safety: {err_str}",
-            "kind": "taint_blocked",
-            "taint_block": {
-                "run_id": blocked_run_id,
-                "handle": f"@dag-{wf_slug}",
-                "reason": initial_taint_reason or "untrusted_content",
-                "error": err_str,
-            },
-        }
     except Exception as e:
         return f"{front_text}\n\n[Note: attempted to follow {follow_url} but fetch failed: {e}]", follow_url
 
