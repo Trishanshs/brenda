@@ -539,6 +539,15 @@ class DAGExecutor:
                 }
                 if "true" not in conds or "false" not in conds:
                     warnings.append(f"if_branch node '{nid}' should define both 'true' and 'false' outgoing edges.")
+        # Warn on parse_json consuming web_fetch HTML/text directly
+        node_types_by_id = {str(n.get("id") or ""): n.get("type") for n in nodes if isinstance(n, dict)}
+        for n in nodes:
+            if isinstance(n, dict) and n.get("type") == "parse_json":
+                raw_ref = str((n.get("params") or {}).get("raw") or "")
+                for m in _DOUBLE_VAR_RE.finditer(raw_ref):
+                    parts = m.group(1).split(".")
+                    if len(parts) >= 2 and parts[0] == "node" and node_types_by_id.get(parts[1]) == "web_fetch":
+                        warnings.append(f"parse_json node '{n.get('id')}' reads from web_fetch node '{parts[1]}' (article text, not JSON).")
         # Warn on hardcoded sample URL literals
         sample_re = re.compile(r"https?://(?:www\.)?(?:example\.com|httpbin\.org|news\.ycombinator\.com)", re.IGNORECASE)
         for n in nodes:

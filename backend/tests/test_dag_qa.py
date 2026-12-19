@@ -840,5 +840,53 @@ def test_web_fetch_honors_allowed_hosts_and_blocks_others() -> None:
         srv.server_close()
 
 
+def test_validate_warns_on_parse_json_after_web_fetch() -> None:
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "web_fetch", "params": {"url": "{{ url }}"}},
+            {"id": "2", "type": "parse_json", "params": {"raw": "{{ node.1.text }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    res = DAGExecutor.validate_graph(graph)
+    assert any("parse_json node '2' reads from web_fetch node '1'" in w for w in res["warnings"])
+
+
+def test_execute_dag_build_drops_parse_json_after_web_fetch() -> None:
+    from core.dag_chat import _execute_dag_build
+
+    fake_llm = MagicMock()
+    fake_llm.chat.return_value = {
+        "content": json.dumps({
+            "name": "Weekday Fetch",
+            "description": "Fetch and summarize",
+            "graph": {
+                "nodes": [
+                    {"id": "1", "type": "trigger_cron", "params": {"cron": "0 9 * * 1-5"}},
+                    {"id": "2", "type": "web_fetch", "params": {"url": "{{ url }}"}},
+                    {"id": "3", "type": "parse_json", "params": {"raw": "{{ node.2.text }}"}},
+                    {"id": "4", "type": "llm_generate", "params": {"prompt": "Sum {{ node.2.text }}"}},
+                    {"id": "5", "type": "human_gate", "params": {"prompt": "Approve?"}},
+                    {"id": "6", "type": "draft_create", "params": {"title": "Sum", "content": "{{ node.4.text }}"}},
+                ],
+                "edges": [
+                    {"source": "1", "target": "2"},
+                    {"source": "2", "target": "3"},
+                    {"source": "3", "target": "4"},
+                    {"source": "4", "target": "5"},
+                    {"source": "5", "target": "6"},
+                ],
+            },
+        })
+    }
+    fake_rt = MagicMock()
+    fake_rt.reasoner_llm = fake_llm
+    out = _execute_dag_build("every weekday fetch a url and summarize", fake_rt)
+    assert out["kind"] == "dag_draft"
+    types = [n["type"] for n in out["draft_agent"]["graph"]["nodes"]]
+    assert "parse_json" not in types
+    assert {"source": "2", "target": "4"} in out["draft_agent"]["graph"]["edges"]
+
+
 
 

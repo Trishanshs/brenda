@@ -160,7 +160,8 @@ def _build_generate_system_prompt() -> str:
         "3. Reference prior node outputs with {{ node.<id>.text }} inside params.\n"
         "4. Security rule: if rag_search, web_fetch, brain_ingest_url, or llm_generate appears before draft_create, ledger_add_row, create_table, web_fetch, or brain_ingest_url, place a human_gate node between them.\n"
         "5. Never invent node types outside the list. Keep the graph minimal and complete.\n"
-        "6. Do NOT hardcode sample URLs (like httpbin.org or example.com). Declare an input_schema field (e.g. {\"name\": \"url\", \"type\": \"url\", \"required\": true, \"source\": \"last_url\"}) on the trigger node and reference it as {{ url }}."
+        "6. Do NOT hardcode sample URLs (like httpbin.org or example.com). Declare an input_schema field (e.g. {\"name\": \"url\", \"type\": \"url\", \"required\": true, \"source\": \"last_url\"}) on the trigger node and reference it as {{ url }}.\n"
+        "7. Never put parse_json after web_fetch — web_fetch returns article text, not JSON. Pass {{ node.<web_fetch_id>.text }} directly to llm_generate."
     )
 
 
