@@ -751,6 +751,10 @@
   pointer-events: none;
 }
 
+#chat-messages {
+  padding-bottom: 140px !important;
+}
+
 #tab-dag .flow-node {
   pointer-events: auto;
   position: absolute;

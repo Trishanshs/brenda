@@ -2199,10 +2199,23 @@ async function sendChat(overrideMsg = null) {
               chatMsgsBox.scrollTop = chatMsgsBox.scrollHeight;
             } else if (data.type === "taint_block" && data.taint_block) {
               const tb = data.taint_block;
+              // Flip any failed-gate step in the live card to "paused for safety" (amber, not red failed)
+              if (assistantDiv._dagSteps && assistantDiv._dagStepsBox) {
+                for (const [id, st] of assistantDiv._dagSteps.entries()) {
+                  if (st.status === "failed") {
+                    assistantDiv._dagSteps.set(id, { ...st, status: "paused for safety", error: "" });
+                  }
+                }
+                assistantDiv._dagStepsBox.innerHTML = Array.from(assistantDiv._dagSteps.entries()).map(([id, st]) => {
+                  const icon = st.status === "completed" ? "✓" : st.status === "paused for safety" ? "⏸" : "⏳";
+                  const ms = typeof st.duration_ms === "number" ? ` <span style="opacity:0.65;">(${st.duration_ms}ms)</span>` : "";
+                  return `<div><span>${icon}</span> <strong>#${id}</strong> ${st.node_type} <em style="opacity:0.8;">${st.status}</em>${ms}</div>`;
+                }).join("");
+              }
               const tCard = document.createElement("div");
               tCard.className = "taint-block-card";
               tCard.style.cssText = "margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(245,158,11,0.5);background:rgba(245,158,11,0.1);font-size:0.82rem;";
-              tCard.innerHTML = `<strong>Safety pause — untrusted content</strong><div style="opacity:0.85;margin-top:4px;">Reason: <code>${tb.reason}</code></div>`;
+              tCard.innerHTML = `<strong>Paused for safety — untrusted content</strong><div style="opacity:0.85;margin-top:4px;">Reason: <code>${tb.reason}</code></div>`;
               if (tb.run_id) {
                 const approveBtn = document.createElement("button");
                 approveBtn.type = "button";
@@ -2217,8 +2230,28 @@ async function sendChat(overrideMsg = null) {
                       headers: { "X-Brenda-Origin": "user_direct" },
                       body: JSON.stringify({ message: `${tb.handle} approve-tainted ${tb.run_id}`, session_id: activeThreadId || "default" }),
                     });
-                    approveBtn.remove();
-                    textEl.innerHTML = renderChatMarkdown(r.reply || "Approved.");
+                    // Flip all completed steps cleanly (remove paused/failed styling)
+                    const doneTrace = (r.dag_result && r.dag_result.trace) || [];
+                    if (assistantDiv._dagSteps && assistantDiv._dagStepsBox && doneTrace.length) {
+                      doneTrace.forEach((t) => {
+                        assistantDiv._dagSteps.set(t.node_id, {
+                          node_type: t.type,
+                          status: t.status,
+                          duration_ms: t.duration_ms,
+                          error: t.status === "failed" ? (t.error || "") : "",
+                        });
+                      });
+                      assistantDiv._dagStepsBox.innerHTML = Array.from(assistantDiv._dagSteps.entries()).map(([id, st]) => {
+                        const icon = st.status === "completed" ? "✓" : st.status === "failed" ? "✕" : "⏸";
+                        const ms = typeof st.duration_ms === "number" ? ` <span style="opacity:0.65;">(${st.duration_ms}ms)</span>` : "";
+                        return `<div><span>${icon}</span> <strong>#${id}</strong> ${st.node_type} <em style="opacity:0.75;">${st.status}</em>${ms}</div>`;
+                      }).join("");
+                    }
+                    tCard.style.cssText = "margin:6px 0;padding:4px 8px;border-radius:6px;border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.08);font-size:0.74rem;display:inline-block;";
+                    tCard.textContent = "Approved";
+                    approveBtn.disabled = true;
+                    textEl.innerHTML = renderChatMarkdown(r.reply || "Completed.");
+                    chatMsgsBox.scrollTop = chatMsgsBox.scrollHeight;
                   } catch (e) {
                     approveBtn.disabled = false;
                     approveBtn.textContent = "Retry Approve";
@@ -2227,6 +2260,7 @@ async function sendChat(overrideMsg = null) {
                 tCard.appendChild(approveBtn);
               }
               assistantDiv.appendChild(tCard);
+              chatMsgsBox.scrollTop = chatMsgsBox.scrollHeight;
             } else if (data.type === "dag_draft" && data.draft_agent) {
               const da = data.draft_agent;
               const openBtn = document.createElement("button");

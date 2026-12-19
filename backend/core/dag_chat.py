@@ -113,8 +113,10 @@ def _format_dag_agent_reply(wf: Dict[str, Any], res: Dict[str, Any], extra_handl
                     out_text = txt
                     break
     if out_text:
-        lines.append("")
-        lines.append(out_text[:2000])
+        link_titles = {str(lk.get("title") or "").strip() for lk in (res.get("links") or [])}
+        if out_text.strip() not in link_titles:
+            lines.append("")
+            lines.append(out_text[:2000])
     return "\n".join(lines)
 
 
