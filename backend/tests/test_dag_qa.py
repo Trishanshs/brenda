@@ -1251,5 +1251,38 @@ def test_ledger_query_reads_registry_table_name(db: SovereignDB) -> None:
         )
 
 
+def test_llm_generate_output_alias_and_date_now_builtins(db: SovereignDB) -> None:
+    ex = DAGExecutor(db=db, llm_tiered_fn=lambda p, **kw: "Hello world")
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "llm_generate", "params": {"prompt": "Say hi on {{ date }} ({{ now }})"}},
+            {"id": "2", "type": "output", "params": {"text": "{{ node.1.output }} | {{ date }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    assert DAGExecutor.validate_graph(graph)["valid"] is True
+    res = ex.execute(graph)
+    assert res["status"] == "completed"
+    assert res["node_results"]["1"]["text"] == "Hello world"
+    assert res["node_results"]["1"]["output"] == "Hello world"
+    assert res["node_results"]["2"]["text"].startswith("Hello world | 20")
+    # Caller-provided date overrides built-in
+    res_override = ex.execute(graph, payload={"date": "2030-01-02"})
+    assert res_override["node_results"]["2"]["text"] == "Hello world | 2030-01-02"
+
+
+def test_validate_graph_rejects_unknown_node_field_with_suggestion() -> None:
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "llm_generate", "params": {"prompt": "Hi"}},
+            {"id": "2", "type": "output", "params": {"text": "{{ node.1.txt }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    res = DAGExecutor.validate_graph(graph)
+    assert res["valid"] is False
+    assert any("unknown field 'txt'" in e and "node.1.text" in e for e in res["errors"])
+
+
 
 

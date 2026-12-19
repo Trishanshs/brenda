@@ -6,6 +6,7 @@ interpolation, human-approval gates, cancellation, and Tier 3 checkpointing.
 from __future__ import annotations
 
 import copy
+import difflib
 import hashlib
 import json
 import logging
@@ -15,6 +16,7 @@ import time
 import uuid
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 logger = logging.getLogger(__name__)
@@ -189,6 +191,30 @@ READ_ONLY_SOURCE_TYPES: Set[str] = {
     "draft_read",
     "ledger_query",
     "ledger_aggregate",
+}
+
+_NODE_OUTPUT_FIELDS: Dict[str, Set[str]] = {
+    "llm_generate": {"text", "output", "response", "model_tier", "attempts", "fact_check", "map_reduce_chunks", "status", "insufficient_content", "captions"},
+    "web_fetch": {"url", "title", "status_code", "raw_chars", "truncated", "tainted", "text"},
+    "multi_url_fetch": {"items", "ok_count", "failed", "skipped", "tainted", "text"},
+    "http_request": {"status_code", "url", "method", "json", "text", "tainted"},
+    "rag_search": {"hits", "count", "text"},
+    "draft_read": {"found", "id", "title", "text"},
+    "draft_create": {"draft", "id", "title", "content", "deduped", "action", "note", "text"},
+    "ledger_query": {"rows", "columns", "row_count", "text"},
+    "ledger_add_row": {"row", "rows", "rows_added", "table_name", "text"},
+    "ledger_aggregate": {"count", "text"},
+    "create_table": {"table", "text"},
+    "set_variable": {"key", "value", "text"},
+    "parse_json": {"json", "text"},
+    "format_text": {"text"},
+    "transform": {"text", "data"},
+    "output": {"text", "data"},
+    "notify": {"title", "message", "text"},
+    "if_branch": {"matched", "branch", "text"},
+    "parallel_map": {"results", "ok_count", "errors", "item_trace", "text"},
+    "brain_ingest_url": {"document", "text"},
+    "human_gate": {"approved", "status"},
 }
 
 
@@ -714,6 +740,7 @@ class DAGExecutor:
                 ordered = cls.topological_order(nodes, edges)
                 order = [n["id"] for n in ordered]
                 seen_before: Set[str] = set()
+                node_by_id = {str(x.get("id") or ""): x for x in nodes if isinstance(x, dict)}
                 for n in ordered:
                     params_str = json.dumps(n.get("params") or {})
                     for m in _DOUBLE_VAR_RE.finditer(params_str):
@@ -723,8 +750,28 @@ class DAGExecutor:
                             ref_id = parts[1]
                             if ref_id not in seen_ids:
                                 errors.append(f"Node '{n['id']}' references missing node '{ref_id}' in '{{{{ {path} }}}}'.")
-                            elif ref_id not in seen_before:
-                                warnings.append(f"Node '{n['id']}' references node '{ref_id}' which has not executed before it.")
+                            else:
+                                if ref_id not in seen_before:
+                                    warnings.append(f"Node '{n['id']}' references node '{ref_id}' which has not executed before it.")
+                                if len(parts) >= 3:
+                                    ref_node = node_by_id.get(ref_id) or {}
+                                    ref_type = str(ref_node.get("type") or "")
+                                    base_fields = _NODE_OUTPUT_FIELDS.get(ref_type)
+                                    if base_fields is not None:
+                                        allowed_fields = set(base_fields)
+                                        if ref_type == "llm_generate":
+                                            jkey = str((ref_node.get("params") or {}).get("json_list_key") or "").strip()
+                                            if jkey:
+                                                allowed_fields.add(jkey)
+                                        field = parts[2]
+                                        if field not in allowed_fields:
+                                            close = difflib.get_close_matches(field, sorted(allowed_fields), n=1, cutoff=0.4)
+                                            suggestion = close[0] if close else ("text" if "text" in allowed_fields else sorted(allowed_fields)[0])
+                                            errors.append(
+                                                f"Node '{n['id']}' references unknown field '{field}' on {ref_type} node '{ref_id}' "
+                                                f"in '{{{{ {path} }}}}'. Did you mean '{{{{ node.{ref_id}.{suggestion} }}}}'? "
+                                                f"(Valid fields: {', '.join(sorted(allowed_fields))})"
+                                            )
                     seen_before.add(n["id"])
             except ValueError as e:
                 errors.append(str(e))
@@ -785,6 +832,10 @@ class DAGExecutor:
         val = _walk_path(payload, parts)
         if val is not _MISSING:
             return val
+        if path == "date":
+            return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if path == "now":
+            return datetime.now(timezone.utc).isoformat(timespec="seconds")
         return _MISSING
 
     @classmethod
@@ -1496,6 +1547,7 @@ class DAGExecutor:
                         "status": "insufficient_content",
                         "insufficient_content": True,
                         "response": msg,
+                        "output": msg,
                         "text": msg,
                         "model_tier": str(params.get("model_tier") or "reasoner").strip().lower(),
                     }
@@ -1562,6 +1614,7 @@ class DAGExecutor:
                     text = _call_llm(reduce_prompt, json_mode=False)
                     return {
                         "response": text,
+                        "output": text,
                         "text": text,
                         "model_tier": model_tier,
                         "map_reduce_chunks": len(chunks),
@@ -1607,6 +1660,7 @@ class DAGExecutor:
                     formatted = "\n".join(f"{i}. {c}" for i, c in enumerate(items, start=1))
                     return {
                         "response": formatted,
+                        "output": formatted,
                         "text": formatted,
                         json_list_key: items,
                         "model_tier": model_tier,
@@ -1639,6 +1693,7 @@ class DAGExecutor:
                         ))
                     return {
                         "response": text,
+                        "output": text,
                         "text": text,
                         "model_tier": model_tier,
                         "fact_check": {
@@ -1651,7 +1706,7 @@ class DAGExecutor:
                 raise
             except Exception as e:
                 raise ValueError(f"LLM node failed (model unavailable or timed out): {e}")
-            return {"response": text, "text": text, "model_tier": model_tier}
+            return {"response": text, "output": text, "text": text, "model_tier": model_tier}
 
         if ntype == "draft_read":
             doc_ref = str(params.get("doc_ref") or "").strip()
