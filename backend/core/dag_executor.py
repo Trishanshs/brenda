@@ -247,7 +247,7 @@ def check_request_capability(prompt: str) -> Optional[Dict[str, str]]:
             "capability": "draft_delete",
             "message": "I can't delete existing drafts yet — there is no draft_delete node. Closest alternative: list old drafts so you can review and remove them manually.",
         }
-    if re.search(r"\b(mark|update|set all|toggle|complete all)\b", p) and re.search(r"\b(ledger|rows?|table|tasks?)\b", p):
+    if re.search(r"\b(?:mark\b.*\bas\b|set all|toggle|complete all|update\s+(?:my|all|the|existing|rows?|tasks?|ledger))\b", p) and re.search(r"\b(ledger|rows?|table|tasks?)\b", p):
         return {
             "capability": "ledger_update",
             "message": "I can't update existing ledger rows yet — there is no update node. Closest alternative: query the matching rows so you can update them in Ledger.",
@@ -1227,7 +1227,7 @@ class DAGExecutor:
     ) -> Dict[str, Any]:
         if ntype in ("trigger", "trigger_manual", "trigger_cron"):
             text = str(params.get("input") or payload.get("input") or payload.get("url") or payload.get("topic") or "")
-            out: Dict[str, Any] = {"payload": payload, "text": text, "trigger_type": ntype}
+            out: Dict[str, Any] = {"payload": payload, "input": payload, "text": text, "trigger_type": ntype}
             for k, v in payload.items():
                 if k not in out:
                     out[k] = v

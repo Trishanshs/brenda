@@ -1098,9 +1098,10 @@ def test_build_time_capability_honesty_and_sanitizer_changes() -> None:
     assert check_request_capability("Send my summary draft to my email every morning")["capability"] == "email_send"
     assert check_request_capability("Check three URLs daily and notify me if any page changes")["capability"] == "stateful_diff"
     assert check_request_capability("Delete all drafts older than a month")["capability"] == "draft_delete"
-    # Legit requests MUST pass
+    # Legit requests MUST pass (including noun phrase "status update"!)
     assert check_request_capability("Turn my pasted notes into a LinkedIn post and an email subject line") is None
     assert check_request_capability("Search my Brain for pricing and give me a bullet summary") is None
+    assert check_request_capability("Every Monday, draft a status update from my Tasks ledger and post it to my webhook") is None
 
     g = {
         "nodes": [
@@ -1117,6 +1118,22 @@ def test_build_time_capability_honesty_and_sanitizer_changes() -> None:
     assert any("sample URL literal" in c for c in changes)
     assert any("human_gate" in c for c in changes)
     assert DAGExecutor.validate_graph(clean)["valid"] is True
+
+
+def test_trigger_exposes_input_dict_for_double_brace_refs(db: SovereignDB) -> None:
+    ex = DAGExecutor(db=db, llm_tiered_fn=lambda p, **kw: "ok")
+    res = ex.execute(
+        {
+            "nodes": [
+                {"id": "1", "type": "trigger_manual", "params": {}},
+                {"id": "2", "type": "format_text", "params": {"template": "U={{ node.1.input.url }}"}},
+            ],
+            "edges": [{"source": "1", "target": "2"}],
+        },
+        payload={"url": "https://example.org/r15"},
+    )
+    assert res["status"] == "completed"
+    assert res["node_results"]["2"]["text"] == "U=https://example.org/r15"
 
 
 def test_http_request_sends_idempotency_key_header(db: SovereignDB) -> None:
