@@ -1,0 +1,169 @@
+{
+  "total_bytes": 350643,
+  "reindex_ms": 8310.19,
+  "uploaded_stats": {
+    "scanned_invoices_20p.pdf": {
+      "chunk_count": 20,
+      "upload_ms": 7096.87,
+      "bytes": 102941
+    },
+    "legacy_ops_manual_70p.pdf": {
+      "chunk_count": 280,
+      "upload_ms": 368.12,
+      "bytes": 74193
+    },
+    "compliance_audit_60p.pdf": {
+      "chunk_count": 240,
+      "upload_ms": 323.92,
+      "bytes": 63813
+    },
+    "enterprise_handbook_long.docx": {
+      "chunk_count": 170,
+      "upload_ms": 314.19,
+      "bytes": 40983
+    },
+    "vendor_catalog_wide.csv": {
+      "chunk_count": 150,
+      "upload_ms": 166.62,
+      "bytes": 63025
+    },
+    "engineering_wiki_messy.md": {
+      "chunk_count": 60,
+      "upload_ms": 40.38,
+      "bytes": 5688
+    }
+  },
+  "parse_failures": [],
+  "overall_recall_at_5": 0.8667,
+  "parseable_recall_at_5": 0.9286,
+  "median_search_ms": 2967.38,
+  "by_format": {
+    "pdf_native": {
+      "count": 6,
+      "recall_at_5": 1.0
+    },
+    "docx_long": {
+      "count": 4,
+      "recall_at_5": 1.0
+    },
+    "csv_wide": {
+      "count": 2,
+      "recall_at_5": 0.5
+    },
+    "md_messy": {
+      "count": 2,
+      "recall_at_5": 1.0
+    },
+    "pdf_scanned": {
+      "count": 1,
+      "recall_at_5": 0.0
+    }
+  },
+  "details": [
+    {
+      "id": "m_01",
+      "format": "pdf_native",
+      "recall_at_5": true,
+      "latency_ms": 7309.69,
+      "used_sql": false
+    },
+    {
+      "id": "m_02",
+      "format": "pdf_native",
+      "recall_at_5": true,
+      "latency_ms": 4739.57,
+      "used_sql": false
+    },
+    {
+      "id": "m_03",
+      "format": "pdf_native",
+      "recall_at_5": true,
+      "latency_ms": 2782.67,
+      "used_sql": false
+    },
+    {
+      "id": "m_04",
+      "format": "pdf_native",
+      "recall_at_5": true,
+      "latency_ms": 2613.52,
+      "used_sql": false
+    },
+    {
+      "id": "m_05",
+      "format": "pdf_native",
+      "recall_at_5": true,
+      "latency_ms": 4935.13,
+      "used_sql": false
+    },
+    {
+      "id": "m_06",
+      "format": "pdf_native",
+      "recall_at_5": true,
+      "latency_ms": 3131.88,
+      "used_sql": false
+    },
+    {
+      "id": "m_07",
+      "format": "docx_long",
+      "recall_at_5": true,
+      "latency_ms": 2967.38,
+      "used_sql": false
+    },
+    {
+      "id": "m_08",
+      "format": "docx_long",
+      "recall_at_5": true,
+      "latency_ms": 1503.48,
+      "used_sql": false
+    },
+    {
+      "id": "m_09",
+      "format": "docx_long",
+      "recall_at_5": true,
+      "latency_ms": 2475.12,
+      "used_sql": false
+    },
+    {
+      "id": "m_10",
+      "format": "docx_long",
+      "recall_at_5": true,
+      "latency_ms": 4946.46,
+      "used_sql": false
+    },
+    {
+      "id": "m_11",
+      "format": "csv_wide",
+      "recall_at_5": true,
+      "latency_ms": 5293.66,
+      "used_sql": false
+    },
+    {
+      "id": "m_12",
+      "format": "csv_wide",
+      "recall_at_5": false,
+      "latency_ms": 5511.12,
+      "used_sql": true
+    },
+    {
+      "id": "m_13",
+      "format": "md_messy",
+      "recall_at_5": true,
+      "latency_ms": 466.94,
+      "used_sql": false
+    },
+    {
+      "id": "m_14",
+      "format": "md_messy",
+      "recall_at_5": true,
+      "latency_ms": 2832.13,
+      "used_sql": false
+    },
+    {
+      "id": "m_15",
+      "format": "pdf_scanned",
+      "recall_at_5": false,
+      "latency_ms": 681.77,
+      "used_sql": false
+    }
+  ]
+}

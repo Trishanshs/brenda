@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "q_001",
+    "format": "pdf",
+    "expected_doc": "atlas_gateway_spec.pdf",
+    "question": "What is the Atlas API Gateway gRPC keepalive interval?",
+    "ground_truth": "45 seconds",
+    "expected_keywords": [
+      "45"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_002",
+    "format": "pdf",
+    "expected_doc": "atlas_gateway_spec.pdf",
+    "question": "What is the default burst allowance per API key in Atlas?",
+    "ground_truth": "2400 requests per minute",
+    "expected_keywords": [
+      "2400"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_003",
+    "format": "pdf",
+    "expected_doc": "atlas_gateway_spec.pdf",
+    "question": "Which TLS version does Atlas API Gateway require?",
+    "ground_truth": "TLS 1.3",
+    "expected_keywords": [
+      "1.3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_004",
+    "format": "pdf",
+    "expected_doc": "borealis_storage_design.pdf",
+    "question": "What erasure coding scheme does Borealis Object Store use?",
+    "ground_truth": "Reed-Solomon 10+4",
+    "expected_keywords": [
+      "10+4"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_005",
+    "format": "pdf",
+    "expected_doc": "borealis_storage_design.pdf",
+    "question": "Above what size does Borealis split objects into multipart chunks?",
+    "ground_truth": "128 MB",
+    "expected_keywords": [
+      "128"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_006",
+    "format": "pdf",
+    "expected_doc": "borealis_storage_design.pdf",
+    "question": "Which checksum algorithm does Borealis bitrot scrubbing use?",
+    "ground_truth": "BLAKE3",
+    "expected_keywords": [
+      "blake3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_007",
+    "format": "pdf",
+    "expected_doc": "cygnus_ml_platform.pdf",
+    "question": "How many inference pods can Cygnus pack per L40S GPU?",
+    "ground_truth": "4",
+    "expected_keywords": [
+      "4"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_008",
+    "format": "pdf",
+    "expected_doc": "cygnus_ml_platform.pdf",
+    "question": "After how many days do staging model artifacts expire in Cygnus?",
+    "ground_truth": "21 days",
+    "expected_keywords": [
+      "21"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_009",
+    "format": "pdf",
+    "expected_doc": "cygnus_ml_platform.pdf",
+    "question": "What is the p99 latency target for Cygnus online feature lookups?",
+    "ground_truth": "18 milliseconds",
+    "expected_keywords": [
+      "18"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_010",
+    "format": "pdf",
+    "expected_doc": "draco_ci_pipeline.pdf",
+    "question": "How much RAM do Draco Linux build runners have?",
+    "ground_truth": "64 GB",
+    "expected_keywords": [
+      "64"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_011",
+    "format": "pdf",
+    "expected_doc": "draco_ci_pipeline.pdf",
+    "question": "What tool signs Draco release tarballs?",
+    "ground_truth": "Sigstore Cosign",
+    "expected_keywords": [
+      "cosign"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_012",
+    "format": "pdf",
+    "expected_doc": "electra_billing_engine.pdf",
+    "question": "At what UTC time does Electra usage metering close each month?",
+    "ground_truth": "00:15 UTC",
+    "expected_keywords": [
+      "00:15"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_013",
+    "format": "pdf",
+    "expected_doc": "electra_billing_engine.pdf",
+    "question": "How long are Electra billing idempotency keys retained?",
+    "ground_truth": "90 days",
+    "expected_keywords": [
+      "90"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_014",
+    "format": "pdf",
+    "expected_doc": "falcon_cdn_edge.pdf",
+    "question": "How many edge POPs does Falcon CDN operate?",
+    "ground_truth": "42",
+    "expected_keywords": [
+      "42"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_015",
+    "format": "pdf",
+    "expected_doc": "falcon_cdn_edge.pdf",
+    "question": "What Brotli compression quality does Falcon CDN use?",
+    "ground_truth": "quality 6",
+    "expected_keywords": [
+      "6"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_016",
+    "format": "pdf",
+    "expected_doc": "gemini_db_ha.pdf",
+    "question": "What is the Raft election timeout in GeminiDB?",
+    "ground_truth": "300 ms",
+    "expected_keywords": [
+      "300"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_017",
+    "format": "pdf",
+    "expected_doc": "gemini_db_ha.pdf",
+    "question": "How many days of point-in-time recovery does GeminiDB support?",
+    "ground_truth": "35 days",
+    "expected_keywords": [
+      "35"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_018",
+    "format": "pdf",
+    "expected_doc": "helios_observability.pdf",
+    "question": "For how many days are Helios logs indexed in OpenSearch?",
+    "ground_truth": "30 days",
+    "expected_keywords": [
+      "30"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_019",
+    "format": "pdf",
+    "expected_doc": "helios_observability.pdf",
+    "question": "What percentage of healthy traces does Helios tail sampling retain?",
+    "ground_truth": "5%",
+    "expected_keywords": [
+      "5%"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_020",
+    "format": "pdf",
+    "expected_doc": "helios_observability.pdf",
+    "question": "What is the PagerDuty routing key for Helios Sev-1 incidents?",
+    "ground_truth": "PD-HELIOS-44",
+    "expected_keywords": [
+      "pd-helios-44"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_021",
+    "format": "docx",
+    "expected_doc": "hr_benefits_2026.docx",
+    "question": "What is the annual wellness reimbursement in hr_benefits_2026.docx?",
+    "ground_truth": "$900",
+    "expected_keywords": [
+      "900"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_022",
+    "format": "docx",
+    "expected_doc": "hr_benefits_2026.docx",
+    "question": "What is the monthly transit commuter benefit cap?",
+    "ground_truth": "$315",
+    "expected_keywords": [
+      "315"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_023",
+    "format": "docx",
+    "expected_doc": "hr_benefits_2026.docx",
+    "question": "What is the annual tuition assistance limit?",
+    "ground_truth": "$5,250",
+    "expected_keywords": [
+      "5,250",
+      "5250"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_024",
+    "format": "docx",
+    "expected_doc": "it_device_policy.docx",
+    "question": "How much unified memory do standard developer laptops have in it_device_policy.docx?",
+    "ground_truth": "36 GB",
+    "expected_keywords": [
+      "36"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_025",
+    "format": "docx",
+    "expected_doc": "it_device_policy.docx",
+    "question": "After how many minutes must the screen lock activate per IT policy?",
+    "ground_truth": "5 minutes",
+    "expected_keywords": [
+      "5"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_026",
+    "format": "docx",
+    "expected_doc": "it_device_policy.docx",
+    "question": "Within how many hours must a lost laptop be reported?",
+    "ground_truth": "2 hours",
+    "expected_keywords": [
+      "2"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_027",
+    "format": "docx",
+    "expected_doc": "legal_nda_playbook.docx",
+    "question": "What is the confidentiality survival term for standard mutual NDAs?",
+    "ground_truth": "3 years",
+    "expected_keywords": [
+      "3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_028",
+    "format": "docx",
+    "expected_doc": "legal_nda_playbook.docx",
+    "question": "Which state's law governs standard mutual NDAs?",
+    "ground_truth": "Delaware",
+    "expected_keywords": [
+      "delaware"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_029",
+    "format": "docx",
+    "expected_doc": "legal_nda_playbook.docx",
+    "question": "Who must approve residual knowledge clauses in NDAs?",
+    "ground_truth": "General Counsel",
+    "expected_keywords": [
+      "general counsel"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_030",
+    "format": "docx",
+    "expected_doc": "procurement_sop.docx",
+    "question": "Above what dollar amount are three vendor quotes required in procurement_sop.docx?",
+    "ground_truth": "$25,000",
+    "expected_keywords": [
+      "25,000",
+      "25000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_031",
+    "format": "docx",
+    "expected_doc": "procurement_sop.docx",
+    "question": "Who must sign off on annual SaaS contracts exceeding $100,000?",
+    "ground_truth": "VP Finance",
+    "expected_keywords": [
+      "vp finance"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_032",
+    "format": "docx",
+    "expected_doc": "incident_comms_plan.docx",
+    "question": "Within how many minutes must the external status page be updated for a Sev-1?",
+    "ground_truth": "15 minutes",
+    "expected_keywords": [
+      "15"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_033",
+    "format": "docx",
+    "expected_doc": "incident_comms_plan.docx",
+    "question": "Within how many business hours must blameless postmortems be published?",
+    "ground_truth": "48 business hours",
+    "expected_keywords": [
+      "48"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_034",
+    "format": "docx",
+    "expected_doc": "office_safety_manual.docx",
+    "question": "At what local time do visitor badges expire?",
+    "ground_truth": "18:00",
+    "expected_keywords": [
+      "18:00"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_035",
+    "format": "docx",
+    "expected_doc": "office_safety_manual.docx",
+    "question": "What is the primary fire evacuation assembly point for HQ?",
+    "ground_truth": "Plaza North Sector B",
+    "expected_keywords": [
+      "plaza north sector b"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_036",
+    "format": "docx",
+    "expected_doc": "data_classification.docx",
+    "question": "What classification level applies to customer SSNs and payment PANs?",
+    "ground_truth": "Level-4 Restricted",
+    "expected_keywords": [
+      "level-4"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_037",
+    "format": "docx",
+    "expected_doc": "data_classification.docx",
+    "question": "After how many days are Level-2 Internal logs purged?",
+    "ground_truth": "180 days",
+    "expected_keywords": [
+      "180"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_038",
+    "format": "docx",
+    "expected_doc": "partner_onboarding.docx",
+    "question": "What is the partner sandbox API quota?",
+    "ground_truth": "1000 req/min",
+    "expected_keywords": [
+      "1000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_039",
+    "format": "docx",
+    "expected_doc": "partner_onboarding.docx",
+    "question": "During what hours EST are dedicated partner Slack channels staffed?",
+    "ground_truth": "09:00-17:00 EST",
+    "expected_keywords": [
+      "09:00",
+      "17:00"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_040",
+    "format": "docx",
+    "expected_doc": "partner_onboarding.docx",
+    "question": "Which API version certification must partners pass before go-live?",
+    "ground_truth": "API v3",
+    "expected_keywords": [
+      "v3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_041",
+    "format": "csv",
+    "expected_doc": "hr_roster_wide.csv",
+    "question": "What is Omar Khan's salary_usd in hr_roster_wide.csv?",
+    "ground_truth": "215000",
+    "expected_keywords": [
+      "215000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_042",
+    "format": "csv",
+    "expected_doc": "hr_roster_wide.csv",
+    "question": "What is the total salary_usd for Engineering in hr_roster_wide.csv?",
+    "ground_truth": "420000",
+    "expected_keywords": [
+      "420000",
+      "420,000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_043",
+    "format": "csv",
+    "expected_doc": "hr_roster_wide.csv",
+    "question": "How many employees are in SF in hr_roster_wide.csv?",
+    "ground_truth": "3",
+    "expected_keywords": [
+      "3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_044",
+    "format": "csv",
+    "expected_doc": "hw_inventory_wide.csv",
+    "question": "Who is the supplier for NVMe-4TB in hw_inventory_wide.csv?",
+    "ground_truth": "Kioxia",
+    "expected_keywords": [
+      "kioxia"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_045",
+    "format": "csv",
+    "expected_doc": "hw_inventory_wide.csv",
+    "question": "What is the total stock_qty across EMEA in hw_inventory_wide.csv?",
+    "ground_truth": "52",
+    "expected_keywords": [
+      "52"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_046",
+    "format": "csv",
+    "expected_doc": "hw_inventory_wide.csv",
+    "question": "Which product has the highest unit_cost in hw_inventory_wide.csv?",
+    "ground_truth": "Rack-42U",
+    "expected_keywords": [
+      "rack-42u"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_047",
+    "format": "csv",
+    "expected_doc": "k8s_clusters.csv",
+    "question": "What is the total monthly_cost for region us-east-1 in k8s_clusters.csv?",
+    "ground_truth": "14000",
+    "expected_keywords": [
+      "14000",
+      "14,000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_048",
+    "format": "csv",
+    "expected_doc": "k8s_clusters.csv",
+    "question": "How many vcpus does cl-prod-2 have in k8s_clusters.csv?",
+    "ground_truth": "32",
+    "expected_keywords": [
+      "32"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_049",
+    "format": "csv",
+    "expected_doc": "support_tickets.csv",
+    "question": "Who is assigned to TK-903 in support_tickets.csv?",
+    "ground_truth": "Priya",
+    "expected_keywords": [
+      "priya"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_050",
+    "format": "csv",
+    "expected_doc": "support_tickets.csv",
+    "question": "How many P1 tickets are in support_tickets.csv?",
+    "ground_truth": "2",
+    "expected_keywords": [
+      "2"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_051",
+    "format": "csv",
+    "expected_doc": "support_tickets.csv",
+    "question": "What is the total hours_open for P1 tickets in support_tickets.csv?",
+    "ground_truth": "8",
+    "expected_keywords": [
+      "8"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_052",
+    "format": "csv",
+    "expected_doc": "marketing_q4.csv",
+    "question": "What is the total spend_usd for region NA in marketing_q4.csv?",
+    "ground_truth": "36000",
+    "expected_keywords": [
+      "36000",
+      "36,000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_053",
+    "format": "csv",
+    "expected_doc": "marketing_q4.csv",
+    "question": "Which channel is CMP-4 in marketing_q4.csv?",
+    "ground_truth": "email",
+    "expected_keywords": [
+      "email"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_054",
+    "format": "csv",
+    "expected_doc": "equity_grants.csv",
+    "question": "How many vested_shares does Alice have in equity_grants.csv?",
+    "ground_truth": "7500",
+    "expected_keywords": [
+      "7500",
+      "7,500"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_055",
+    "format": "csv",
+    "expected_doc": "equity_grants.csv",
+    "question": "What is the total shares across all grants in equity_grants.csv?",
+    "ground_truth": "33000",
+    "expected_keywords": [
+      "33000",
+      "33,000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_056",
+    "format": "csv",
+    "expected_doc": "server_assets.csv",
+    "question": "What OS is running on db-01 in server_assets.csv?",
+    "ground_truth": "Debian 12",
+    "expected_keywords": [
+      "debian 12"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_057",
+    "format": "csv",
+    "expected_doc": "server_assets.csv",
+    "question": "How many assets have patch_cycle weekly in server_assets.csv?",
+    "ground_truth": "2",
+    "expected_keywords": [
+      "2"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_058",
+    "format": "csv",
+    "expected_doc": "q4_invoices.csv",
+    "question": "What is the amount_usd for Snowflake in q4_invoices.csv?",
+    "ground_truth": "27400",
+    "expected_keywords": [
+      "27400",
+      "27,400"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_059",
+    "format": "csv",
+    "expected_doc": "q4_invoices.csv",
+    "question": "What is the total amount_usd for paid yes invoices in q4_invoices.csv?",
+    "ground_truth": "45900",
+    "expected_keywords": [
+      "45900",
+      "45,900"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_060",
+    "format": "csv",
+    "expected_doc": "q4_invoices.csv",
+    "question": "Which vendor has invoice_no INV-703 in q4_invoices.csv?",
+    "ground_truth": "Cloudflare",
+    "expected_keywords": [
+      "cloudflare"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_061",
+    "format": "md",
+    "expected_doc": "runbook_kafka.md",
+    "question": "What is the default Kafka topic partition count in runbook_kafka.md?",
+    "ground_truth": "24",
+    "expected_keywords": [
+      "24"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_062",
+    "format": "md",
+    "expected_doc": "runbook_kafka.md",
+    "question": "What consumer lag threshold pages on-call in runbook_kafka.md?",
+    "ground_truth": "50000",
+    "expected_keywords": [
+      "50000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_063",
+    "format": "md",
+    "expected_doc": "runbook_kafka.md",
+    "question": "What is the Kafka log retention in hours?",
+    "ground_truth": "168 hours",
+    "expected_keywords": [
+      "168"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_064",
+    "format": "md",
+    "expected_doc": "runbook_postgres.md",
+    "question": "What is PgBouncer max_client_conn in runbook_postgres.md?",
+    "ground_truth": "2000",
+    "expected_keywords": [
+      "2000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_065",
+    "format": "md",
+    "expected_doc": "runbook_postgres.md",
+    "question": "What is the autovacuum scale factor on ledger tables?",
+    "ground_truth": "0.05",
+    "expected_keywords": [
+      "0.05"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_066",
+    "format": "md",
+    "expected_doc": "runbook_postgres.md",
+    "question": "When do pgBackRest full backups run?",
+    "ground_truth": "Sunday 01:00 UTC",
+    "expected_keywords": [
+      "01:00"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_067",
+    "format": "md",
+    "expected_doc": "runbook_redis.md",
+    "question": "What is the Redis maxmemory-policy in runbook_redis.md?",
+    "ground_truth": "allkeys-lru",
+    "expected_keywords": [
+      "allkeys-lru"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_068",
+    "format": "md",
+    "expected_doc": "runbook_redis.md",
+    "question": "What AOF fsync mode does Redis use?",
+    "ground_truth": "everysec",
+    "expected_keywords": [
+      "everysec"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_069",
+    "format": "md",
+    "expected_doc": "api_versioning_guide.md",
+    "question": "For how many months are deprecated API versions supported?",
+    "ground_truth": "12 months",
+    "expected_keywords": [
+      "12"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_070",
+    "format": "md",
+    "expected_doc": "api_versioning_guide.md",
+    "question": "Which header must API clients pass for versioning?",
+    "ground_truth": "X-API-Version: 2026-09",
+    "expected_keywords": [
+      "x-api-version",
+      "2026-09"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_071",
+    "format": "md",
+    "expected_doc": "terraform_standards.md",
+    "question": "What S3 bucket stores Terraform remote state?",
+    "ground_truth": "tf-state-prod-991",
+    "expected_keywords": [
+      "tf-state-prod-991"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_072",
+    "format": "md",
+    "expected_doc": "terraform_standards.md",
+    "question": "What is the minimum Terraform CLI version?",
+    "ground_truth": "1.9.0",
+    "expected_keywords": [
+      "1.9.0"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_073",
+    "format": "md",
+    "expected_doc": "observability_slo.md",
+    "question": "What is the Checkout API p99 latency target in observability_slo.md?",
+    "ground_truth": "320 ms",
+    "expected_keywords": [
+      "320"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_074",
+    "format": "md",
+    "expected_doc": "observability_slo.md",
+    "question": "What is the Search API availability target?",
+    "ground_truth": "99.95%",
+    "expected_keywords": [
+      "99.95%"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_075",
+    "format": "md",
+    "expected_doc": "release_checklist.md",
+    "question": "When does the production deploy freeze begin in release_checklist.md?",
+    "ground_truth": "December 22 at 17:00 UTC",
+    "expected_keywords": [
+      "december 22",
+      "17:00"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_076",
+    "format": "md",
+    "expected_doc": "release_checklist.md",
+    "question": "What command aborts a canary deployment?",
+    "ground_truth": "deployctl abort --canary",
+    "expected_keywords": [
+      "deployctl abort"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_077",
+    "format": "md",
+    "expected_doc": "zero_trust_ssh.md",
+    "question": "After how many hours do short-lived SSH certificates expire?",
+    "ground_truth": "4 hours",
+    "expected_keywords": [
+      "4"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_078",
+    "format": "md",
+    "expected_doc": "zero_trust_ssh.md",
+    "question": "What port does the SSH bastion listen on?",
+    "ground_truth": "2222",
+    "expected_keywords": [
+      "2222"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_079",
+    "format": "md",
+    "expected_doc": "zero_trust_ssh.md",
+    "question": "What hardware device is required for root escalation?",
+    "ground_truth": "YubiKey",
+    "expected_keywords": [
+      "yubikey"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_080",
+    "format": "md",
+    "expected_doc": "zero_trust_ssh.md",
+    "question": "What is the SSH bastion hostname?",
+    "ground_truth": "bastion.internal.example",
+    "expected_keywords": [
+      "bastion.internal.example"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "q_081",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Wi-Fi password for the HQ guest network in office_safety_manual.docx?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_082",
+    "format": "none",
+    "expected_doc": null,
+    "question": "Which Kubernetes CNI plugin does k8s_clusters.csv use?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_083",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the CEO's salary in hr_roster_wide.csv?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_084",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What port does Borealis Object Store use for FTP transfers?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_085",
+    "format": "none",
+    "expected_doc": null,
+    "question": "Which insurance carrier underwrites HR dental plans in hr_benefits_2026.docx?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_086",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Redis Sentinel quorum count in runbook_redis.md?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_087",
+    "format": "none",
+    "expected_doc": null,
+    "question": "How much did marketing_q4.csv spend on TV commercials?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_088",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Draco CI/CD Windows runner GPU model?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_089",
+    "format": "none",
+    "expected_doc": null,
+    "question": "Who is the vendor contact phone number for CiscoNet in hw_inventory_wide.csv?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_090",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Kafka Zookeeper heap size in runbook_kafka.md?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_091",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the SLA penalty percentage in electra_billing_engine.pdf?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_092",
+    "format": "none",
+    "expected_doc": null,
+    "question": "Which S3 Glacier tier does pgBackRest use in runbook_postgres.md?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_093",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Falcon Edge CDN IPv6 BGP ASN?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_094",
+    "format": "none",
+    "expected_doc": null,
+    "question": "How many PTO days do interns receive in hr_benefits_2026.docx?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_095",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the equity strike price for Alice in equity_grants.csv?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_096",
+    "format": "none",
+    "expected_doc": null,
+    "question": "Which browser version is required for partner-portal.example?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_097",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Cygnus ML Platform training budget for Q1 2027?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_098",
+    "format": "none",
+    "expected_doc": null,
+    "question": "Who approved invoice INV-702 in q4_invoices.csv?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_099",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Terraform state KMS key ARN in terraform_standards.md?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q_100",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Atlas API Gateway WebSocket frame size limit?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  }
+]

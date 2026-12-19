@@ -1,0 +1,121 @@
+{
+  "harbor_pine_handbook_v3_2.docx": {
+    "section_count": 18,
+    "chunk_count": 18,
+    "meta": 2,
+    "sections": [
+      {
+        "page_num": 1,
+        "section_header": "Introduction",
+        "text": "Harbor & Pine Coffee Roasters\nOperations & Staff Handbook\nVersion 3.2  |  Effective 1 March 2026  |  Owner: Marta Kowalczyk, Operations Manager"
+      },
+      {
+        "page_num": 1,
+        "section_header": "1. About This Handbook",
+        "text": "This handbook applies to everyone who works at our three cafés (Dockside, Millrace and Foundry Row) and at the roastery in Tanner's Yard. It replaces version 3.1, which was issued on 1 September 2025. If something here is unclear, ask your site manager first and the Operations Manager second. A summary of what changed in each version is in section 10."
+      },
+      {
+        "page_num": 1,
+        "section_header": "2. Locations and Opening Hours",
+        "text": "--- Table 1 ---\nHeaders: Location | Opens | Closes | Notes\nRow 2 | Location: Dockside | Opens: 6:30 am | Closes: 6:00 pm | Notes: Busiest site; commuter rush 7:30–9:00 am\nRow 3 | Location: Millrace | Opens: 7:00 am | Closes: 5:30 pm | Notes: Seating for 28; dogs welcome on the terrace\nRow 4 | Location: Foundry Row | Opens: 7:30 am | Closes: 5:00 pm | Notes: Opening time moved from 7:00 am in version 3.2\nThe roastery at Tanner's Yard is not open to the public. On roast days the roasting team starts at 5:30 am."
+      },
+      {
+        "page_num": 1,
+        "section_header": "3. Roasting",
+        "text": "We roast on Tuesdays, Thursdays and Saturdays using the 15 kg drum roaster, which everyone calls Bertha. The 5 kg sample roaster is used for cupping and trial roasts on Mondays only.\nGreen coffee must be stored below 24°C at a relative humidity of 50–60%. Freshly roasted beans rest for at least 48 hours before they are packed for sale.\nWholesale roast-to-order requests must be placed by 2:00 pm on the day before the scheduled roast day. Orders received after that time are moved to the next roast day."
+      },
+      {
+        "page_num": 1,
+        "section_header": "4. Green Coffee Suppliers",
+        "text": "Prices below were last updated on 1 March 2026. They exclude VAT and shipping.\n--- Table 2 ---\nHeaders: Coffee | Supplier | Price per kg (GBP) | Lead time\nRow 2 | Coffee: Ethiopia Guji | Supplier: Abaya Trading | Price per kg (GBP): £11.20 | Lead time: 5 weeks\nRow 3 | Coffee: Colombia Huila | Supplier: Cordillera Imports | Price per kg (GBP): £8.90 | Lead time: 3 weeks\nRow 4 | Coffee: Brazil Cerrado | Supplier: Santos Direct | Price per kg (GBP): £7.35 | Lead time: 4 weeks\nRow 5 | Coffee: Kenya AA | Supplier: Rift Valley Direct | Price per kg (GBP): £12.60 | Lead time: 6 weeks"
+      },
+      {
+        "page_num": 1,
+        "section_header": "5. Staff Policies > 5.1 Hours and breaks",
+        "text": "Staff receive a paid 10-minute rest break for every 4 hours worked. Shifts longer than 6 hours also include an unpaid 30-minute meal break."
+      },
+      {
+        "page_num": 1,
+        "section_header": "5. Staff Policies > 5.2 Shift swaps",
+        "text": "Swaps must be requested in the scheduling app at least 48 hours before the shift and approved by the site manager. Swaps requested with less notice are only approved in emergencies."
+      },
+      {
+        "page_num": 1,
+        "section_header": "5. Staff Policies > 5.3 Uniform",
+        "text": "Aprons are supplied free. Each staff member also receives a uniform allowance of £60 per year, paid against receipts for black or dark-grey trousers and non-slip shoes."
+      },
+      {
+        "page_num": 1,
+        "section_header": "5. Staff Policies > 5.4 Sick leave",
+        "text": "Tell your site manager at least 2 hours before your shift starts. A doctor's note is required once an absence lasts more than 3 consecutive days."
+      },
+      {
+        "page_num": 1,
+        "section_header": "5. Staff Policies > 5.5 Training",
+        "text": "New baristas complete 12 hours of supervised training before they work a shift alone. Latte art certification is optional and is offered twice a year."
+      },
+      {
+        "page_num": 1,
+        "section_header": "5. Staff Policies > 5.6 Staff discount",
+        "text": "Staff get 30% off drinks and 25% off retail bags of beans. The discount does not apply to gift cards or to items that are already reduced. It is separate from the customer loyalty scheme described in Appendix A."
+      },
+      {
+        "page_num": 1,
+        "section_header": "6. Food Safety and Cleaning",
+        "text": "The milk fridge must stay between 1°C and 4°C. Record the temperature twice a day: at opening and at 3:00 pm.\nThe cold cabinet must be at 5°C or below.\nBackflush espresso group heads with detergent every day at close, with a water-only rinse at midday.\nClean grinder burrs every Monday.\nDescale every espresso machine every 6 weeks.\nAllergens: the brownie contains gluten, eggs and walnuts. Oat milk is our default alternative milk."
+      },
+      {
+        "page_num": 1,
+        "section_header": "7. Cash Handling",
+        "text": "Each till starts the day with a float of £150. When a till holds more than £400, make a safe drop and record it in the cash log. Two staff members count each till at close. A discrepancy of up to £5 is noted in the log; anything larger is reported to the Operations Manager on the same day."
+      },
+      {
+        "page_num": 1,
+        "section_header": "8. Wholesale Customers",
+        "text": "The minimum wholesale order is 5 kg. We deliver on Wednesdays and Fridays. Delivery is free for orders over £120 within 10 miles of Tanner's Yard; smaller orders, or customers further away, pay a delivery charge of £8. Payment terms are 30 days. Overdue invoices incur a late fee of 2% per month on the overdue amount."
+      },
+      {
+        "page_num": 1,
+        "section_header": "9. Safety and Emergencies",
+        "text": "--- Table 3 ---\nHeaders: Location | Assembly point | First aider\nRow 2 | Location: Dockside | Assembly point: Salt Quay car park | First aider: Tomasz Weller\nRow 3 | Location: Millrace | Assembly point: Weir Bridge footpath | First aider: Ines Okafor\nRow 4 | Location: Foundry Row | Assembly point: Anvil Square | First aider: Ravi Desai\nRow 5 | Location: Roastery | Assembly point: Gate at Tanner's Yard | First aider: Marta Kowalczyk\nThe 24-hour operations emergency line is 0117 496 0142."
+      },
+      {
+        "page_num": 1,
+        "section_header": "10. Change Log > Version 3.2 (1 March 2026)",
+        "text": "Shift swap notice reduced from 72 hours to 48 hours.\nUniform allowance increased from £45 to £60 per year.\nFoundry Row opening time moved from 7:00 am to 7:30 am.\nBrazil Cerrado price increased from £6.80 to £7.35 per kg."
+      },
+      {
+        "page_num": 1,
+        "section_header": "10. Change Log > Version 3.1 (1 September 2025)",
+        "text": "Added the 25% staff discount on retail bags of beans.\nTraining before solo shifts increased from 8 hours to 12 hours.\nIntroduced the 72-hour notice rule for shift swaps."
+      },
+      {
+        "page_num": 1,
+        "section_header": "Appendix A: Customer Loyalty Scheme",
+        "text": "Customers collect one stamp per drink. After 9 stamps, the 10th drink is free. Stamps are not given for retail beans or gift card purchases. Staff cannot combine the staff discount with a free loyalty drink."
+      }
+    ]
+  },
+  "harbor_pine_handbook_v3_2.pdf": {
+    "section_count": 3,
+    "chunk_count": 10,
+    "meta": 3,
+    "sections": [
+      {
+        "page_num": 1,
+        "section_header": "Page 1 — Harbor & Pine Coffee Roasters",
+        "text": "Harbor & Pine Coffee Roasters\nOperations & Staff Handbook\nVersion 3.2  |  Effective 1 March 2026  |  Owner: Marta Kowalczyk, Operations Manager\n1. About This Handbook\nThis handbook applies to everyone who works at our three cafés (Dockside, Millrace and Foundry \nRow) and at the roastery in Tanner's Yard. It replaces version 3.1, which was issued on 1 \nSeptember 2025. If something here is unclear, ask your site manager first and the Operations \nManager second. A summary of what changed in each version is in section 10.\n2. Locations and Opening Hours\nLocation Opens Closes Notes\nDockside 6:30 am 6:00 pm Busiest site; commuter rush 7:30–9:00 \nam\nMillrace 7:00 am 5:30 pm Seating for 28; dogs welcome on the \nterrace\nFoundry Row 7:30 am 5:00 pm Opening time moved from 7:00 am in \nversion 3.2\nThe roastery at Tanner's Yard is not open to the public. On roast days the roasting team starts at \n5:30 am.\n3. Roasting\nWe roast on Tuesdays, Thursdays and Saturdays using the 15 kg drum roaster, which everyone \ncalls Bertha. The 5 kg sample roaster is used for cupping and trial roasts on Mondays only.\nGreen coffee must be stored below 24°C at a relative humidity of 50–60%. Freshly roasted beans \nrest for at least 48 hours before they are packed for sale.\nWholesale roast-to-order requests must be placed by 2:00 pm on the day before the scheduled \nroast day. Orders received after that time are moved to the next roast day.\n4. Green Coffee Suppliers\nPrices below were last updated on 1 March 2026. They exclude VAT and shipping.\nCoffee Supplier Price per kg (GBP) Lead time\nEthiopia Guji Abaya Trading £11.20 5 weeks\nColombia Huila Cordillera Imports £8.90 3 weeks\nBrazil Cerrado Santos Direct £7.35 4 weeks\nKenya AA Rift Valley Direct £12.60 6 weeks\n5. Staff Policies\n5.1 Hours and breaks\nStaff receive a paid 10-minute rest break for every 4 hours worked. Shifts longer than 6 hours also \ninclude an unpaid 30-minute meal break."
+      },
+      {
+        "page_num": 2,
+        "section_header": "Page 2 — 5.2 Shift swaps",
+        "text": "5.2 Shift swaps\nSwaps must be requested in the scheduling app at least 48 hours before the shift and approved by \nthe site manager. Swaps requested with less notice are only approved in emergencies.\n5.3 Uniform\nAprons are supplied free. Each staff member also receives a uniform allowance of £60 per year, \npaid against receipts for black or dark-grey trousers and non-slip shoes.\n5.4 Sick leave\nTell your site manager at least 2 hours before your shift starts. A doctor's note is required once an \nabsence lasts more than 3 consecutive days.\n5.5 Training\nNew baristas complete 12 hours of supervised training before they work a shift alone. Latte art \ncertification is optional and is offered twice a year.\n5.6 Staff discount\nStaff get 30% off drinks and 25% off retail bags of beans. The discount does not apply to gift cards \nor to items that are already reduced. It is separate from the customer loyalty scheme described in \nAppendix A.\n6. Food Safety and Cleaning\n• The milk fridge must stay between 1°C and 4°C. Record the temperature twice a day: at \nopening and at 3:00 pm.\n• The cold cabinet must be at 5°C or below.\n• Backflush espresso group heads with detergent every day at close, with a water-only rinse \nat midday.\n• Clean grinder burrs every Monday.\n• Descale every espresso machine every 6 weeks.\n• Allergens: the brownie contains gluten, eggs and walnuts. Oat milk is our default alternative \nmilk.\n7. Cash Handling\nEach till starts the day with a float of £150. When a till holds more than £400, make a safe drop \nand record it in the cash log. Two staff members count each till at close. A discrepancy of up to £5 \nis noted in the log; anything larger is reported to the Operations Manager on the same day.\n8. Wholesale Customers\nThe minimum wholesale order is 5 kg. We deliver on Wednesdays and Fridays. Delivery is free for \norders over £120 within 10 miles of Tanner's Yard; smaller orders, or customers further away, pay \na delivery charge of £8. Payment terms are 30 days. Overdue invoices incur a late fee of 2% per \nmonth on the overdue amount.\n9. Safety and Emergencies\nLocation Assembly point First aider\nDockside Salt Quay car park Tomasz Weller\nMillrace Weir Bridge footpath Ines Okafor\nFoundry Row Anvil Square Ravi Desai"
+      },
+      {
+        "page_num": 3,
+        "section_header": "Page 3 — Location Assembly point First aider",
+        "text": "Location Assembly point First aider\nRoastery Gate at Tanner's Yard Marta Kowalczyk\nThe 24-hour operations emergency line is 0117 496 0142.\n10. Change Log\nVersion 3.2 (1 March 2026)\n• Shift swap notice reduced from 72 hours to 48 hours.\n• Uniform allowance increased from £45 to £60 per year.\n• Foundry Row opening time moved from 7:00 am to 7:30 am.\n• Brazil Cerrado price increased from £6.80 to £7.35 per kg.\nVersion 3.1 (1 September 2025)\n• Added the 25% staff discount on retail bags of beans.\n• Training before solo shifts increased from 8 hours to 12 hours.\n• Introduced the 72-hour notice rule for shift swaps.\nAppendix A: Customer Loyalty Scheme\nCustomers collect one stamp per drink. After 9 stamps, the 10th drink is free. Stamps are not given \nfor retail beans or gift card purchases. Staff cannot combine the staff discount with a free loyalty \ndrink."
+      }
+    ]
+  }
+}

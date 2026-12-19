@@ -1,0 +1,265 @@
+/* ==========================================================================
+   BRENDA UI — Clay-Inspired Data & Workflow Design System
+   Warm alabaster canvas, crisp 1px grid borders, cobalt CTAs, pastel pills
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces — Clay Warm Alabaster (Light) & Deep Charcoal (Dark) */
+  --cl-bg-canvas: light-dark(#f8f7f4, #111215);
+  --cl-bg-sidebar: light-dark(#f2f1ed, #16181c);
+  --cl-bg-surface: light-dark(#ffffff, #1b1d22);
+  --cl-bg-subtle: light-dark(#f5f4f0, #21242b);
+  --cl-bg-hover: light-dark(rgba(24, 25, 31, 0.04), rgba(255, 255, 255, 0.045));
+  --cl-bg-selected: light-dark(rgba(37, 99, 235, 0.07), rgba(59, 130, 246, 0.14));
+
+  /* Crisp 1px Structural Borders */
+  --cl-border-subtle: light-dark(#eae8e3, #252830);
+  --cl-border-default: light-dark(#dcd9d2, #313540);
+  --cl-border-strong: light-dark(#c2bfb6, #454a59);
+
+  /* Typography */
+  --cl-fg-primary: light-dark(#18191f, #f1f2f5);
+  --cl-fg-secondary: light-dark(#52545e, #9ca0ad);
+  --cl-fg-muted: light-dark(#868892, #6b707d);
+
+  /* Primary Action — Clay Cobalt Blue */
+  --cl-blue: light-dark(#2563eb, #3b82f6);
+  --cl-blue-hover: light-dark(#1d4ed8, #60a5fa);
+  --cl-blue-subtle: light-dark(#eff6ff, rgba(59, 130, 246, 0.15));
+  --cl-blue-border: light-dark(#bfdbfe, rgba(59, 130, 246, 0.32));
+
+  /* Pastel Semantic & Enrichment Tokens (Harmonized with Brenda Mascot) */
+  --cl-periwinkle-bg: light-dark(#eef1fc, rgba(123, 144, 226, 0.15));
+  --cl-periwinkle-fg: light-dark(#4458b8, #93a5f0);
+  --cl-periwinkle-border: light-dark(#d4dcf9, rgba(123, 144, 226, 0.30));
+
+  --cl-mint-bg: light-dark(#eaf8f3, rgba(115, 203, 176, 0.14));
+  --cl-mint-fg: light-dark(#176951, #7dd8bc);
+  --cl-mint-border: light-dark(#c2eadc, rgba(115, 203, 176, 0.28));
+
+  --cl-amber-bg: light-dark(#fef6e7, rgba(245, 158, 11, 0.14));
+  --cl-amber-fg: light-dark(#9a5b08, #fbbf24);
+  --cl-amber-border: light-dark(#fde3b4, rgba(245, 158, 11, 0.28));
+
+  --cl-coral-bg: light-dark(#fdf0f0, rgba(240, 150, 149, 0.15));
+  --cl-coral-fg: light-dark(#a83837, #f59e9d);
+  --cl-coral-border: light-dark(#f9d3d3, rgba(240, 150, 149, 0.30));
+
+  /* Shadows — Minimal Micro-Elevation */
+  --cl-shadow-xs: light-dark(0 1px 2px rgba(18, 19, 26, 0.04), 0 1px 2px rgba(0, 0, 0, 0.25));
+  --cl-shadow-sm: light-dark(0 2px 6px rgba(18, 19, 26, 0.06), 0 4px 12px rgba(0, 0, 0, 0.32));
+
+  /* Radii & Typography */
+  --cl-r-xs: 5px;
+  --cl-r-sm: 7px;
+  --cl-r-md: 10px;
+  --cl-r-lg: 14px;
+  --cl-r-pill: 999px;
+
+  --cl-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --cl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Brand Icon Frame (Seamless on Clay's Warm Alabaster Sidebar)
+   -------------------------------------------------------------------------- */
+.cl-brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #f5f3ee;
+  border: 1px solid var(--cl-border-default);
+  box-shadow: var(--cl-shadow-xs);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cl-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.cl-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--cl-r-sm);
+  font-family: var(--cl-font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  transition: background 110ms ease, border-color 110ms ease, box-shadow 110ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cl-btn-primary {
+  background: var(--cl-blue);
+  color: #ffffff;
+  box-shadow: var(--cl-shadow-xs);
+}
+
+.cl-btn-primary:hover {
+  background: var(--cl-blue-hover);
+}
+
+.cl-btn-secondary {
+  background: var(--cl-bg-surface);
+  color: var(--cl-fg-primary);
+  border-color: var(--cl-border-default);
+  box-shadow: var(--cl-shadow-xs);
+}
+
+.cl-btn-secondary:hover {
+  background: var(--cl-bg-subtle);
+  border-color: var(--cl-border-strong);
+}
+
+.cl-btn-soft {
+  background: var(--cl-blue-subtle);
+  color: var(--cl-blue);
+  border-color: var(--cl-blue-border);
+}
+
+.cl-btn-soft:hover {
+  filter: brightness(0.97);
+}
+
+.cl-btn-ghost {
+  background: transparent;
+  color: var(--cl-fg-secondary);
+}
+
+.cl-btn-ghost:hover {
+  background: var(--cl-bg-hover);
+  color: var(--cl-fg-primary);
+}
+
+.cl-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--cl-r-xs);
+  display: inline-grid;
+  place-items: center;
+  color: var(--cl-fg-secondary);
+  transition: background 110ms, color 110ms;
+}
+
+.cl-icon-btn:hover {
+  background: var(--cl-bg-hover);
+  color: var(--cl-fg-primary);
+}
+
+.cl-icon-btn.is-active {
+  background: var(--cl-bg-selected);
+  color: var(--cl-blue);
+}
+
+/* --------------------------------------------------------------------------
+   Pastel Enrichment Pills & Badges
+   -------------------------------------------------------------------------- */
+.cl-pill {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--cl-r-pill);
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.cl-pill-periwinkle {
+  background: var(--cl-periwinkle-bg);
+  color: var(--cl-periwinkle-fg);
+  border-color: var(--cl-periwinkle-border);
+}
+
+.cl-pill-mint {
+  background: var(--cl-mint-bg);
+  color: var(--cl-mint-fg);
+  border-color: var(--cl-mint-border);
+}
+
+.cl-pill-amber {
+  background: var(--cl-amber-bg);
+  color: var(--cl-amber-fg);
+  border-color: var(--cl-amber-border);
+}
+
+.cl-pill-coral {
+  background: var(--cl-coral-bg);
+  color: var(--cl-coral-fg);
+  border-color: var(--cl-coral-border);
+}
+
+.cl-pill-neutral {
+  background: var(--cl-bg-subtle);
+  color: var(--cl-fg-secondary);
+  border-color: var(--cl-border-subtle);
+}
+
+.cl-kbd {
+  font-family: var(--cl-font-mono);
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--cl-bg-subtle);
+  border: 1px solid var(--cl-border-default);
+  color: var(--cl-fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Cards, Inputs & Data Grid Primitives
+   -------------------------------------------------------------------------- */
+.cl-card {
+  background: var(--cl-bg-surface);
+  border: 1px solid var(--cl-border-subtle);
+  border-radius: var(--cl-r-md);
+  box-shadow: var(--cl-shadow-xs);
+  padding: 14px 16px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cl-card-interactive:hover {
+  border-color: var(--cl-border-strong);
+  box-shadow: var(--cl-shadow-sm);
+}
+
+.cl-input {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--cl-r-sm);
+  background: var(--cl-bg-surface);
+  border: 1px solid var(--cl-border-default);
+  color: var(--cl-fg-primary);
+  font-size: 12.5px;
+  transition: border-color 110ms, box-shadow 110ms;
+}
+
+.cl-input:focus {
+  outline: none;
+  border-color: var(--cl-blue);
+  box-shadow: 0 0 0 2.5px var(--cl-blue-subtle);
+}

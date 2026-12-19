@@ -1,0 +1,1878 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      var s = "light dark";
+      try { s = localStorage.getItem("color-scheme") || "light dark"; } catch (e) {}
+      var m = document.querySelector('meta[name="color-scheme"]');
+      if (m) m.content = s;
+      var dark = s === "dark" || (s === "light dark" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.classList.toggle("light", !dark);
+    })();
+  </script>
+  <title>Brenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="brenda-ui.css" />
+  <link rel="stylesheet" href="sovereign-data.css" />
+  <link rel="stylesheet" href="builder-drawer.css" />
+  <link rel="stylesheet" href="finch-docs.css" />
+  <link rel="stylesheet" href="reui-shell.css" />
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="stylesheet" href="aura-studio.css" />
+  <link rel="stylesheet" href="assets/phosphor/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Unified Collapsible Navigation Sidebar (Tools with Icons) -->
+    <aside class="sidebar collapsed" id="app-sidebar">
+      <div class="sidebar-header">
+        <button class="workspace-btn" title="Brenda Workspace">
+          <img src="assets/brenda-logo.png" alt="Brenda" class="brand-logo" />
+          <span class="hide-collapsed" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Brenda</span>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav class="nav-tabs" role="tablist">
+          <button id="btn-sidebar-chat" class="sidebar-tool-btn nav-btn active" role="tab" title="Action Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="hide-collapsed">Chat</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="brain" role="tab" title="Brain">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/></svg>
+            <span class="hide-collapsed">Brain</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="draft" role="tab" title="Draft">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="hide-collapsed">Draft</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="aura" role="tab" title="Aura (Rephraser &amp; Profiles)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 18l.8 2 .8-2 2-.8-2-.8-.8-2-.8 2-2 .8 2 .8z"/></svg>
+            <span class="hide-collapsed">Aura</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="ledger" role="tab" title="Ledger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+            <span class="hide-collapsed">Ledger</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="dag" role="tab" title="DAG Engine">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/><circle cx="18" cy="6" r="3"/><path d="M18 9v6"/></svg>
+            <span class="hide-collapsed">DAG Engine</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="site-architect" role="tab" title="Site Architect (Studio)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <span class="hide-collapsed">Site Architect</span>
+          </button>
+          <button class="sidebar-tool-btn nav-btn" data-tab="api-keys" role="tab" title="API Keys">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span class="hide-collapsed">API Keys</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div style="display:flex;align-items:center;gap:4px;" class="sidebar-footer-actions">
+          <button id="btn-theme-toggle" class="shell-icon-btn theme-toggle-btn" type="button" title="Toggle light / dark theme" aria-label="Toggle color theme">
+            <span class="theme-icon-light" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+            <span class="theme-icon-dark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          </button>
+          <button id="btn-collapse-sidebar" class="shell-icon-btn" type="button" title="Toggle sidebar (⌘B)" aria-label="Toggle sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+          <button id="btn-open-settings" class="shell-icon-btn" title="Settings &amp; MCP">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+        <div class="ai-badge hide-collapsed" title="Brenda Local AI">AI</div>
+      </div>
+    </aside>
+
+    <!-- Main Column: TopHeader + Workspace/Chat Split -->
+    <div class="main-col">
+      <header class="top-header">
+        <div class="breadcrumb">
+          <span class="crumb-strong">~</span>
+          <span class="crumb-sep">/</span>
+          <span>brenda</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-strong" id="header-tab-name">chat</span>
+        </div>
+
+        <div class="header-actions" style="position:relative;">
+          <button type="button" class="status-pill" id="health-pill" title="Click for hardware &amp; model download status" style="cursor:pointer;border:1px solid var(--border);background:var(--surface);">Connecting…</button>
+          <div id="onboarding-popover" class="hidden" style="position:absolute;top:calc(100% + 8px);right:0;width:300px;background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:10px;padding:12px;box-shadow:0 10px 25px rgba(0,0,0,0.12);z-index:200;font-size:12px;">
+            <div id="onboarding-hw-summary" style="font-weight:600;margin-bottom:6px;">Detecting hardware…</div>
+            <div id="onboarding-dl-status" style="color:var(--muted,#6b7280);margin-bottom:10px;">Checking local model weights…</div>
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+              <button type="button" id="btn-onboarding-pause" class="btn-outline-sm hidden">Pause</button>
+              <button type="button" id="btn-customize-tiers" class="btn-outline-sm" style="margin-left:auto;">Customize Tiers</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-row">
+        <main class="workspace hidden">
+          <!-- 1. BRAIN (finch-os Knowledge Base UI) -->
+          <section id="tab-brain" class="tab-panel">
+            <div class="brain-layout">
+              <aside class="brain-sidebar">
+                <div class="chat-section-head">
+                  <span>KNOWLEDGE BASE</span>
+                  <button id="btn-brain-quick-add" class="icon-btn" title="Paste Text Note">+</button>
+                </div>
+                <button class="kb-nav-item active" data-kb-folder="all"><i class="ph ph-files" aria-hidden="true"></i> All Documents</button>
+                <div class="chat-history-label">FOLDERS</div>
+                <ul id="brain-folders-list" class="kb-folders-list"></ul>
+              </aside>
+
+              <div class="brain-main">
+                <div class="brain-topbar">
+                  <div class="row" style="flex:1; max-width:420px;">
+                    <input id="brain-query" type="text" placeholder="Search your second brain..." />
+                    <button id="btn-brain-search" class="btn-primary">Search</button>
+                  </div>
+                  <div class="row">
+                    <span class="pill" id="brain-count-pill">0 docs</span>
+                    <button id="btn-brain-upload-trigger" class="btn-secondary" style="width:auto;">↑ Upload</button>
+                  </div>
+                </div>
+
+                <!-- Drag-and-Drop Zone -->
+                <div id="brain-dropzone" class="brain-dropzone">
+                  <div>
+                    <strong>Drop documents to index for RAG retrieval</strong>
+                    <div class="brand-sub">Supported formats: PDF, Markdown (.md), Plain Text (.txt), DOCX</div>
+                  </div>
+                  <input id="brain-file" type="file" accept=".pdf,.docx,.txt,.md" hidden />
+                  <button id="btn-brain-browse" class="btn-secondary" style="width:auto;">Browse Files</button>
+                </div>
+
+                <!-- Quick Paste Form (toggled via +) -->
+                <div id="brain-paste-card" class="card hidden">
+                  <div class="row">
+                    <input id="brain-title" type="text" placeholder="Document title" />
+                    <button id="btn-brain-ingest" class="btn-primary">Ingest Text</button>
+                  </div>
+                  <textarea id="brain-content" rows="4" placeholder="Paste markdown, notes, or specs..."></textarea>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="brain-filters">
+                  <button class="filter-pill active" data-filter="all">All Documents</button>
+                  <button class="filter-pill" data-filter="pdf">PDFs</button>
+                  <button class="filter-pill" data-filter="md">Markdown</button>
+                  <button class="filter-pill" data-filter="other">Text / Notes</button>
+                </div>
+
+                <!-- Search Results (shown when searching) -->
+                <div id="brain-search-wrap" class="card hidden">
+                  <div class="row" style="justify-content:space-between;">
+                    <strong>Hybrid Search Results (RRF)</strong>
+                    <button id="btn-brain-clear-search" class="btn-outline-sm">Clear</button>
+                  </div>
+                  <div id="brain-results" class="results-box" style="min-height:100px;"></div>
+                </div>
+
+                <!-- Document Cards Grid -->
+                <div id="brain-docs-grid" class="brain-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. DRAFT (Finch Draft TipTap Editor) -->
+          <section id="tab-draft" class="tab-panel" style="height:100%;width:100%;padding:0;overflow:hidden;">
+
+            <!-- Files View -->
+            <div id="draft-files-view" style="display: flex; flex-direction: column; height: 100%;">
+              <div class="draft-header"
+                style="height: 60px; border-bottom: none; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; flex-shrink: 0;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <i class="ph ph-article" style="font-size: 22px; color: #ff7759;"></i>
+                  <h3 style="margin: 0; font-size: 1.1rem; font-weight: 500;">Draft</h3>
+                  <span
+                    style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; opacity: 0.6; margin-left: 6px;">Documents</span>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <button type="button" class="btn keys-secondary-btn" onclick="openDraftBuilderNew()"
+                    title="Build a structured document with AI">
+                    <i class="ph ph-sparkle" style="font-size: 14px;"></i> Build with AI
+                  </button>
+                  <button type="button" class="btn keys-secondary-btn" onclick="triggerDraftFileImport()"
+                    title="Import File (.md, .txt, .docx)">
+                    <i class="ph ph-upload-simple" style="font-size: 14px;"></i> Import
+                  </button>
+                  <button type="button" class="btn keys-primary-btn" onclick="createDraftDoc()" title="New document">
+                    <i class="ph ph-plus" style="font-size: 14px;"></i> New
+                  </button>
+                </div>
+              </div>
+              <div style="flex: 1; overflow-y: auto; padding: 32px;">
+                <div id="draft-files-grid"
+                  style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+                  <span
+                    style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; opacity: 0.7;">Loading…</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editor View -->
+            <div id="draft-editor-view" style="display: none; flex-direction: column; height: 100%;">
+              <!-- Two-Tier Modern Toolbar (R13, R14, R15) -->
+              <div class="draft-editor-toolbar" id="draft-main-toolbar" role="toolbar" aria-label="Draft formatting">
+                <!-- Row 1: Formatting -->
+                <div class="draft-tb-row">
+                  <button id="draft-back-btn" type="button" title="Back to files" class="draft-toolbar-btn icon">
+                    <i class="ph ph-arrow-left"></i>
+                  </button>
+                  <div class="draft-toolbar-group">
+                    <input type="text" id="draft-title-input" class="draft-title-input" value="Untitled"
+                      placeholder="Document title" />
+                  </div>
+
+                  <!-- History & Format Painter Group -->
+                  <div class="draft-toolbar-group">
+                    <button class="draft-toolbar-btn icon" id="draft-btn-undo" onclick="draftCmd('undo')"
+                      title="Undo (Ctrl+Z)"><i class="ph ph-arrow-u-up-left"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-redo" onclick="draftCmd('redo')"
+                      title="Redo (Ctrl+Y)"><i class="ph ph-arrow-u-up-right"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-formatPainter"
+                      onclick="toggleDraftFormatPainter()" title="Format Painter (Copy Formatting)"><i
+                        class="ph ph-paint-brush"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-clearFormat"
+                      onclick="draftCmd('clearFormatting')" title="Clear Formatting (Ctrl+\)"><i
+                        class="ph ph-text-slash"></i></button>
+                  </div>
+
+                  <!-- Font Family & Size Typography Group -->
+                  <div class="draft-toolbar-group">
+                    <select id="draft-font-family" class="draft-select-dropdown"
+                      onchange="draftCmd('fontFamily', this.value)" title="Font Family">
+                      <option value="Inter" style="font-family: 'Inter', sans-serif;">Inter</option>
+                      <option value="Arial" style="font-family: Arial, sans-serif;">Arial</option>
+                      <option value="Times New Roman" style="font-family: 'Times New Roman', serif;">Times New Roman
+                      </option>
+                      <option value="Georgia" style="font-family: Georgia, serif;">Georgia</option>
+                      <option value="Roboto" style="font-family: 'Roboto', sans-serif;">Roboto</option>
+                      <option value="Open Sans" style="font-family: 'Open Sans', sans-serif;">Open Sans</option>
+                      <option value="Montserrat" style="font-family: 'Montserrat', sans-serif;">Montserrat</option>
+                      <option value="Poppins" style="font-family: 'Poppins', sans-serif;">Poppins</option>
+                      <option value="Playfair Display" style="font-family: 'Playfair Display', serif;">Playfair Display
+                      </option>
+                      <option value="Lora" style="font-family: 'Lora', serif;">Lora</option>
+                      <option value="Merriweather" style="font-family: 'Merriweather', serif;">Merriweather</option>
+                      <option value="Oswald" style="font-family: 'Oswald', sans-serif;">Oswald</option>
+                      <option value="Raleway" style="font-family: 'Raleway', sans-serif;">Raleway</option>
+                      <option value="Cinzel" style="font-family: 'Cinzel', serif;">Cinzel</option>
+                      <option value="Courier New" style="font-family: 'Courier New', monospace;">Courier New</option>
+                      <option value="JetBrains Mono" style="font-family: 'JetBrains Mono', monospace;">JetBrains Mono
+                      </option>
+                    </select>
+                    <select id="draft-font-size" class="draft-select-dropdown"
+                      onchange="draftCmd('fontSize', this.value)" title="Font Size">
+                      <option value="8pt">8pt</option>
+                      <option value="9pt">9pt</option>
+                      <option value="10pt">10pt</option>
+                      <option value="11pt" selected>11pt</option>
+                      <option value="12pt">12pt</option>
+                      <option value="14pt">14pt</option>
+                      <option value="16pt">16pt</option>
+                      <option value="18pt">18pt</option>
+                      <option value="24pt">24pt</option>
+                      <option value="30pt">30pt</option>
+                      <option value="36pt">36pt</option>
+                      <option value="48pt">48pt</option>
+                      <option value="72pt">72pt</option>
+                    </select>
+                    <button class="draft-toolbar-btn icon" onclick="adjustDraftFontSize(1)"
+                      title="Increase Font Size"><i class="ph ph-text-t-plus"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="adjustDraftFontSize(-1)"
+                      title="Decrease Font Size"><i class="ph ph-text-t-slash"></i></button>
+                  </div>
+
+                  <!-- Text Styles Dropdown -->
+                  <div class="draft-toolbar-group">
+                    <select id="draft-styles-dropdown" class="draft-styles-dropdown"
+                      onchange="draftCmd('style', this.value)" title="Paragraph Style">
+                      <option value="p">Normal text</option>
+                      <option value="h1">Heading 1</option>
+                      <option value="h2">Heading 2</option>
+                      <option value="h3">Heading 3</option>
+                    </select>
+                  </div>
+
+                  <!-- Inline Formatting & Colors -->
+                  <div class="draft-toolbar-group">
+                    <button class="draft-toolbar-btn icon" id="draft-btn-bold" onclick="draftCmd('bold')"
+                      title="Bold (Ctrl+B)"><i class="ph ph-text-bolder"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-italic" onclick="draftCmd('italic')"
+                      title="Italic (Ctrl+I)"><i class="ph ph-text-italic"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-underline" onclick="draftCmd('underline')"
+                      title="Underline (Ctrl+U)"><i class="ph ph-text-underline"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-strike" onclick="draftCmd('strike')"
+                      title="Strikethrough"><i class="ph ph-text-strikethrough"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-subscript" onclick="draftCmd('subscript')"
+                      title="Subscript (X₂)"><i class="ph ph-subscript"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-superscript" onclick="draftCmd('superscript')"
+                      title="Superscript (X²)"><i class="ph ph-superscript"></i></button>
+
+                    <div class="draft-color-picker-wrap" title="Text Color">
+                      <button class="draft-toolbar-btn icon" id="draft-btn-textcolor"
+                        onclick="toggleDraftColorPicker('text')" title="Text Color">
+                        <i class="ph ph-palette"></i>
+                      </button>
+                      <input type="color" id="draft-text-color-input" value="#000000"
+                        onchange="draftCmd('textColor', this.value)" style="display:none;" />
+                    </div>
+                    <div class="draft-color-picker-wrap" title="Highlight Color">
+                      <button class="draft-toolbar-btn icon" id="draft-btn-bgcolor"
+                        onclick="toggleDraftColorPicker('highlight')" title="Highlight Color">
+                        <i class="ph ph-highlighter"></i>
+                      </button>
+                      <input type="color" id="draft-bg-color-input" value="#FEF08A"
+                        onchange="draftCmd('highlightColor', this.value)" style="display:none;" />
+                    </div>
+
+                    <select id="draft-case-dropdown" class="draft-select-dropdown"
+                      onchange="convertDraftTextCase(this.value); this.value='';" title="Transform Case">
+                      <option value="" disabled selected>Aa</option>
+                      <option value="upper">UPPERCASE</option>
+                      <option value="lower">lowercase</option>
+                      <option value="title">Title Case</option>
+                      <option value="sentence">Sentence case</option>
+                    </select>
+                  </div>
+
+                  <!-- Alignment & Spacing controls -->
+                  <div class="draft-toolbar-group">
+                    <button class="draft-toolbar-btn icon" id="draft-btn-alignLeft" onclick="draftCmd('alignLeft')"
+                      title="Align Left"><i class="ph ph-text-align-left"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-alignCenter" onclick="draftCmd('alignCenter')"
+                      title="Align Center"><i class="ph ph-text-align-center"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-alignRight" onclick="draftCmd('alignRight')"
+                      title="Align Right"><i class="ph ph-text-align-right"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-alignJustify"
+                      onclick="draftCmd('alignJustify')" title="Justify"><i
+                        class="ph ph-text-align-justify"></i></button>
+                    <select id="draft-line-spacing" class="draft-select-dropdown"
+                      onchange="draftCmd('lineSpacing', this.value)" title="Line Spacing">
+                      <option value="1.0">1.0</option>
+                      <option value="1.15">1.15</option>
+                      <option value="1.5" selected>1.5</option>
+                      <option value="2.0">2.0</option>
+                    </select>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('indent')" title="Increase Indent"><i
+                        class="ph ph-indent"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('outdent')" title="Decrease Indent"><i
+                        class="ph ph-outdent"></i></button>
+                  </div>
+                </div>
+
+                <!-- Row 2: Insert & Tools (Right cluster is icon-only per R14) -->
+                <div class="draft-tb-row">
+                  <!-- Lists -->
+                  <div class="draft-toolbar-group">
+                    <button class="draft-toolbar-btn icon" id="draft-btn-bulletList" onclick="draftCmd('bulletList')"
+                      title="Bullet List"><i class="ph ph-list-bullets"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-orderedList" onclick="draftCmd('orderedList')"
+                      title="Numbered List"><i class="ph ph-list-numbers"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-btn-taskList" onclick="draftCmd('taskList')"
+                      title="Checklist"><i class="ph ph-check-square"></i></button>
+                  </div>
+
+                  <!-- Advanced Insertions & Tables -->
+                  <div class="draft-toolbar-group">
+                    <select id="draft-table-tools" class="draft-select-dropdown"
+                      onchange="handleDraftTableTool(this.value); this.value='';" title="Table Tools">
+                      <option value="" disabled selected>Table</option>
+                      <option value="insert">Insert 3×3 Table</option>
+                      <option value="addRowAbove">Add Row Above</option>
+                      <option value="addRowBelow">Add Row Below</option>
+                      <option value="addColLeft">Add Column Left</option>
+                      <option value="addColRight">Add Column Right</option>
+                      <option value="deleteRow">Delete Row</option>
+                      <option value="deleteCol">Delete Column</option>
+                      <option value="deleteTable">Delete Table</option>
+                      <option value="mergeCells">Merge Cells</option>
+                    </select>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('blockquote')" title="Quote"><i
+                        class="ph ph-quotes"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('codeBlock')" title="Code Block"><i
+                        class="ph ph-terminal"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('pageBreak')"
+                      title="Insert Page Break (Ctrl+Enter)"><i class="ph ph-file-dashed"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('hr')" title="Horizontal Divider"><i
+                        class="ph ph-minus"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="draftCmd('link')"
+                      title="Insert Hyperlink (Ctrl+K)"><i class="ph ph-link"></i></button>
+                    <button class="draft-toolbar-btn icon" onclick="triggerDraftImagePicker()" title="Insert Image"><i
+                        class="ph ph-image"></i></button>
+                    <span class="draft-collapsible">
+                      <button class="draft-toolbar-btn icon" onclick="openDraftSpecialCharsModal()"
+                        title="Special Characters & Symbols"><i class="ph ph-textbox"></i></button>
+                      <button class="draft-toolbar-btn icon" onclick="openDraftMathModal()"
+                        title="Math / LaTeX Equation"><i class="ph ph-function"></i></button>
+                    </span>
+                    <span class="draft-collapsible-extra">
+                      <button class="draft-toolbar-btn icon" onclick="insertDraftTOC()" title="Table of Contents"><i
+                          class="ph ph-list-checks"></i></button>
+                    </span>
+                  </div>
+
+                  <!-- Utilities & Reviewing Group -->
+                  <div class="draft-toolbar-group">
+                    <button class="draft-toolbar-btn icon" id="draft-find-btn" onclick="toggleDraftFindReplace()"
+                      title="Find & Replace (Ctrl+F)"><i class="ph ph-magnifying-glass"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-outline-btn" onclick="toggleDraftOutlineDrawer()"
+                      title="Outline Drawer"><i class="ph ph-tree-structure"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-comments-btn" onclick="toggleDraftCommentsDrawer()"
+                      title="Comments"><i class="ph ph-chat-text"></i></button>
+                    <span class="draft-collapsible">
+                      <button class="draft-toolbar-btn icon" id="draft-ruler-btn" onclick="toggleDraftRuler()"
+                        title="Visual Ruler"><i class="ph ph-ruler"></i></button>
+                    </span>
+                    <button class="draft-toolbar-btn icon" onclick="openDraftPageSetupModal()" title="Page Setup"><i
+                        class="ph ph-sliders"></i></button>
+                  </div>
+
+                  <!-- Right Features (Icon-Only per R14, no overlapping text!) -->
+                  <div class="draft-toolbar-right">
+                    <select id="draft-aura-select" class="draft-aura-select" onchange="onDraftAuraChange()"
+                      title="Aura Persona">
+                      <option value="">No Aura</option>
+                    </select>
+                    <select id="draft-export-select" class="draft-select-dropdown"
+                      onchange="handleDraftExportSelect(this)" title="Export Format">
+                      <option value="" disabled selected>Export</option>
+                      <option value="docx">Word (.docx)</option>
+                      <option value="pdf">PDF Document (.pdf)</option>
+                      <option value="markdown">Markdown (.md)</option>
+                      <option value="html">HTML Web Page (.html)</option>
+                      <option value="rtf">Rich Text Format (.rtf)</option>
+                      <option value="txt">Plain Text (.txt)</option>
+                      <option value="print">Print (Ctrl+P)</option>
+                    </select>
+                    <button class="draft-toolbar-btn icon" id="draft-extract-tasks-btn"
+                      onclick="extractDraftTasksToLedger()" title="Extract Tasks to Ops Center"><i
+                        class="ph ph-check-square-offset"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-versions-btn" onclick="showDraftVersionsModal()"
+                      title="Version History"><i class="ph ph-clock-counter-clockwise"></i></button>
+                    <button class="draft-toolbar-btn icon" id="draft-builder-btn" onclick="toggleDraftBuilderDrawer()"
+                      title="Draft AI Builder"><i class="ph ph-sparkle"></i></button>
+                    <span class="draft-collapsible">
+                      <button class="draft-toolbar-btn icon" id="draft-sync-btn" onclick="syncDraftToBrain()"
+                        title="Sync to Brain"><i class="ph ph-brain"></i></button>
+                      <button class="draft-toolbar-btn icon" id="draft-zen-btn" onclick="toggleDraftZen()"
+                        title="Zen Mode"><i class="ph ph-monitor"></i></button>
+                    </span>
+                    <div class="draft-more-wrap">
+                      <button class="draft-toolbar-btn icon" id="draft-more-btn" onclick="toggleDraftMoreMenu(event)"
+                        title="More Options" aria-expanded="false"><i class="ph ph-dots-three-vertical"></i></button>
+                      <div class="draft-more-menu" id="draft-more-menu">
+                        <button class="draft-more-item" onclick="syncDraftToBrain(); window.closeDraftMoreMenu();"><i
+                            class="ph ph-brain"></i> Sync to Brain</button>
+                        <button class="draft-more-item" onclick="toggleDraftZen(); window.closeDraftMoreMenu();"><i
+                            class="ph ph-monitor"></i> Zen Mode</button>
+                        <button class="draft-more-item" onclick="toggleDraftRuler(); window.closeDraftMoreMenu();"><i
+                            class="ph ph-ruler"></i> Visual Ruler</button>
+                        <button class="draft-more-item"
+                          onclick="openDraftSpecialCharsModal(); window.closeDraftMoreMenu();"><i
+                            class="ph ph-textbox"></i> Special Characters</button>
+                        <button class="draft-more-item" onclick="openDraftMathModal(); window.closeDraftMoreMenu();"><i
+                            class="ph ph-function"></i> Math / LaTeX</button>
+                        <button class="draft-more-item" onclick="fixDraftFormatting(); window.closeDraftMoreMenu();"><i
+                            class="ph ph-magic-wand"></i> Fix Formatting (Legacy Cleanup)</button>
+                      </div>
+                    </div>
+                    <span id="draft-save-status" class="draft-save-indicator"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Find & Replace Bar -->
+              <div id="draft-find-replace-bar" class="draft-find-replace-bar" style="display:none;">
+                <div class="draft-find-inputs">
+                  <input type="text" id="draft-find-input" placeholder="Find in document..."
+                    onkeyup="if(event.key==='Enter') executeDraftFindNext()" />
+                  <input type="text" id="draft-replace-input" placeholder="Replace with..."
+                    onkeyup="if(event.key==='Enter') executeDraftReplaceNext()" />
+                </div>
+                <div class="draft-find-controls">
+                  <span id="draft-find-count" class="draft-find-count">0 of 0</span>
+                  <button onclick="executeDraftFindPrev()" title="Previous Match"><i
+                      class="ph ph-caret-up"></i></button>
+                  <button onclick="executeDraftFindNext()" title="Next Match"><i class="ph ph-caret-down"></i></button>
+                  <button onclick="executeDraftReplaceNext()" title="Replace">Replace</button>
+                  <button onclick="executeDraftReplaceAll()" title="Replace All">Replace All</button>
+                  <button onclick="toggleDraftFindReplace()" title="Close Find Bar"><i class="ph ph-x"></i></button>
+                </div>
+              </div>
+
+              <!-- Document Workspace Layout (With Left Outline & Right Comments Sidebars) -->
+              <div class="draft-workspace-layout">
+                <!-- Left Navigation Outline Drawer -->
+                <aside id="draft-outline-drawer" class="draft-outline-drawer" style="display:none;">
+                  <div class="draft-drawer-header">
+                    <span><i class="ph ph-tree-structure"></i> Outline</span>
+                    <button onclick="toggleDraftOutlineDrawer()"><i class="ph ph-x"></i></button>
+                  </div>
+                  <div id="draft-outline-tree" class="draft-outline-tree">
+                    <div class="draft-outline-empty">No headings found</div>
+                  </div>
+                </aside>
+
+                <!-- Main Editor Workspace (Multi-Page Canvas) -->
+                <div class="draft-editor-container" id="draft-editor-container">
+                  <!-- Visual Ruler -->
+                  <div id="draft-visual-ruler" class="draft-visual-ruler" style="display:none;">
+                    <div class="draft-ruler-track" id="draft-ruler-track">
+                      <div class="draft-ruler-margin left" id="draft-ruler-left-margin"></div>
+                      <div class="draft-ruler-margin right" id="draft-ruler-right-margin"></div>
+                    </div>
+                  </div>
+
+                  <!-- TipTap Selection Bubble Menu & Jarvis Rewrite Bar -->
+                  <div id="draft-selection-bubble" class="draft-selection-bubble" style="display: none;">
+                    <button class="draft-bubble-btn" onclick="draftCmd('bold')" title="Bold (Ctrl+B)"><i
+                        class="ph ph-text-b"></i></button>
+                    <button class="draft-bubble-btn" onclick="draftCmd('italic')" title="Italic (Ctrl+I)"><i
+                        class="ph ph-text-italic"></i></button>
+                    <button class="draft-bubble-btn" onclick="draftCmd('link')" title="Insert Link (Ctrl+K)"><i
+                        class="ph ph-link"></i></button>
+                    <div class="draft-bubble-divider"></div>
+                    <button class="draft-bubble-btn jarvis-action" onclick="toggleJarvisInlinePrompt()"
+                      title="Ask Jarvis / Rewrite"><i class="ph ph-sparkle"></i> Rewrite</button>
+                    <button class="draft-bubble-btn jarvis-action" onclick="executeAuraSelectionRephrase()"
+                      title="Rephrase in Aura (Personal Voice)" style="color: #c084fc;"><i class="ph ph-sparkle"></i>
+                      Aura Voice</button>
+                    <button class="draft-bubble-btn jarvis-action" onclick="jarvisContinueWriting()"
+                      title="Continue Writing"><i class="ph ph-pencil-line"></i> Continue</button>
+                  </div>
+                  <div id="draft-jarvis-inline-bar" class="draft-jarvis-inline-bar" style="display: none;">
+                    <div class="jarvis-bar-header">
+                      <span><i class="ph ph-sparkle" style="color: #ff4f01;"></i> Jarvis Co-Writer</span>
+                      <button class="jarvis-bar-close" onclick="closeJarvisInlinePrompt()"><i
+                          class="ph ph-x"></i></button>
+                    </div>
+                    <div class="jarvis-quick-pills">
+                      <button class="jarvis-pill" onclick="executeJarvisQuickRewrite('concise')">Make Concise</button>
+                      <button class="jarvis-pill" onclick="executeJarvisQuickRewrite('formal')">Formal Tone</button>
+                      <button class="jarvis-pill" onclick="executeJarvisQuickRewrite('expand')">Expand with
+                        Metrics</button>
+                    </div>
+                    <div class="jarvis-bar-input-row jarvis-input-row">
+                      <input type="text" id="draft-jarvis-custom-prompt"
+                        placeholder="Or ask Jarvis anything (e.g. Turn into bullet points)..."
+                        onkeydown="if(event.key==='Enter') executeJarvisCustomRewrite()" />
+                      <button class="jarvis-submit-btn" onclick="executeJarvisCustomRewrite()"><i
+                          class="ph ph-paper-plane-right"></i></button>
+                    </div>
+                  </div>
+
+                  <div class="draft-pages-wrapper" id="draft-pages-wrapper">
+                    <div id="draft-pages-background" class="draft-pages-background"></div>
+                    <div id="draft-tiptap-editor"></div>
+                  </div>
+                </div>
+
+                <!-- Right Comments & Discussion Drawer -->
+                <aside id="draft-comments-drawer" class="draft-comments-drawer" style="display:none;">
+                  <div class="draft-drawer-header">
+                    <span><i class="ph ph-chat-text"></i> Comments</span>
+                    <button onclick="toggleDraftCommentsDrawer()"><i class="ph ph-x"></i></button>
+                  </div>
+                  <div class="draft-add-comment-box">
+                    <textarea id="draft-new-comment-input" placeholder="Add a comment on selection..."></textarea>
+                    <button onclick="addDraftCommentFromInput()"><i class="ph ph-paper-plane-tilt"></i> Comment</button>
+                  </div>
+                  <div id="draft-comments-list" class="draft-comments-list">
+                    <div class="draft-comments-empty">Select text and add a comment to begin feedback.</div>
+                  </div>
+                </aside>
+
+                <!-- Right Draft AI Builder Drawer -->
+                <aside id="draft-builder-drawer" class="draft-comments-drawer" style="display:none; width: 340px;">
+                  <div class="draft-drawer-header">
+                    <span><i class="ph ph-sparkle"></i> Draft Builder</span>
+                    <button onclick="toggleDraftBuilderDrawer()"><i class="ph ph-x"></i></button>
+                  </div>
+                  <div id="draft-builder-log" style="flex:1; overflow-y:auto; padding:10px; display:flex; flex-direction:column; gap:8px;">
+                    <div class="draft-comments-empty">Describe what to draft, e.g. "Write a product launch brief".</div>
+                  </div>
+                  <div class="draft-add-comment-box" style="display:flex; gap:6px; align-items:center;">
+                    <input type="text" id="draft-builder-input" placeholder="What should Draft build?" style="flex:1; padding:7px 10px; border-radius:6px; border:1px solid var(--color-border); background:var(--bg-surface); color:var(--text-primary); font-size:12.5px;" onkeydown="if(event.key==='Enter'){event.preventDefault();sendDraftBuilderPrompt();}" />
+                    <button onclick="sendDraftBuilderPrompt()" style="padding:7px 12px; white-space:nowrap;">Build</button>
+                  </div>
+                </aside>
+              </div>
+
+              <!-- Docked Status Bar (R10: 32px height, docked to bottom, never overlaps content) -->
+              <footer class="draft-docked-status-bar" id="draft-docked-status-bar">
+                <span><b id="draft-words-indicator">0 words</b></span>
+                <span class="draft-status-dot">•</span>
+                <span><b id="draft-chars-indicator">0 chars</b></span>
+                <span class="draft-status-dot">•</span>
+                <span id="draft-readtime-indicator">1 min read</span>
+                <span id="draft-selection-indicator"
+                  style="display:none; color:var(--draft-accent,#ff5a1f); font-weight:600;"></span>
+                <span class="draft-status-spacer"></span>
+                <div class="draft-pager">
+                  <button class="draft-pager-btn" onclick="scrollToPrevDraftPage()" title="Previous Page"
+                    id="draft-pager-prev"><i class="ph ph-caret-left"></i></button>
+                  <span id="draft-page-indicator" class="draft-pager-label">Page 1 of 1</span>
+                  <button class="draft-pager-btn" onclick="scrollToNextDraftPage()" title="Next Page"
+                    id="draft-pager-next"><i class="ph ph-caret-right"></i></button>
+                </div>
+              </footer>
+            </div>
+
+            <!-- Page Setup Modal -->
+            <div id="draft-pagesetup-modal" class="draft-modal-overlay" style="display:none;"
+              onclick="if(event.target===this) closeDraftPageSetupModal()">
+              <div class="draft-modal-box">
+                <h3>Page Setup</h3>
+                <div class="draft-modal-field">
+                  <label>Paper Size</label>
+                  <select id="draft-paper-size-select">
+                    <option value="A4" selected>A4 (210mm × 297mm)</option>
+                    <option value="Letter">US Letter (8.5in × 11in)</option>
+                    <option value="Legal">Legal (8.5in × 14in)</option>
+                  </select>
+                </div>
+                <div class="draft-modal-field">
+                  <label>Orientation</label>
+                  <select id="draft-orientation-select">
+                    <option value="portrait" selected>Portrait</option>
+                    <option value="landscape">Landscape</option>
+                  </select>
+                </div>
+                <div class="draft-modal-field">
+                  <label>Margins (inches)</label>
+                  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <input type="number" id="draft-margin-top" value="1.0" step="0.1" placeholder="Top" />
+                    <input type="number" id="draft-margin-bottom" value="1.0" step="0.1" placeholder="Bottom" />
+                    <input type="number" id="draft-margin-left" value="1.0" step="0.1" placeholder="Left" />
+                    <input type="number" id="draft-margin-right" value="1.0" step="0.1" placeholder="Right" />
+                  </div>
+                </div>
+                <div class="draft-modal-actions">
+                  <button onclick="closeDraftPageSetupModal()">Cancel</button>
+                  <button class="primary" onclick="applyDraftPageSetup()">Apply Setup</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Special Characters Modal -->
+            <div id="draft-specialchars-modal" class="draft-modal-overlay" style="display:none;"
+              onclick="if(event.target===this) closeDraftSpecialCharsModal()">
+              <div class="draft-modal-box">
+                <h3>Insert Special Character & Symbol</h3>
+                <div class="draft-symbols-grid">
+                  <button onclick="insertSpecialChar('©')">©</button>
+                  <button onclick="insertSpecialChar('®')">®</button>
+                  <button onclick="insertSpecialChar('™')">™</button>
+                  <button onclick="insertSpecialChar('€')">€</button>
+                  <button onclick="insertSpecialChar('£')">£</button>
+                  <button onclick="insertSpecialChar('¥')">¥</button>
+                  <button onclick="insertSpecialChar('§')">§</button>
+                  <button onclick="insertSpecialChar('¶')">¶</button>
+                  <button onclick="insertSpecialChar('°')">°</button>
+                  <button onclick="insertSpecialChar('±')">±</button>
+                  <button onclick="insertSpecialChar('≠')">≠</button>
+                  <button onclick="insertSpecialChar('≈')">≈</button>
+                  <button onclick="insertSpecialChar('≤')">≤</button>
+                  <button onclick="insertSpecialChar('≥')">≥</button>
+                  <button onclick="insertSpecialChar('∞')">∞</button>
+                  <button onclick="insertSpecialChar('µ')">µ</button>
+                  <button onclick="insertSpecialChar('π')">π</button>
+                  <button onclick="insertSpecialChar('∑')">∑</button>
+                  <button onclick="insertSpecialChar('√')">√</button>
+                  <button onclick="insertSpecialChar('→')">→</button>
+                  <button onclick="insertSpecialChar('←')">←</button>
+                  <button onclick="insertSpecialChar('↑')">↑</button>
+                  <button onclick="insertSpecialChar('↓')">↓</button>
+                  <button onclick="insertSpecialChar('✓')">✓</button>
+                </div>
+                <div class="draft-modal-actions">
+                  <button onclick="closeDraftSpecialCharsModal()">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Math Equation Modal -->
+            <div id="draft-math-modal" class="draft-modal-overlay" style="display:none;"
+              onclick="if(event.target===this) closeDraftMathModal()">
+              <div class="draft-modal-box">
+                <h3>Insert Math / LaTeX Equation</h3>
+                <div class="draft-modal-field">
+                  <label>LaTeX Equation String</label>
+                  <input type="text" id="draft-latex-input"
+                    placeholder="e.g. E = mc^2 or \frac{-b \pm \sqrt{b^2-4ac}}{2a}" />
+                </div>
+                <div class="draft-modal-actions">
+                  <button onclick="closeDraftMathModal()">Cancel</button>
+                  <button class="primary" onclick="insertDraftMathEquation()">Insert Equation</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ledger Table Picker Modal -->
+            <div id="draft-ledger-picker-modal" class="draft-modal-overlay" style="display: none;"
+              onclick="if(event.target===this) closeDraftLedgerPicker()">
+              <div class="draft-modal-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <h3 style="margin: 0; font-size: 1rem; color: #ff4f01;"><i class="ph ph-table"></i> Insert Ledger
+                    Table</h3>
+                  <button class="draft-modal-close-btn" onclick="closeDraftLedgerPicker()"><i
+                      class="ph ph-x"></i></button>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--color-text-dim); margin-bottom: 16px;">Select a table from
+                  Sovereign Ledger to embed live data into this document.</p>
+                <div class="draft-modal-field">
+                  <label>Table</label>
+                  <select id="draft-ledger-table-select"></select>
+                </div>
+                <div class="draft-modal-actions">
+                  <button onclick="closeDraftLedgerPicker()" class="btn keys-secondary-btn">Cancel</button>
+                  <button onclick="confirmInsertLedgerTable()" class="btn keys-primary-btn">Insert Table</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Version History Modal -->
+            <div id="draft-versions-modal" class="draft-modal-overlay" style="display: none;"
+              onclick="if(event.target===this) closeDraftVersionsModal()">
+              <div class="draft-modal-box" style="max-width: 520px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <h3 style="margin: 0; font-size: 1rem;"><i class="ph ph-clock-counter-clockwise"></i> Version History
+                  </h3>
+                  <button class="draft-modal-close-btn" onclick="closeDraftVersionsModal()"><i
+                      class="ph ph-x"></i></button>
+                </div>
+                <div id="draft-versions-list"
+                  style="max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="text-align: center; color: var(--color-text-dim); padding: 20px;">Loading versions...
+                  </div>
+                </div>
+                <div class="draft-modal-actions" style="margin-top: 16px;">
+                  <button onclick="closeDraftVersionsModal()" class="btn keys-secondary-btn">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm Delete Modal -->
+            <div id="draft-confirm-overlay" onclick="if(event.target===this) draftCloseConfirm()">
+              <div class="draft-confirm-box">
+                <h3 id="draft-confirm-title">Delete?</h3>
+                <p id="draft-confirm-message">This cannot be undone.</p>
+                <div class="draft-confirm-actions">
+                  <button onclick="draftCloseConfirm()"
+                    style="padding: 8px 18px; background: var(--color-bg-hover); border: 1px solid var(--color-border); border-radius: 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.85rem;">
+                    Cancel
+                  </button>
+                  <button onclick="draftDoConfirm()"
+                    style="padding: 8px 20px; background: #EF4444; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. LEDGER (Sovereign Data + App View + Interactive Builder) -->
+          <section id="tab-aura" class="tab-panel aura-panel">
+            <div class="aura-shell">
+              <header class="aura-header">
+                <div class="aura-title-group">
+                  <div class="aura-mark" aria-hidden="true"><i class="ph ph-sparkle"></i></div>
+                  <div class="aura-title-text">
+                    <h2 class="aura-title">Aura</h2>
+                    <p class="aura-subtitle">Rephrase in your voice, preserving names, numbers, and links</p>
+                  </div>
+                </div>
+                <div class="aura-segmented" role="tablist" aria-label="Aura views">
+                  <button id="aura-subtab-wb" type="button" role="tab" aria-selected="true" class="aura-seg-btn active" onclick="auraStudioSwitchSubtab('workbench')">
+                    <i class="ph ph-magic-wand" aria-hidden="true"></i>
+                    <span>Rephrase</span>
+                  </button>
+                  <button id="aura-subtab-profiles" type="button" role="tab" aria-selected="false" class="aura-seg-btn" onclick="auraStudioSwitchSubtab('profiles')">
+                    <i class="ph ph-user-circle" aria-hidden="true"></i>
+                    <span>Personas</span>
+                    <span id="aura-persona-count" class="aura-seg-count">0</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Split Rephrase Workbench -->
+              <div id="aura-studio-workbench" class="aura-workbench">
+                <div class="aura-toolbar">
+                  <div class="aura-modes" role="group" aria-label="Rewrite mode">
+                    <button type="button" class="aura-wb-mode-btn active" aria-pressed="true" onclick="auraStudioSetMode('fast', this)">Fast</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('quality', this)">Quality</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('fluent', this)">Fluent</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('formal', this)">Formal</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('simple', this)">Simple</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('shorten', this)">Shorten</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('expand', this)">Expand</button>
+                    <button type="button" class="aura-wb-mode-btn" aria-pressed="false" onclick="auraStudioSetMode('copywriter', this)">Copywriter</button>
+                  </div>
+
+                  <div class="aura-controls">
+                    <div class="aura-select-wrap">
+                      <i class="ph ph-user-circle" aria-hidden="true"></i>
+                      <select id="aura-wb-persona" class="aura-select" aria-label="Writing persona">
+                        <option value="">No Persona (Standard)</option>
+                      </select>
+                    </div>
+                    <label class="aura-strength" for="aura-wb-strength">
+                      <span class="aura-strength-label">Strength</span>
+                      <input id="aura-wb-strength" class="aura-range" type="range" min="1" max="5" step="1" value="3" aria-valuetext="3 of 5 — Balanced" oninput="auraStudioSetStrength(this.value)" onchange="auraStudioSetStrength(this.value)" />
+                      <span id="aura-wb-strength-val" class="aura-strength-badge">3</span>
+                    </label>
+                    <button id="aura-wb-run" type="button" class="aura-btn aura-btn-primary" onclick="auraStudioRunRephrase()">
+                      <i class="ph ph-sparkle" aria-hidden="true"></i>
+                      <span>Rephrase</span>
+                      <kbd class="aura-kbd">⌘↵</kbd>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="aura-split">
+                  <div class="aura-pane">
+                    <div class="aura-pane-head">
+                      <span class="aura-pane-label">Source</span>
+                      <div class="aura-pane-actions">
+                        <button type="button" class="aura-text-btn" onclick="auraStudioPasteSample()">Sample</button>
+                        <button type="button" class="aura-text-btn" onclick="auraStudioClearInput()">Clear</button>
+                      </div>
+                    </div>
+                    <textarea id="aura-wb-input" class="aura-textarea" aria-label="Source text to rephrase" oninput="auraStudioOnInput()" placeholder="Paste or type text to rephrase in your chosen mode or persona…"></textarea>
+                    <div class="aura-pane-foot">
+                      <span id="aura-wb-in-words" class="aura-metric">0 words</span>
+                      <span id="aura-wb-in-chars" class="aura-metric">0 chars</span>
+                    </div>
+                  </div>
+
+                  <div class="aura-pane">
+                    <div class="aura-pane-head">
+                      <span class="aura-pane-label">
+                        <span id="aura-wb-status-dot" class="aura-status-dot" aria-hidden="true"></span>
+                        <span id="aura-wb-status">Ready</span>
+                      </span>
+                      <div class="aura-pane-actions">
+                        <div class="aura-segmented aura-segmented--sm" role="group" aria-label="Output view">
+                          <button id="aura-wb-clean-btn" type="button" class="aura-seg-btn active" onclick="auraStudioSetDiff(false)">Clean</button>
+                          <button id="aura-wb-diff-btn" type="button" class="aura-seg-btn" onclick="auraStudioSetDiff(true)">Diff</button>
+                        </div>
+                        <button id="aura-wb-copy-btn" type="button" class="aura-text-btn" onclick="auraStudioCopyOutput()">
+                          <i class="ph ph-copy" aria-hidden="true"></i>
+                          <span>Copy</span>
+                        </button>
+                        <button type="button" class="aura-text-btn" onclick="auraStudioUseOutput()" title="Move output to Source">
+                          <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                          <span>Use</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="aura-output-body">
+                      <div id="aura-wb-empty" class="aura-empty-state">
+                        <div class="aura-empty-icon" aria-hidden="true"><i class="ph ph-sparkle"></i></div>
+                        <p class="aura-empty-title">Your rewrite will appear here</p>
+                        <p class="aura-empty-hint">Pick a mode or persona, paste your draft, and press Rephrase or ⌘↵.</p>
+                      </div>
+                      <div id="aura-wb-output" class="aura-output-text"></div>
+                      <div id="aura-wb-diff" class="aura-output-text" style="display:none;"></div>
+                    </div>
+                    <div class="aura-pane-foot">
+                      <span id="aura-wb-guard" class="aura-guard-pill">
+                        <i class="ph ph-shield-check" aria-hidden="true"></i>
+                        <span id="aura-wb-guard-text">Protected entities monitored</span>
+                      </span>
+                      <span id="aura-wb-out-words" class="aura-metric"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Persona Profiles (Analyze Samples & Manage Saved Voices) -->
+              <div id="aura-studio-profiles" class="aura-profiles">
+                <div class="aura-card aura-creator">
+                  <div>
+                    <h3 class="aura-card-title">New Persona</h3>
+                    <p class="aura-card-desc">Paste 1–10 writing samples. Brenda extracts voice, pacing, and phrasing into a reusable Aura profile.</p>
+                  </div>
+
+                  <div class="aura-field">
+                    <label class="aura-field-head" for="aura-create-name">Profile Name</label>
+                    <input id="aura-create-name" class="aura-input" type="text" placeholder="e.g., Vaibhav — LinkedIn" />
+                  </div>
+
+                  <div class="aura-field">
+                    <div class="aura-field-head">
+                      <span>Voice Traits</span>
+                      <span id="aura-trait-count" class="aura-metric">0/10</span>
+                    </div>
+                    <div id="aura-create-traits" class="aura-traits-grid"></div>
+                  </div>
+
+                  <div class="aura-field">
+                    <div class="aura-field-head">
+                      <span>Writing Samples</span>
+                      <button type="button" class="aura-text-btn" onclick="auraStudioAddSampleSlot()">+ Add sample</button>
+                    </div>
+                    <div id="aura-create-samples" class="aura-samples-list">
+                      <div class="aura-sample-slot">
+                        <textarea class="aura-sample-input" rows="3" placeholder="Paste writing sample #1…"></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="aura-creator-actions">
+                    <button id="aura-create-submit" type="button" class="aura-btn aura-btn-primary" onclick="auraStudioCreateProfile()">
+                      <i class="ph ph-sparkle" aria-hidden="true"></i>
+                      <span>Analyze &amp; Save</span>
+                    </button>
+                  </div>
+                  <div id="aura-create-status" class="aura-status-msg" role="status" aria-live="polite"></div>
+                </div>
+
+                <div>
+                  <div class="aura-deck-head">
+                    <h3 class="aura-deck-title">Saved Personas</h3>
+                  </div>
+                  <div id="aura-profiles-grid" class="aura-profiles-grid"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="tab-ledger" class="tab-panel" style="height:100%;width:100%;padding:0;overflow:hidden;">
+            <div id="sovereign-data" style="height:100%;width:100%;display:block;">
+            <div class="sd-app" id="sd-app">
+
+              <!-- LEFT RAIL: tables -->
+              <nav class="sd-rail" aria-label="Tables">
+                <div class="sd-brand">Ledger<small>Local tables on this device</small></div>
+                <ul class="sd-tables" id="sd-tables"></ul>
+                <div class="sd-rail-foot">
+                  <button class="sd-btn primary" data-action="new-table">New table</button>
+                  <button class="sd-btn" id="sd-sync-all-btn" data-action="sync-all">Sync all to Brain</button>
+                </div>
+              </nav>
+
+              <!-- TOOLBAR -->
+              <header class="sd-main-top">
+                <h1 class="sd-title" id="sd-tname">Ledger</h1>
+                <span class="sd-title-meta" id="sd-tmeta"></span>
+                <div class="sd-group" role="toolbar" aria-label="Table actions">
+                  <div class="sd-view-toggle" role="group" aria-label="View mode">
+                    <button class="sd-view-btn" data-action="set-view-mode" data-mode="app" aria-pressed="false">App View</button>
+                    <button class="sd-view-btn" data-action="set-view-mode" data-mode="grid" aria-pressed="true">Data Grid</button>
+                    <button class="sd-view-btn" data-action="set-view-mode" data-mode="split" aria-pressed="false">Split</button>
+                  </div>
+                  <button class="sd-btn" data-action="add-row">Add row</button>
+                  <button class="sd-btn" data-action="add-col">Add column</button>
+                  <button class="sd-btn danger" data-action="del-row">Delete row</button>
+                  <button class="sd-btn danger" data-action="del-table" title="Delete current table">Delete table</button>
+                  <span class="sd-sep"></span>
+                  <button class="sd-btn" id="sd-sync-brain-btn" data-action="sync">Sync to Brain</button>
+                  <div class="sd-dropdown">
+                    <button class="sd-btn" data-action="toggle-export">Export</button>
+                    <div class="sd-dropdown-menu" id="sd-export-menu">
+                      <button class="sd-dropdown-item" data-action="export-csv">Export CSV</button>
+                      <button class="sd-dropdown-item" data-action="export-xlsx">Export Excel (.xlsx)</button>
+                      <button class="sd-dropdown-item" data-action="export-pdf">Export PDF</button>
+                      <button class="sd-dropdown-item" data-action="import-csv">Import CSV…</button>
+                    </div>
+                  </div>
+                  <button class="sd-btn ghost" id="sd-theme-toggle" data-action="toggle-sd-theme" title="Toggle Ledger theme (Light / Dark)">Theme</button>
+                  <button class="sd-btn ghost" id="sd-ask-toggle" data-action="toggle-ask" aria-pressed="false">Ask Ledger</button>
+                </div>
+              </header>
+
+              <!-- GOOGLE SHEETS-INSPIRED FORMATTING & TOOLS BAR -->
+              <div class="sd-sheets-bar" role="toolbar" aria-label="Formatting and tools">
+                <button class="sd-tbtn" data-action="toggle-find" title="Find & Replace (Ctrl+F)" aria-label="Find & Replace"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
+                <button class="sd-tbtn" data-action="undo" title="Undo (Ctrl+Z)">↶</button>
+                <button class="sd-tbtn" data-action="redo" title="Redo (Ctrl+Y)">↷</button>
+                <button class="sd-tbtn" data-action="print" title="Print sheet" aria-label="Print sheet"><i class="ph ph-printer" aria-hidden="true"></i></button>
+                <span class="sd-tsep"></span>
+
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-zoom-menu" id="sd-zoom-btn" title="Zoom">100% ▾</button>
+                  <div class="sd-dropdown-menu" id="sd-zoom-menu">
+                    <button class="sd-dropdown-item" data-action="set-zoom" data-zoom="75">75%</button>
+                    <button class="sd-dropdown-item" data-action="set-zoom" data-zoom="90">90%</button>
+                    <button class="sd-dropdown-item" data-action="set-zoom" data-zoom="100">100%</button>
+                    <button class="sd-dropdown-item" data-action="set-zoom" data-zoom="125">125%</button>
+                  </div>
+                </div>
+                <span class="sd-tsep"></span>
+
+                <button class="sd-tbtn" data-action="fmt-currency" title="Format column as currency ($)">$</button>
+                <button class="sd-tbtn" data-action="fmt-percent" title="Format column as percent (%)">%</button>
+                <button class="sd-tbtn" data-action="fmt-dec-less" title="Decrease decimal places">.0</button>
+                <button class="sd-tbtn" data-action="fmt-dec-more" title="Increase decimal places">.00</button>
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-numfmt-menu" title="Number format">123 ▾</button>
+                  <div class="sd-dropdown-menu" id="sd-numfmt-menu">
+                    <button class="sd-dropdown-item" data-action="set-col-fmt" data-fmt="auto">Automatic</button>
+                    <button class="sd-dropdown-item" data-action="set-col-fmt" data-fmt="text">Plain text</button>
+                    <button class="sd-dropdown-item" data-action="set-col-fmt" data-fmt="number">Number (1,000.00)</button>
+                    <button class="sd-dropdown-item" data-action="set-col-fmt" data-fmt="currency">Currency ($1,000.00)</button>
+                    <button class="sd-dropdown-item" data-action="set-col-fmt" data-fmt="percent">Percent (10.0%)</button>
+                  </div>
+                </div>
+                <span class="sd-tsep"></span>
+
+                <button class="sd-tbtn" id="sd-btn-bold" data-action="style-bold" title="Bold"><strong>B</strong></button>
+                <button class="sd-tbtn" id="sd-btn-italic" data-action="style-italic" title="Italic"><em>I</em></button>
+                <button class="sd-tbtn" id="sd-btn-strike" data-action="style-strike" title="Strikethrough"><s>S</s></button>
+
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-fg-menu" title="Text color"><span style="border-bottom:2px solid var(--sd-accent);">A</span> ▾</button>
+                  <div class="sd-dropdown-menu sd-color-pop" id="sd-fg-menu">
+                    <div class="sd-color-grid">
+                      <button class="sd-swatch" data-action="set-fg" data-color="" title="Default" aria-label="Default text color" style="background:transparent;"><i class="ph ph-x" aria-hidden="true"></i></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#e4ebe6" style="background:#e4ebe6;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#6db4c2" style="background:#6db4c2;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#6cc390" style="background:#6cc390;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#e0aa5a" style="background:#e0aa5a;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#ee8e83" style="background:#ee8e83;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#a78bfa" style="background:#a78bfa;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#60a5fa" style="background:#60a5fa;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#1b2420" style="background:#1b2420;"></button>
+                      <button class="sd-swatch" data-action="set-fg" data-color="#8d9b94" style="background:#8d9b94;"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-bg-menu" title="Fill color">Fill ▾</button>
+                  <div class="sd-dropdown-menu sd-color-pop" id="sd-bg-menu">
+                    <div class="sd-color-grid">
+                      <button class="sd-swatch" data-action="set-bg" data-color="" title="Clear fill" aria-label="Clear fill" style="background:transparent;"><i class="ph ph-x" aria-hidden="true"></i></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(109,180,194,0.20)" style="background:rgba(109,180,194,0.35);"></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(108,195,144,0.20)" style="background:rgba(108,195,144,0.35);"></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(224,170,90,0.22)" style="background:rgba(224,170,90,0.35);"></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(238,142,131,0.22)" style="background:rgba(238,142,131,0.35);"></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(167,139,250,0.20)" style="background:rgba(167,139,250,0.35);"></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(96,165,250,0.20)" style="background:rgba(96,165,250,0.35);"></button>
+                      <button class="sd-swatch" data-action="set-bg" data-color="rgba(255,255,255,0.08)" style="background:rgba(128,128,128,0.25);"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-align-menu" title="Horizontal align">≡ ▾</button>
+                  <div class="sd-dropdown-menu" id="sd-align-menu">
+                    <button class="sd-dropdown-item" data-action="set-align" data-align="left">Align Left</button>
+                    <button class="sd-dropdown-item" data-action="set-align" data-align="center">Align Center</button>
+                    <button class="sd-dropdown-item" data-action="set-align" data-align="right">Align Right</button>
+                  </div>
+                </div>
+                <button class="sd-tbtn" id="sd-btn-wrap" data-action="toggle-wrap" title="Wrap text">↩</button>
+                <span class="sd-tsep"></span>
+
+                <button class="sd-tbtn" id="sd-btn-filter" data-action="toggle-filter" title="Filter rows">▽ Filter</button>
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-fn-menu" title="Functions & Formula">Σ ▾</button>
+                  <div class="sd-dropdown-menu" id="sd-fn-menu">
+                    <button class="sd-dropdown-item" data-action="fn-stats">Column stats (SUM / AVG / MIN / MAX)</button>
+                    <button class="sd-dropdown-item" data-action="fn-nl">Run NL Formula on table…</button>
+                    <button class="sd-dropdown-item" data-action="fn-insert" data-fn="=SUM(">Insert =SUM(…)</button>
+                    <button class="sd-dropdown-item" data-action="fn-insert" data-fn="=AVG(">Insert =AVG(…)</button>
+                    <button class="sd-dropdown-item" data-action="fn-insert" data-fn="=COUNT(">Insert =COUNT(…)</button>
+                  </div>
+                </div>
+                <button class="sd-tbtn" data-action="chart" title="Insert chart"><i class="ph ph-chart-bar" aria-hidden="true"></i> Chart</button>
+                <div class="sd-dropdown">
+                  <button class="sd-tbtn" data-action="toggle-menu" data-menu="sd-tools-menu" title="Ledger AI & View Tools"><i class="ph ph-lightning" aria-hidden="true"></i> Tools ▾</button>
+                  <div class="sd-dropdown-menu" id="sd-tools-menu">
+                    <button class="sd-dropdown-item" data-action="tool-bant">Score leads (BANT)</button>
+                    <button class="sd-dropdown-item" data-action="toggle-sys-tables" id="sd-sys-tables-toggle">Show system tables</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FORMULA / CELL BAR -->
+              <div class="sd-formula">
+                <div class="sd-ref" id="sd-ref">A1</div>
+                <input id="sd-cellbar" aria-label="Cell value or formula (=SUM, =AVG, =A1+B1)" autocomplete="off" spellcheck="false" />
+              </div>
+
+              <!-- FIND & REPLACE BAR -->
+              <div class="sd-findbar" id="sd-findbar">
+                <input id="sd-find-input" type="text" placeholder="Find in sheet…" aria-label="Find in sheet" />
+                <input id="sd-replace-input" type="text" placeholder="Replace with…" aria-label="Replace with" />
+                <span class="sd-find-count" id="sd-find-count"></span>
+                <button class="sd-btn" data-action="find-prev" title="Previous match">Prev</button>
+                <button class="sd-btn" data-action="find-next" title="Next match">Next</button>
+                <button class="sd-btn" data-action="find-replace" title="Replace all matches">Replace All</button>
+                <button class="sd-btn ghost" data-action="toggle-find" aria-label="Close find"><i class="ph ph-x" aria-hidden="true"></i></button>
+              </div>
+
+              <!-- FILTER BAR -->
+              <div class="sd-filterbar" id="sd-filterbar">
+                <select id="sd-filter-col" aria-label="Filter column"></select>
+                <select id="sd-filter-op" aria-label="Filter operator">
+                  <option value="contains">contains</option>
+                  <option value="eq">equals</option>
+                  <option value="neq">not equals</option>
+                  <option value="gt">greater than</option>
+                  <option value="lt">less than</option>
+                  <option value="empty">is empty</option>
+                  <option value="notempty">is not empty</option>
+                </select>
+                <input id="sd-filter-val" type="text" placeholder="Value…" aria-label="Filter value" />
+                <button class="sd-btn primary" data-action="apply-filter">Apply</button>
+                <button class="sd-btn" data-action="clear-filter">Clear</button>
+                <button class="sd-btn ghost" data-action="toggle-filter" aria-label="Close filter"><i class="ph ph-x" aria-hidden="true"></i></button>
+              </div>
+
+              <!-- STAGE: APP VIEW + SHEET -->
+              <div class="sd-stage">
+                <section class="sd-app-view" id="sd-app-view" aria-label="App View" hidden></section>
+                <main class="sd-sheet" id="sd-sheet" tabindex="0" aria-label="Spreadsheet"></main>
+              </div>
+
+              <!-- STATUS BAR -->
+              <footer class="sd-status">
+                <span id="sd-s-rows">0 rows</span>
+                <span id="sd-s-sum"></span>
+                <span id="sd-s-save">Saved on this device</span>
+                <span id="sd-s-brain">Brain: not synced</span>
+              </footer>
+
+              <!-- RIGHT DRAWER: chat with the ledger (@ledger) -->
+              <aside class="sd-ask" aria-label="Ask Ledger">
+                <div class="sd-ask-head">
+                  <span>Ask Ledger</span>
+                  <button class="sd-btn ghost" data-action="toggle-ask" aria-label="Close Ask Ledger" style="padding:2px 8px;"><i class="ph ph-x" aria-hidden="true"></i></button>
+                </div>
+                <div class="sd-ask-log" id="sd-asklog">
+                  <div class="sd-msg">Ask about your tables, e.g. "Show overdue invoices" or "add Tasks Task='Review' Priority='HIGH'".</div>
+                </div>
+                <div class="sd-ask-in">
+                  <input id="sd-askin" placeholder="Ask about this table" aria-label="Ask about this table" />
+                  <button class="sd-btn primary" data-action="ask-send">Send</button>
+                </div>
+              </aside>
+            </div>
+            <div id="sd-toast" role="status" aria-live="polite"></div>
+
+            <!-- COLUMN CONTEXT MENU -->
+            <div class="sd-col-menu" id="sd-col-menu" role="menu">
+              <button data-action="col-sort-asc">Sort A → Z</button>
+              <button data-action="col-sort-desc">Sort Z → A</button>
+              <button data-action="col-rename">Rename column…</button>
+              <button data-action="col-stats">Column stats</button>
+              <button class="danger" data-action="col-delete">Delete column</button>
+            </div>
+
+            <!-- ADD / RENAME COLUMN MODAL -->
+            <div id="sd-col-modal-overlay" class="sd-modal-overlay"
+              onclick="if(event.target===this) sdCloseColModal()">
+              <div class="sd-modal" style="width: 380px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                  <h3 id="sd-col-modal-title" style="margin: 0; font-size: 1.05rem; font-weight: 600;">Add Column</h3>
+                  <button onclick="sdCloseColModal()"
+                    style="background: none; border: none; cursor: pointer; color: var(--color-text-dim); font-size: 18px; padding: 4px;">
+                    <i class="ph ph-x"></i>
+                  </button>
+                </div>
+                <label style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Column Name</label>
+                <input id="sd-col-name-input" type="text" placeholder="e.g. Amount, Status, Notes"
+                  style="width: 100%; padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.9rem; box-sizing: border-box; margin-bottom: 12px;" />
+                <div id="sd-col-type-wrap">
+                  <label style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Column Type</label>
+                  <select id="sd-col-type-select"
+                    style="width: 100%; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.85rem; margin-bottom: 16px;">
+                    <option value="text">Text</option>
+                    <option value="numeric">Numeric</option>
+                    <option value="dropdown">Status / Dropdown</option>
+                  </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+                  <button onclick="sdCloseColModal()"
+                    style="padding: 8px 16px; background: var(--color-bg-hover); border: 1px solid var(--color-border); border-radius: 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.85rem;">Cancel</button>
+                  <button id="sd-col-save-btn" onclick="sdSubmitColModal()"
+                    style="padding: 8px 20px; background: var(--color-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Save</button>
+                </div>
+              </div>
+            </div>
+
+              <!-- ═══ CSV IMPORT MODAL ═══ -->
+              <div id="sd-import-modal-overlay" class="sd-modal-overlay"
+                onclick="if(event.target===this) sdCloseImportModal()">
+                <div class="sd-modal" style="width: 520px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 600;"><i class="ph ph-upload-simple"
+                        style="margin-right: 6px;"></i> Import CSV</h3>
+                    <button onclick="sdCloseImportModal()"
+                      style="background: none; border: none; cursor: pointer; color: var(--color-text-dim); font-size: 18px; padding: 4px;">
+                      <i class="ph ph-x"></i>
+                    </button>
+                  </div>
+
+                  <label
+                    style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Import
+                    To</label>
+                  <select id="sd-import-mode"
+                    onchange="document.getElementById('sd-import-new-name-row').style.display = this.value === 'new' ? 'block' : 'none'"
+                    style="width: 100%; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.85rem; margin-bottom: 12px;">
+                    <option value="current">Current Table</option>
+                    <option value="new">New Table</option>
+                  </select>
+
+                  <div id="sd-import-new-name-row" style="display: none; margin-bottom: 12px;">
+                    <label
+                      style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Table
+                      Name</label>
+                    <input id="sd-import-table-name" type="text" placeholder="e.g. Imported Contacts"
+                      style="width: 100%; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.85rem; box-sizing: border-box;" />
+                  </div>
+
+                  <label
+                    style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">CSV
+                    File</label>
+                  <input type="file" accept=".csv" onchange="sdHandleCSVFile(this)"
+                    style="margin-bottom: 12px; font-size: 0.85rem;" />
+
+                  <label
+                    style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Or
+                    Paste CSV Data</label>
+                  <textarea id="sd-import-csv-text" placeholder="Paste CSV data here..." rows="8"
+                    style="width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; resize: vertical; box-sizing: border-box;"></textarea>
+
+                  <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+                    <button onclick="sdCloseImportModal()"
+                      style="padding: 8px 18px; background: var(--color-bg-hover); border: 1px solid var(--color-border); border-radius: 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.85rem;">Cancel</button>
+                    <button id="sd-import-confirm-btn" onclick="sdConfirmImportCSV()"
+                      style="padding: 8px 22px; background: var(--color-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Import</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ CHART MODAL ═══ -->
+              <div id="sd-chart-modal-overlay" class="sd-modal-overlay"
+                onclick="if(event.target===this) sdCloseChartModal()">
+                <div class="sd-modal" style="width: 600px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 600;"><i class="ph ph-chart-bar"
+                        style="margin-right: 6px; color: #8B5CF6;"></i> Generate Chart</h3>
+                    <button onclick="sdCloseChartModal()"
+                      style="background: none; border: none; cursor: pointer; color: var(--color-text-dim); font-size: 18px; padding: 4px;">
+                      <i class="ph ph-x"></i>
+                    </button>
+                  </div>
+
+                  <label
+                    style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Describe
+                    the chart you want</label>
+                  <input id="sd-chart-prompt" type="text"
+                    placeholder='e.g. "Bar chart of tasks by priority", "Pie chart of expenses by category"'
+                    onkeydown="if(event.key==='Enter') sdGenerateChart();"
+                    style="width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.9rem; outline: none; box-sizing: border-box; margin-bottom: 16px;" />
+
+                  <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+                    <button id="sd-chart-generate-btn" onclick="sdGenerateChart()"
+                      style="padding: 8px 22px; background: #8B5CF6; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Generate</button>
+                  </div>
+
+                  <div id="sd-chart-canvas-container"
+                    style="min-height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(125,125,125,0.04); border: 1px dashed rgba(125,125,125,0.2);">
+                    <span style="color: var(--color-text-dim); font-size: 0.85rem;">Chart will appear here</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ CREATE MODAL ═══ -->
+              <div id="sd-create-modal-overlay" class="sd-modal-overlay"
+                onclick="if(event.target===this) closeSdCreateModal()">
+                <div class="sd-modal">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                    <h3 style="margin: 0; font-size: 1.1rem; font-weight: 600;">New Spreadsheet</h3>
+                    <button onclick="closeSdCreateModal()"
+                      style="background: none; border: none; cursor: pointer; color: var(--color-text-dim); font-size: 18px; padding: 4px;">
+                      <i class="ph ph-x"></i>
+                    </button>
+                  </div>
+
+                  <!-- Name Input -->
+                  <label
+                    style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 6px; font-weight: 500;">Name</label>
+                  <input id="sd-new-table-name" type="text" placeholder="e.g. Q2 Budget, Client List…"
+                    onkeydown="if(event.key==='Enter') confirmCreateTable(); if(event.key==='Escape') closeSdCreateModal();"
+                    style="width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-body); color: var(--color-text-main); font-size: 0.9rem; outline: none; box-sizing: border-box; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor=''">
+
+                  <!-- Template Picker -->
+                  <label
+                    style="display: block; font-size: 0.8rem; color: var(--color-text-muted); margin: 18px 0 8px; font-weight: 500;">Template</label>
+                  <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+                    <div class="sd-tpl-card selected" data-tpl="blank" onclick="selectSdTemplate('blank', this)">
+                      <i class="ph ph-file" style="font-size: 22px;"></i>
+                      <span>Blank</span>
+                    </div>
+                    <div class="sd-tpl-card" data-tpl="crm" onclick="selectSdTemplate('crm', this)">
+                      <i class="ph ph-address-book" style="font-size: 22px; color: #3B82F6;"></i>
+                      <span>CRM</span>
+                    </div>
+                    <div class="sd-tpl-card" data-tpl="finance" onclick="selectSdTemplate('finance', this)">
+                      <i class="ph ph-wallet" style="font-size: 22px; color: #F59E0B;"></i>
+                      <span>Finance</span>
+                    </div>
+                    <div class="sd-tpl-card" data-tpl="project" onclick="selectSdTemplate('project', this)">
+                      <i class="ph ph-kanban" style="font-size: 22px; color: #8B5CF6;"></i>
+                      <span>Project</span>
+                    </div>
+                    <div class="sd-tpl-card" data-tpl="inventory" onclick="selectSdTemplate('inventory', this)">
+                      <i class="ph ph-package" style="font-size: 22px; color: #14B8A6;"></i>
+                      <span>Inventory</span>
+                    </div>
+                  </div>
+
+                  <!-- Actions -->
+                  <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px;">
+                    <button onclick="closeSdCreateModal()"
+                      style="padding: 8px 18px; background: var(--color-bg-hover); border: 1px solid var(--color-border); border-radius: 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.85rem;">
+                      Cancel
+                    </button>
+                    <button id="sd-create-confirm-btn" onclick="confirmCreateTable()"
+                      style="padding: 8px 22px; background: var(--color-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;">
+                      Create
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ═══ CONFIRM MODAL (for delete) ═══ -->
+              <div id="sd-confirm-overlay" class="sd-modal-overlay" onclick="if(event.target===this) sdCloseConfirm()">
+                <div class="sd-modal" style="width: 380px; text-align: center;">
+                  <div style="margin-bottom: 16px;">
+                    <i class="ph ph-warning-circle" style="font-size: 40px; color: #EF4444;"></i>
+                  </div>
+                  <h3 id="sd-confirm-title" style="margin: 0 0 8px; font-size: 1.05rem; font-weight: 600;">Delete?</h3>
+                  <p id="sd-confirm-message"
+                    style="margin: 0 0 24px; font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.4;">This
+                    cannot be undone.</p>
+                  <div style="display: flex; justify-content: center; gap: 10px;">
+                    <button onclick="sdCloseConfirm()"
+                      style="padding: 8px 20px; background: var(--color-bg-hover); border: 1px solid var(--color-border); border-radius: 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.85rem;">
+                      Cancel
+                    </button>
+                    <button onclick="sdDoConfirm()"
+                      style="padding: 8px 22px; background: #EF4444; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s;">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. DAG ENGINE (List + Describe Builder + Canvas Editor) -->
+          <section id="tab-dag" class="tab-panel">
+            <!-- View 1: Workflows List + Describe Agent Composer (default) -->
+            <div id="dag-view-list" class="dag-subview">
+              <div class="dag-topbar">
+                <div class="row" style="gap:8px;">
+                  <strong>Workflows</strong>
+                  <span class="dag-count-pill" id="dag-wf-total">0</span>
+                </div>
+                <div class="row" style="gap:6px;">
+                  <button id="btn-dag-new-blank" class="btn-outline-sm">+ Blank workflow</button>
+                </div>
+              </div>
+
+              <div class="dag-list-body">
+                <div class="dag-page-inner">
+                  <!-- Composer Hero -->
+                  <div class="dag-composer-section">
+                    <div class="dag-composer-heading">
+                      <h2>What should this agent do?</h2>
+                      <p>Describe it in plain English. Brenda wires up a DAG from your existing nodes and opens it on the canvas.</p>
+                    </div>
+
+                    <div class="dag-composer">
+                      <textarea id="dag-builder-prompt" rows="3" placeholder="Search Brain for Q3 notes, summarize with Local LLM, pause for approval, then save a Draft…"></textarea>
+                      <div class="dag-composer-bar">
+                        <div id="dag-builder-examples" class="dag-starter-row">
+                          <button type="button" class="dag-starter-chip" data-example="Search Brain for project updates, summarize with Local LLM, pause at a Human Gate, then save as a Draft.">Brain → Draft</button>
+                          <button type="button" class="dag-starter-chip" data-example="Query the Ledger deals view, format the rows as text, and send to Final Output.">Ledger → Output</button>
+                          <button type="button" class="dag-starter-chip" data-example="Fetch a web page, ask for human approval, and ingest it into Brain.">Web → Brain</button>
+                        </div>
+                        <div class="dag-composer-actions">
+                          <span class="brand-sub" id="dag-builder-status"></span>
+                          <kbd class="dag-kbd">⌘⏎</kbd>
+                          <button id="btn-dag-generate" class="btn-primary dag-gen-btn">Generate</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="dag-builder-error" class="dag-builder-error hidden"></div>
+
+                    <details class="dag-nodes-disclosure">
+                      <summary id="dag-nodes-summary">Available nodes</summary>
+                      <div id="dag-builder-node-chips" class="dag-builder-chips"></div>
+                    </details>
+                  </div>
+
+                  <!-- Saved Workflows Library -->
+                  <div class="dag-library-section">
+                    <div class="dag-library-head">
+                      <span class="dag-section-label">Saved workflows</span>
+                      <input id="dag-wf-filter" type="search" class="dag-filter-input" placeholder="Filter by name or ID…" autocomplete="off" />
+                    </div>
+
+                    <div id="dag-wf-empty" class="dag-empty-state hidden">
+                      <div class="brand-sub" style="margin-bottom:10px;">No saved workflows yet.</div>
+                      <button id="btn-dag-empty-blank" class="btn-outline-sm">Start blank</button>
+                    </div>
+
+                    <div id="dag-wf-no-match" class="dag-empty-state hidden">
+                      <div class="brand-sub">No workflows match that filter.</div>
+                    </div>
+
+                    <table id="dag-wf-table" class="dag-wf-table hidden">
+                      <thead>
+                        <tr>
+                          <th>Workflow</th>
+                          <th>ID</th>
+                          <th>Graph</th>
+                          <th>Updated</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody id="dag-workflows-list"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- View 3: Canvas Editor -->
+            <div id="dag-view-editor" class="dag-shell hidden">
+              <!-- Top Workflow Bar -->
+              <div class="dag-topbar">
+                <div class="row" style="gap:10px;">
+                  <button id="btn-dag-wf-drawer" class="btn-outline-sm">← Workflows</button>
+                  <input id="dag-wf-name" type="text" class="dag-title-bare" value="Brain Summary Gate" />
+                  <button id="dag-wf-id-pill" class="dag-id-badge" title="Click to copy workflow ID">unsaved</button>
+                  <span class="brand-sub" id="dag-node-count">3 nodes</span>
+                  <span class="dag-dot-pill"><span class="status-dot dot-green"></span>Engine</span>
+                  <span class="dag-dot-pill"><span class="status-dot dot-green"></span>Local model up</span>
+                </div>
+                <div class="row" style="gap:6px;">
+                  <button id="btn-dag-connect" class="btn-outline-sm">Connect</button>
+                  <button id="btn-dag-json-toggle" class="btn-outline-sm">JSON</button>
+                  <button id="btn-dag-export" class="btn-outline-sm">Export</button>
+                  <button id="btn-dag-save" class="btn-outline-sm">Save</button>
+                  <button id="btn-dag-resume" class="btn-outline-sm">Resume Gate</button>
+                  <button id="btn-dag-run" class="btn-primary">▶ Run workflow</button>
+                </div>
+              </div>
+
+              <div class="dag-layout">
+                <!-- Left Searchable Categorized Tool List -->
+                <aside class="dag-palette">
+                  <input id="dag-tool-search" type="text" class="chat-search" placeholder="Search tools" />
+                  <div class="dag-cat-tabs">
+                    <button class="dag-cat-tab active" data-dtab="All">All</button>
+                    <button class="dag-cat-tab" data-dtab="Platform">Platform</button>
+                    <button class="dag-cat-tab" data-dtab="Connect">Connect</button>
+                    <button class="dag-cat-tab" data-dtab="Logic">Logic</button>
+                    <button class="dag-cat-tab" data-dtab="Build">Build</button>
+                  </div>
+                  <div id="dag-node-palette" class="dag-palette-list"></div>
+                </aside>
+
+                <!-- Center Dot-Grid Canvas -->
+                <div class="dag-canvas-col">
+                  <div id="dag-canvas" class="dag-canvas">
+                    <div id="dag-flow-stage" class="flow-stage">
+                      <svg id="dag-edges-svg" class="dag-edges-svg"></svg>
+                      <div id="dag-labels-layer"></div>
+                      <div id="dag-nodes-layer" class="dag-nodes-layer"></div>
+                    </div>
+
+                    <div class="flow-controls">
+                      <button type="button" class="flow-ctrl-btn active" id="dag-tool-select" title="Select / Drag nodes">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                      </button>
+                      <button type="button" class="flow-ctrl-btn" id="dag-tool-pan" title="Pan canvas">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                      </button>
+                      <span class="controls-sep"></span>
+                      <button type="button" class="flow-ctrl-btn" id="dag-zoom-out" title="Zoom out">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+                      </button>
+                      <span class="zoom-readout" id="dag-zoom-readout">100%</span>
+                      <button type="button" class="flow-ctrl-btn" id="dag-zoom-in" title="Zoom in">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                      </button>
+                      <span class="controls-sep"></span>
+                      <button type="button" class="flow-ctrl-btn" id="dag-reset-view" title="Reset view">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                      </button>
+                      <button type="button" class="flow-ctrl-btn" id="dag-lock-btn" title="Lock node positions">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      </button>
+                    </div>
+
+                    <div class="flow-minimap" id="dag-minimap"></div>
+                  </div>
+                  <textarea id="dag-graph-json" class="dag-json-editor hidden" rows="16"></textarea>
+                </div>
+
+                <!-- Right Inspector & Trace -->
+                <aside class="dag-inspector">
+                  <div id="dag-inspector-empty" class="brand-sub" style="padding:12px 0;text-align:center;">Select a node to inspect.</div>
+                  <div id="dag-inspector-form" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+                    <div class="row" style="justify-content:space-between;">
+                      <strong id="insp-node-title">Node</strong>
+                      <button id="btn-insp-delete" class="btn-outline-sm" style="color:#ef4444;">Delete</button>
+                    </div>
+                    <label class="brand-sub">Parameters (JSON)</label>
+                    <textarea id="insp-node-params" rows="6"></textarea>
+                    <button id="btn-insp-apply" class="btn-secondary">Apply Params</button>
+                  </div>
+                  <div class="chat-section-head mt"><span>EXECUTION TRACE</span></div>
+                  <div id="dag-node-cards" class="node-cards"></div>
+                  <pre id="dag-output" class="code-box" style="flex:1;min-height:140px;">Ready.</pre>
+                </aside>
+              </div>
+
+              <div class="dag-bottombar">
+                <span id="dag-status-pill" class="brand-sub">Ready to run.</span>
+                <span class="brand-sub">Brenda DAG Runtime</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. SITE ARCHITECT (Imported Sovereign Studio) -->
+          <section id="tab-site-architect" class="tab-panel">
+            <div class="site-architect-shell">
+              <div class="site-architect-bar">
+                <span id="site-architect-status" class="status-pill">Site Architect: Ready</span>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button id="btn-site-architect-reload" class="btn-outline-sm">↻ Reload Studio</button>
+                  <a id="link-site-architect-external" href="http://localhost:5174/" target="_blank" rel="noopener noreferrer" class="btn-outline-sm" style="text-decoration:none;">↗ Open in Browser</a>
+                </div>
+              </div>
+              <div id="site-architect-offline" class="site-architect-offline hidden">
+                <h3>Site Architect server is not running</h3>
+                <p>Start the imported Site Generator UI (<code>5176</code>), AST Compiler (<code>18108</code>), and Preview Workspace (<code>3005</code>):</p>
+                <pre>./scripts/start_site_builder.sh</pre>
+                <button id="btn-site-architect-retry" class="btn-primary">Retry Connection</button>
+              </div>
+              <iframe id="site-architect-iframe" class="site-architect-iframe" title="Site Architect Studio"></iframe>
+            </div>
+          </section>
+
+          <!-- 5b. BRENDA API KEYS -->
+          <section id="tab-api-keys" class="tab-panel" style="padding:28px 32px;overflow-y:auto;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1280px;margin:0 auto;align-items:start;">
+              <!-- Left: Key Generation & List -->
+              <div style="display:flex;flex-direction:column;gap:20px;min-width:0;">
+                <div class="settings-card" style="padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);">
+                  <div class="settings-section-title" style="margin-bottom:4px;">Brenda API Keys</div>
+                  <div class="settings-section-desc" style="margin-bottom:14px;">Generate <code>brenda_</code> keys for external API access via <code>X-API-Key</code>.</div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input id="brenda-key-name-input" type="text" class="settings-text-input" placeholder="Key name (e.g. 'n8n workflow')" style="flex:1;min-width:0;" />
+                    <button type="button" class="btn-primary" id="brenda-key-gen-btn" style="width:auto;flex-shrink:0;white-space:nowrap;">Generate Key</button>
+                  </div>
+                  <div id="brenda-new-key-banner" style="display:none;margin-top:14px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,119,89,0.5);background:rgba(255,119,89,0.08);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
+                      <strong style="font-size:12px;color:#ff7759;">Save this key now — it is only shown once</strong>
+                      <button type="button" class="btn-secondary" id="brenda-new-key-dismiss" style="width:auto;flex-shrink:0;padding:3px 10px;font-size:11px;">Dismiss</button>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                      <code id="brenda-new-key-value" style="flex:1;min-width:0;padding:6px 10px;background:rgba(0,0,0,0.2);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap;overflow-x:auto;"></code>
+                      <button type="button" class="btn-secondary" id="brenda-new-key-copy" style="width:auto;flex-shrink:0;white-space:nowrap;">Copy</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settings-card" style="padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);">
+                  <div class="settings-section-title" style="font-size:15px;margin-bottom:10px;">Your API Keys</div>
+                  <div id="brenda-keys-feedback" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;font-size:12px;border:1px solid var(--border);background:rgba(255,255,255,0.04);"></div>
+                  <div id="brenda-api-keys-list" class="settings-list"></div>
+                </div>
+              </div>
+
+              <!-- Right: Public Tunnel & Usage Guide -->
+              <div style="display:flex;flex-direction:column;gap:20px;min-width:0;">
+                <div class="settings-card" style="padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);">
+                  <div class="settings-section-title" style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <i class="ph ph-globe" style="color:#4f7cff;" aria-hidden="true"></i> Public Tunnel
+                  </div>
+                  <div class="settings-section-desc" style="margin-bottom:14px;">Expose your local Brenda server securely to the internet via bore.pub.</div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                    <span id="brenda-tunnel-indicator" style="width:8px;height:8px;border-radius:50%;background:var(--text-muted,#75758a);display:inline-block;"></span>
+                    <strong id="brenda-tunnel-status-text" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;">Tunnel Offline</strong>
+                  </div>
+                  <div id="brenda-tunnel-url-wrap" style="display:none;margin-bottom:12px;">
+                    <div style="font-size:11.5px;opacity:0.7;margin-bottom:4px;">Public URL:</div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                      <code id="brenda-tunnel-url" style="flex:1;min-width:0;padding:6px 10px;background:rgba(0,0,0,0.2);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap;overflow-x:auto;"></code>
+                      <button type="button" class="btn-secondary" id="brenda-tunnel-copy" style="width:auto;flex-shrink:0;">Copy</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;">
+                    <button type="button" class="btn-primary" id="brenda-tunnel-start-btn" style="flex:1;">Start Tunnel</button>
+                    <button type="button" class="btn-danger-outline" id="brenda-tunnel-stop-btn" style="flex:1;display:none;">Stop Tunnel</button>
+                  </div>
+                  <div id="brenda-tunnel-error" style="display:none;margin-top:10px;font-size:12px;color:#ff7759;"></div>
+                </div>
+
+                <div class="settings-card" style="padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                    <div class="settings-section-title" style="margin-bottom:0;">Usage Guide</div>
+                    <div class="segmented" id="brenda-usage-tabs" style="display:flex;gap:4px;">
+                      <button type="button" class="brenda-usage-tab active" data-utab="curl" style="width:auto;padding:4px 10px;font-size:11.5px;">cURL</button>
+                      <button type="button" class="brenda-usage-tab" data-utab="n8n" style="width:auto;padding:4px 10px;font-size:11.5px;">n8n / HTTP</button>
+                      <button type="button" class="brenda-usage-tab" data-utab="python" style="width:auto;padding:4px 10px;font-size:11.5px;">Python</button>
+                      <button type="button" class="brenda-usage-tab" data-utab="js" style="width:auto;padding:4px 10px;font-size:11.5px;">JS</button>
+                    </div>
+                  </div>
+                  <div class="settings-section-desc" style="margin-bottom:10px;">
+                    Send requests to Brenda endpoints with <code style="font-family:'JetBrains Mono',monospace;">X-API-Key</code>.
+                  </div>
+                  <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:rgba(0,0,0,0.2);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:1px solid var(--border);font-size:11.5px;">
+                      <span id="brenda-usage-lang-label" style="opacity:0.75;font-family:'JetBrains Mono',monospace;">bash (cURL)</span>
+                      <button type="button" class="btn-secondary" id="brenda-usage-copy-btn" style="width:auto;padding:3px 10px;font-size:11px;">Copy</button>
+                    </div>
+                    <pre id="brenda-api-usage-snippet" style="margin:0;padding:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;overflow-x:auto;line-height:1.5;"></pre>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12px;">
+                    <div style="display:flex;align-items:baseline;gap:8px;">
+                      <code style="padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.08);font-family:'JetBrains Mono',monospace;font-size:11px;">X-API-Key</code>
+                      <span style="opacity:0.85;"><strong style="color:#ff7759;">Header</strong> &bull; Required when authenticating external calls to Brenda.</span>
+                    </div>
+                    <div style="display:flex;align-items:baseline;gap:8px;">
+                      <code style="padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.08);font-family:'JetBrains Mono',monospace;font-size:11px;">/api/keys/verify</code>
+                      <span style="opacity:0.85;"><strong>POST</strong> &bull; Verifies your <code>brenda_</code> key and increments usage count.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. SYSTEM SETTINGS (FinchOS Two-Pane Settings) -->
+          <section id="tab-settings" class="tab-panel" style="height:100%;width:100%;padding:0;overflow:hidden;">
+            <div class="settings-shell">
+              <aside class="settings-sidebar">
+                <div class="settings-sidebar-head">
+                  <i class="ph ph-gear-six" aria-hidden="true"></i>
+                  <span>Settings</span>
+                </div>
+                <div class="settings-search-wrap">
+                  <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                  <input type="text" id="settings-search-input" placeholder="Search settings…" aria-label="Search settings" />
+                </div>
+                <div class="settings-nav" role="tablist" aria-label="Settings sections">
+                  <button type="button" class="settings-nav-item" data-section="neural" aria-selected="true">
+                    <i class="ph ph-brain" aria-hidden="true"></i> Neural &amp; Models
+                  </button>
+                  <button type="button" class="settings-nav-item" data-section="compute" aria-selected="false">
+                    <i class="ph ph-lightning" aria-hidden="true"></i> Compute &amp; Vitals
+                  </button>
+                  <button type="button" class="settings-nav-item" data-section="privacy" aria-selected="false">
+                    <i class="ph ph-shield-check" aria-hidden="true"></i> Privacy &amp; Defense
+                  </button>
+                  <button type="button" class="settings-nav-item" data-section="storage" aria-selected="false">
+                    <i class="ph ph-hard-drives" aria-hidden="true"></i> Storage &amp; Cache
+                  </button>
+                  <button type="button" class="settings-nav-item" data-section="developer" aria-selected="false">
+                    <i class="ph ph-plugs-connected" aria-hidden="true"></i> Developer &amp; Ports
+                  </button>
+                  <button type="button" class="settings-nav-item" data-section="appearance" aria-selected="false">
+                    <i class="ph ph-palette" aria-hidden="true"></i> Appearance &amp; UI
+                  </button>
+                  <button type="button" class="settings-nav-item" data-section="about" aria-selected="false">
+                    <i class="ph ph-info" aria-hidden="true"></i> System About
+                  </button>
+                </div>
+              </aside>
+              <div class="settings-content" id="settings-content-root"></div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Full Finch-style Action Chat / Command Hub / Split Assistant -->
+        <section id="chat-view" class="chat-view">
+          <!-- Left Chat History Sidebar (only visible inside Chat view) -->
+          <aside class="chat-history">
+            <div class="chat-history-top">
+              <button id="btn-new-chat" class="btn-new-chat" type="button">
+                <span><i class="ph ph-note-pencil" aria-hidden="true"></i> New chat</span>
+                <kbd class="kbd-hint">⌘N</kbd>
+              </button>
+              <input id="chat-search" type="text" class="chat-search" placeholder="Search" />
+            </div>
+
+            <div class="chat-section-head">
+              <span>Projects</span>
+              <button id="btn-new-project" class="icon-btn" title="New Project">+</button>
+            </div>
+            <ul id="chat-projects-list" class="chat-projects-list"></ul>
+
+            <div id="chat-pinned-label" class="chat-history-label hidden">Pinned</div>
+            <ul id="chat-pinned-list" class="chat-threads-list"></ul>
+
+            <div class="chat-history-label">Previous</div>
+            <ul id="chat-threads-list" class="chat-threads-list"></ul>
+
+            <button id="btn-toggle-archived" class="btn-archived-footer" type="button">
+              <span><i class="ph ph-archive" aria-hidden="true"></i> Archived</span>
+              <span id="archived-count">0</span>
+            </button>
+          </aside>
+
+          <!-- Thread Context Popover Menu -->
+          <div id="thread-menu" class="thread-menu hidden">
+            <button data-act="share"><i class="ph ph-export" aria-hidden="true"></i> Share (Copy)</button>
+            <button data-act="rename"><i class="ph ph-pencil-simple" aria-hidden="true"></i> Rename</button>
+            <button data-act="move"><i class="ph ph-folder" aria-hidden="true"></i> Move to project ▸</button>
+            <button data-act="pin"><i class="ph ph-push-pin" aria-hidden="true"></i> Pin chat</button>
+            <button data-act="archive"><i class="ph ph-archive" aria-hidden="true"></i> Archive</button>
+            <div class="menu-sep"></div>
+            <button data-act="delete" class="danger"><i class="ph ph-trash" aria-hidden="true"></i> Delete</button>
+          </div>
+
+          <!-- Center Chat / Command Hub Canvas -->
+          <div class="chat-stage">
+            <div id="chat-empty-state" class="chat-empty-state">
+              <div class="hub-brand-badge" aria-hidden="true">
+                <img src="assets/brenda-chat-avatar.jpg" alt="" class="hub-brand-avatar" />
+              </div>
+              <h2>What should I look through?</h2>
+            </div>
+
+            <div id="chat-messages" class="chat-messages hidden"></div>
+
+            <div class="composer-wrap">
+              <div class="composer-box">
+                <textarea id="chat-input" rows="2" placeholder="Ask anything, or use @brain / @ledger / @draft / @dag / @image / @web"></textarea>
+                <div class="composer-bar">
+                  <div class="composer-left">
+                    <select id="chat-mode-select" class="mode-select" aria-label="Model tier">
+                      <option value="auto">Auto</option>
+                      <option value="router">Tier 1 · Router</option>
+                      <option value="reasoner">Tier 2 · Reasoner</option>
+                      <option value="coder">Tier 3 · Coder</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span id="chat-token-meter" style="font-size:11px;color:var(--muted,#6b7280);font-variant-numeric:tabular-nums;" title="Context window usage">0.0k / 16k ctx</span>
+                    <button id="btn-chat-send" class="btn-send-up" title="Send">↑</button>
+                  </div>
+                </div>
+                <div class="composer-apps-bar">
+                  <span>Reading 6 Brenda tools</span>
+                  <div class="composer-apps-pills">
+                    <button class="agent-tile" data-insert="@brain " title="Brain RAG"><i class="ph ph-sparkle" aria-hidden="true"></i> Brain</button>
+                    <button class="agent-tile" data-insert="@draft create " title="Draft Docs"><i class="ph ph-file-text" aria-hidden="true"></i> Draft</button>
+                    <button class="agent-tile" data-insert="@ledger " title="Ledger SQL"><i class="ph ph-database" aria-hidden="true"></i> Ledger</button>
+                    <button class="agent-tile" data-insert="@dag run " title="DAG Engine"><i class="ph ph-lightning" aria-hidden="true"></i> DAG</button>
+                    <button class="agent-tile" data-insert="@image " title="Image Generation"><i class="ph ph-palette" aria-hidden="true"></i> Image</button>
+                    <button class="agent-tile" data-insert="@web https://news.ycombinator.com" title="Web Fetch"><i class="ph ph-globe" aria-hidden="true"></i> Web</button>
+                  </div>
+                </div>
+              </div>
+              <div class="composer-hint">Brenda can make mistakes. Check important info.</div>
+            </div>
+
+            <div class="context-strip">
+              <div class="context-strip-label">Jump back in</div>
+              <div class="context-cards">
+                <button class="context-card starter-card" data-prompt="@brain summarize my indexed documents" type="button">
+                  <span class="context-card-tag"><i class="ph ph-sparkle" aria-hidden="true"></i> Brain · Knowledge Base</span>
+                  <span class="context-card-title">Search &amp; summarize indexed docs</span>
+                </button>
+                <button class="context-card starter-card" data-prompt="@draft create Proposal | Draft outline" type="button">
+                  <span class="context-card-tag"><i class="ph ph-file-text" aria-hidden="true"></i> Draft · Documents</span>
+                  <span class="context-card-title">Draft or tighten a document</span>
+                </button>
+                <button class="context-card starter-card" data-prompt="@dag run Brain Summary Gate" type="button">
+                  <span class="context-card-tag"><i class="ph ph-lightning" aria-hidden="true"></i> DAG · Workflow</span>
+                  <span class="context-card-title">Run Brain Summary Gate</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brain Document Viewer Modal (Acrobat-style PDF + Text fallback) -->
+  <dialog id="modal-brain-doc" class="modal" style="width:min(980px, 94vw); height:88vh;">
+    <div class="modal-body" style="height:100%;">
+      <div class="row" style="justify-content:space-between;">
+        <h2 id="brain-modal-title">Document</h2>
+        <div class="row">
+          <span class="pill" id="brain-modal-meta"></span>
+          <div id="brain-pdf-controls" class="row hidden">
+            <button id="btn-pdf-zoom-out" class="btn-outline-sm">−</button>
+            <span class="pill" id="brain-pdf-zoom">100%</span>
+            <button id="btn-pdf-zoom-in" class="btn-outline-sm">+</button>
+          </div>
+          <button id="btn-close-brain-doc" class="btn-outline-sm">Close</button>
+        </div>
+      </div>
+      <div id="brain-modal-pdf-pages" class="pdf-viewer-canvas hidden"></div>
+      <pre id="brain-modal-content" class="code-box" style="flex:1; max-height:none;"></pre>
+    </div>
+  </dialog>
+
+  <!-- Human Confirmation Modal -->
+  <dialog id="modal-confirm" class="modal">
+    <div class="modal-body">
+      <h2>Confirm State Mutation</h2>
+      <p id="confirm-summary"></p>
+      <div class="confirm-meta">
+        <div><strong>Tool:</strong> <span id="confirm-tool"></span></div>
+        <div><strong>Destination:</strong> <span id="confirm-destination"></span></div>
+      </div>
+      <label class="field-label">Arguments</label>
+      <pre id="confirm-args" class="code-box" style="min-height:60px; max-height:200px; overflow:auto; word-break:break-word;"></pre>
+      <label class="field-label">Diff &amp; State Hash</label>
+      <pre id="confirm-diff" class="code-box" style="min-height:60px; max-height:200px; overflow:auto; word-break:break-word;"></pre>
+      <div class="row mt">
+        <button id="btn-confirm-approve" class="btn-primary">Approve &amp; Execute</button>
+        <button id="btn-confirm-cancel" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="sovereign-data.js"></script>
+  <script src="sd-app-view.js"></script>
+  <script src="builder-drawer.js"></script>
+  <script src="tiptap-bundle.js"></script>
+  <script src="finch-docs.js"></script>
+  <script src="aura-studio.js"></script>
+  <dialog id="image-lightbox-dialog" class="image-lightbox-dialog" aria-label="Image preview">
+    <img id="image-lightbox-img" alt="Generated image, full size" />
+    <div class="image-lightbox-actions">
+      <a id="image-lightbox-dl" class="image-lightbox-dl" download="brenda-image.png">Download</a>
+      <button id="image-lightbox-close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+  <script src="dag-builder-forms.js"></script>
+</body>
+</html>

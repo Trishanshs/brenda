@@ -1,0 +1,44 @@
+# Python / Virtualenvs
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.token
+*.pem
+*.key
+
+# Runtime Data, Uploads, Databases & Logs
+data/
+backend/data/
+uploads/
+backend/uploads/
+projects/
+apps/sovereign-studio/projects/
+*.db
+*.sqlite
+*.bak
+*.bak.*
+*.log
+node_modules/
+
+# Model Weights & Partial Downloads
+models/
+backend/models/
+*.gguf
+*.part
+
+# Build Outputs & Node
+desktop/src-tauri/target/
+apps/*/node_modules/
+apps/*/dist/
+dist/
+build/
+
+# OS
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "name": "Payable - SaaS & Tech _ Footer Website Design Ideas",
+  "created": "2026-07-03T22:47:55.279Z",
+  "section_type": "footer",
+  "fidelity_score": 95,
+  "analysis": {
+    "section_type": "footer",
+    "background_color": "#121212",
+    "columns": 1,
+    "component_count": 1,
+    "decorative_count": 2,
+    "color_tokens": {
+      "background": "#121212",
+      "surface": "#121212",
+      "text_primary": "#ffffff",
+      "text_secondary": "#999999",
+      "accent": "#4CAF50",
+      "border": "#333333"
+    }
+  },
+  "preprocessing": {
+    "was_cropped": true,
+    "section_count": 2
+  },
+  "warnings": [
+    "Detected 2 sections in the image. Currently processing as a single combined section."
+  ],
+  "unresolved_components": []
+}

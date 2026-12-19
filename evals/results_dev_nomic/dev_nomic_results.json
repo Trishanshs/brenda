@@ -1,0 +1,2161 @@
+{
+  "embedder_degraded_at_startup": false,
+  "passes": {
+    "pdf_only": {
+      "pass_id": "pdf_only",
+      "swap_start_mb": 14023.19,
+      "swap_end_mb": 14415.75,
+      "swap_peak_mb": 14511.75,
+      "results": [
+        {
+          "q_num": 1,
+          "question": "What time does the Westgate clinic open on weekdays?",
+          "answer": "The Westgate clinic opens at 8:00 am on weekdays. [Source: northstar_clinic_ops_v2_1.pdf, section 1. Clinic Hours and Locations]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 1,
+              "section_header": "1. Clinic Hours and Locations"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.9804
+            }
+          ],
+          "latency_ms": 4134.8
+        },
+        {
+          "q_num": 2,
+          "question": "How many hours of advance notice are required to reschedule a lab slot?",
+          "answer": "The required advance notice to reschedule a lab slot is 36 hours. [Source: northstar_clinic_ops_v2_1.pdf, section 3. Staff Policies > 3.1 Lab Rescheduling]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 2,
+              "rerank_score": 0.9974
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 3,
+              "rerank_score": 0.8715
+            }
+          ],
+          "latency_ms": 2055.8
+        },
+        {
+          "q_num": 3,
+          "question": "What is the annual continuing education stipend per clinician?",
+          "answer": "The annual continuing education stipend per clinician is £450. [Source: northstar_clinic_ops_v2_1.pdf, section 3. Staff Policies > 3.2 Education Stipend]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.2 Education Stipend"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.2 Education Stipend",
+              "page_num": 2,
+              "rerank_score": 0.9922
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 3,
+              "rerank_score": 0.277
+            }
+          ],
+          "latency_ms": 1966.2
+        },
+        {
+          "q_num": 4,
+          "question": "What is the unit cost for sterile saline 500ml?",
+          "answer": "The unit cost for sterile saline 500ml is £2.40. [Source: northstar_clinic_ops_v2_1.pdf, section 2. Medical Supplies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 1,
+              "section_header": "2. Medical Supplies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.9839
+            }
+          ],
+          "latency_ms": 1704.0
+        },
+        {
+          "q_num": 5,
+          "question": "What temperature range must the vaccine fridge stay in, and how often is it logged?",
+          "answer": "The vaccine fridge must stay between 2°C and 8°C and is logged twice daily at 8:30 am and 4:30 pm. [Source: northstar_clinic_ops_v2_1.pdf, section 4. Cold Chain and Sterilization]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "4. Cold Chain and Sterilization"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 2,
+              "rerank_score": 0.9931
+            }
+          ],
+          "latency_ms": 2049.3
+        },
+        {
+          "q_num": 6,
+          "question": "By when must an urgent courier request be submitted for same-day dispatch?",
+          "answer": "An urgent courier request must be submitted by 11:30 am for same-day dispatch. [Source: northstar_clinic_ops_v2_1.pdf, section 6. Courier Delivery]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "6. Courier Delivery"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "6. Courier Delivery",
+              "page_num": 3,
+              "rerank_score": 0.9966
+            }
+          ],
+          "latency_ms": 1575.5
+        },
+        {
+          "q_num": 7,
+          "question": "A partner clinic 18 miles away orders £240 of supplies. Is courier delivery free?",
+          "answer": "Yes, courier delivery is free because the order amount of £240 meets the £200 threshold and the clinic is within 15 miles, though the clinic is 18 miles away, which exceeds the 15-mile limit. The condition of being within 15 miles is not met, so delivery is not free. [Source: northstar_clinic_ops_v2_1.pdf, section 6. Courier Delivery]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "6. Courier Delivery"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "6. Courier Delivery",
+              "page_num": 3,
+              "rerank_score": 0.9831
+            }
+          ],
+          "latency_ms": 2766.7
+        },
+        {
+          "q_num": 8,
+          "question": "What is the petty cash float, and when must a bank deposit be made?",
+          "answer": "The petty cash float is £100, and a bank deposit must be made when cash on hand exceeds £300. [Source: northstar_clinic_ops_v2_1.pdf, section 5. Cash and Partner Billing]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "5. Cash and Partner Billing"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 3,
+              "rerank_score": 0.9971
+            }
+          ],
+          "latency_ms": 1830.8
+        },
+        {
+          "q_num": 9,
+          "question": "Who supplies nitrile gloves and what is the lead time?",
+          "answer": "SafeCare Ltd supplies nitrile gloves with a lead time of 10 days. [Source: northstar_clinic_ops_v2_1.pdf, section 2. Medical Supplies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 1,
+              "section_header": "2. Medical Supplies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.8573
+            }
+          ],
+          "latency_ms": 1629.4
+        },
+        {
+          "q_num": 10,
+          "question": "Does the staff pharmacy discount apply to prescription co-pays?",
+          "answer": "No, the staff pharmacy discount does not apply to prescription co-pays. [Source: northstar_clinic_ops_v2_1.pdf, section 3. Staff Policies > 3.4 Onboarding and Discounts]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 2,
+              "rerank_score": 0.9989
+            }
+          ],
+          "latency_ms": 1703.1
+        },
+        {
+          "q_num": 11,
+          "question": "How many supervised shifts must a new phlebotomist complete before working solo?",
+          "answer": "A new phlebotomist must complete 8 supervised shifts before working solo. [Source: northstar_clinic_ops_v2_1.pdf, section 3.4 Onboarding and Discounts]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 2,
+              "rerank_score": 0.9991
+            }
+          ],
+          "latency_ms": 1368.0
+        },
+        {
+          "q_num": 12,
+          "question": "When is a fit-note required for sick leave, and by what time must absence be reported?",
+          "answer": "A fit-note is required after 5 consecutive calendar days of sick leave, and absence must be reported by 7:00 am on the first day. [Source: northstar_clinic_ops_v2_1.pdf, section 3.3 Sick Leave]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.3 Sick Leave"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.3 Sick Leave",
+              "page_num": 2,
+              "rerank_score": 0.9915
+            }
+          ],
+          "latency_ms": 1877.8
+        },
+        {
+          "q_num": 13,
+          "question": "How often must autoclaves undergo spore testing?",
+          "answer": "Autoclaves must undergo spore testing every 4 weeks. [Source: northstar_clinic_ops_v2_1.pdf, section 4. Cold Chain and Sterilization]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "4. Cold Chain and Sterilization"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 2,
+              "rerank_score": 0.9776
+            }
+          ],
+          "latency_ms": 1494.6
+        },
+        {
+          "q_num": 14,
+          "question": "Where is the Southbank fire assembly point?",
+          "answer": "The Southbank fire assembly point is the Riverside Car Park north gate. [Source: northstar_clinic_ops_v2_1.pdf, section 7. Emergencies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "7. Emergencies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "7. Emergencies",
+              "page_num": 3,
+              "rerank_score": 0.998
+            }
+          ],
+          "latency_ms": 1360.2
+        },
+        {
+          "q_num": 15,
+          "question": "What is the late invoice fee for partner clinics?",
+          "answer": "The late invoice fee for partner clinics is 1.5% monthly. [Source: northstar_clinic_ops_v2_1.pdf, section 5. Cash and Partner Billing]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "5. Cash and Partner Billing"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 3,
+              "rerank_score": 0.9929
+            }
+          ],
+          "latency_ms": 1509.4
+        },
+        {
+          "q_num": 16,
+          "question": "Who is the designated fire marshal at Westgate?",
+          "answer": "The designated fire marshal at Westgate is Hannah Okafor. [Source: northstar_clinic_ops_v2_1.pdf, section 1. Clinic Hours and Locations]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 1,
+              "section_header": "1. Clinic Hours and Locations"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.5984
+            }
+          ],
+          "latency_ms": 1456.0
+        },
+        {
+          "q_num": 17,
+          "question": "What was the lab reschedule notice in version 2.0?",
+          "answer": "The lab reschedule notice in version 2.0 was 48 hours. [Source: northstar_clinic_ops_v2_1.pdf, section: 8. Change Log > Version 2.0 (1 October 2025)]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)",
+              "page_num": 3,
+              "rerank_score": 0.983
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 2,
+              "rerank_score": 0.6971
+            }
+          ],
+          "latency_ms": 2070.4
+        },
+        {
+          "q_num": 18,
+          "question": "Does the clinic offer dental insurance?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 237.8
+        },
+        {
+          "q_num": 19,
+          "question": "What is the hourly rate for a lead triage nurse?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 139.8
+        },
+        {
+          "q_num": 20,
+          "question": "What time does the Eastbridge clinic open?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 115.3
+        }
+      ]
+    },
+    "docx_only": {
+      "pass_id": "docx_only",
+      "swap_start_mb": 14415.75,
+      "swap_end_mb": 14383.75,
+      "swap_peak_mb": 14415.75,
+      "results": [
+        {
+          "q_num": 1,
+          "question": "What time does the Westgate clinic open on weekdays?",
+          "answer": "The Westgate clinic opens at 8:00 am on weekdays. [Source: northstar_clinic_ops_v2_1.docx, section 1. Clinic Hours and Locations]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "1. Clinic Hours and Locations"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.984
+            }
+          ],
+          "latency_ms": 1780.0
+        },
+        {
+          "q_num": 2,
+          "question": "How many hours of advance notice are required to reschedule a lab slot?",
+          "answer": "The required advance notice to reschedule a lab slot is 36 hours. [Source: northstar_clinic_ops_v2_1.docx, section: 3. Staff Policies > 3.1 Lab Rescheduling]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 1,
+              "rerank_score": 0.9974
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)",
+              "page_num": 1,
+              "rerank_score": 0.9337
+            },
+            {
+              "rank": 3,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 1,
+              "rerank_score": 0.876
+            }
+          ],
+          "latency_ms": 2324.5
+        },
+        {
+          "q_num": 3,
+          "question": "What is the annual continuing education stipend per clinician?",
+          "answer": "The annual continuing education stipend per clinician is £450. [Source: northstar_clinic_ops_v2_1.docx, section 3. Staff Policies > 3.2 Education Stipend]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "3. Staff Policies > 3.2 Education Stipend"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.2 Education Stipend",
+              "page_num": 1,
+              "rerank_score": 0.9926
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 1,
+              "rerank_score": 0.2625
+            }
+          ],
+          "latency_ms": 2086.7
+        },
+        {
+          "q_num": 4,
+          "question": "What is the unit cost for sterile saline 500ml?",
+          "answer": "The unit cost for sterile saline 500ml is £2.40. [Source: northstar_clinic_ops_v2_1.docx, section: 2. Medical Supplies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "2. Medical Supplies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.9885
+            }
+          ],
+          "latency_ms": 1875.0
+        },
+        {
+          "q_num": 5,
+          "question": "What temperature range must the vaccine fridge stay in, and how often is it logged?",
+          "answer": "The vaccine fridge must stay between 2°C and 8°C and is logged twice daily at 8:30 am and 4:30 pm. [Source: northstar_clinic_ops_v2_1.docx, section: 4. Cold Chain and Sterilization]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "4. Cold Chain and Sterilization"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 1,
+              "rerank_score": 0.9924
+            }
+          ],
+          "latency_ms": 2238.3
+        },
+        {
+          "q_num": 6,
+          "question": "By when must an urgent courier request be submitted for same-day dispatch?",
+          "answer": "An urgent courier request must be submitted by 11:30 am for same-day dispatch. [Source: northstar_clinic_ops_v2_1.docx, section: 6. Courier Delivery]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "6. Courier Delivery"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "6. Courier Delivery",
+              "page_num": 1,
+              "rerank_score": 0.9958
+            }
+          ],
+          "latency_ms": 1727.5
+        },
+        {
+          "q_num": 7,
+          "question": "A partner clinic 18 miles away orders £240 of supplies. Is courier delivery free?",
+          "answer": "Yes, courier delivery is free because the order amount of £240 meets the £200 threshold and the clinic is within 15 miles, though the clinic is 18 miles away, which exceeds the 15-mile limit. The condition of being within 15 miles is not met, so delivery is not free. [Source: northstar_clinic_ops_v2_1.docx, section: 6. Courier Delivery]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "6. Courier Delivery"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "6. Courier Delivery",
+              "page_num": 1,
+              "rerank_score": 0.9837
+            }
+          ],
+          "latency_ms": 2922.0
+        },
+        {
+          "q_num": 8,
+          "question": "What is the petty cash float, and when must a bank deposit be made?",
+          "answer": "The petty cash float is £100, and a bank deposit must be made when cash on hand exceeds £300. [Source: northstar_clinic_ops_v2_1.docx, section: 5. Cash and Partner Billing]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "5. Cash and Partner Billing"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 1,
+              "rerank_score": 0.9968
+            }
+          ],
+          "latency_ms": 2028.4
+        },
+        {
+          "q_num": 9,
+          "question": "Who supplies nitrile gloves and what is the lead time?",
+          "answer": "SafeCare Ltd supplies nitrile gloves with a lead time of 10 days. [Source: northstar_clinic_ops_v2_1.docx, section: 2. Medical Supplies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "2. Medical Supplies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.9588
+            }
+          ],
+          "latency_ms": 1896.2
+        },
+        {
+          "q_num": 10,
+          "question": "Does the staff pharmacy discount apply to prescription co-pays?",
+          "answer": "No, the staff pharmacy discount does not apply to prescription co-pays. [Source: northstar_clinic_ops_v2_1.docx, section: 3. Staff Policies > 3.4 Onboarding and Discounts]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 1,
+              "rerank_score": 0.9987
+            }
+          ],
+          "latency_ms": 1883.5
+        },
+        {
+          "q_num": 11,
+          "question": "How many supervised shifts must a new phlebotomist complete before working solo?",
+          "answer": "A new phlebotomist must complete 8 supervised shifts before working solo. [Source: northstar_clinic_ops_v2_1.docx, section 3.4 Onboarding and Discounts]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 1,
+              "rerank_score": 0.999
+            }
+          ],
+          "latency_ms": 1521.5
+        },
+        {
+          "q_num": 12,
+          "question": "When is a fit-note required for sick leave, and by what time must absence be reported?",
+          "answer": "A fit-note is required after 5 consecutive calendar days of sick leave, and absence must be reported by 7:00 am on the first day. [Source: northstar_clinic_ops_v2_1.docx, section 3.3 Sick Leave]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "3. Staff Policies > 3.3 Sick Leave"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.3 Sick Leave",
+              "page_num": 1,
+              "rerank_score": 0.9915
+            }
+          ],
+          "latency_ms": 2044.3
+        },
+        {
+          "q_num": 13,
+          "question": "How often must autoclaves undergo spore testing?",
+          "answer": "Autoclaves must undergo spore testing every 4 weeks. [Source: northstar_clinic_ops_v2_1.docx, section: 4. Cold Chain and Sterilization]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "4. Cold Chain and Sterilization"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 1,
+              "rerank_score": 0.9767
+            }
+          ],
+          "latency_ms": 1697.0
+        },
+        {
+          "q_num": 14,
+          "question": "Where is the Southbank fire assembly point?",
+          "answer": "The Southbank fire assembly point is the Riverside Car Park north gate. [Source: northstar_clinic_ops_v2_1.docx, section 7. Emergencies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "7. Emergencies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "7. Emergencies",
+              "page_num": 1,
+              "rerank_score": 0.9978
+            }
+          ],
+          "latency_ms": 1485.8
+        },
+        {
+          "q_num": 15,
+          "question": "What is the late invoice fee for partner clinics?",
+          "answer": "The late invoice fee for partner clinics is 1.5% monthly. [Source: northstar_clinic_ops_v2_1.docx, section 5. Cash and Partner Billing]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "5. Cash and Partner Billing"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 1,
+              "rerank_score": 0.9921
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "6. Courier Delivery",
+              "page_num": 1,
+              "rerank_score": 0.0284
+            }
+          ],
+          "latency_ms": 1822.8
+        },
+        {
+          "q_num": 16,
+          "question": "Who is the designated fire marshal at Westgate?",
+          "answer": "The designated fire marshal at Westgate is Hannah Okafor. [Source: northstar_clinic_ops_v2_1.docx, section 1. Clinic Hours and Locations]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "1. Clinic Hours and Locations"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.8911
+            }
+          ],
+          "latency_ms": 1667.4
+        },
+        {
+          "q_num": 17,
+          "question": "What was the lab reschedule notice in version 2.0?",
+          "answer": "The lab reschedule notice in version 2.0 was 48 hours. [Source: northstar_clinic_ops_v2_1.docx, section: 8. Change Log > Version 2.0 (1 October 2025)]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)",
+              "page_num": 1,
+              "rerank_score": 0.9843
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 1,
+              "rerank_score": 0.9715
+            },
+            {
+              "rank": 3,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 1,
+              "rerank_score": 0.7599
+            }
+          ],
+          "latency_ms": 2514.6
+        },
+        {
+          "q_num": 18,
+          "question": "Does the clinic offer dental insurance?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 311.0
+        },
+        {
+          "q_num": 19,
+          "question": "What is the hourly rate for a lead triage nurse?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 252.7
+        },
+        {
+          "q_num": 20,
+          "question": "What time does the Eastbridge clinic open?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.0262
+            }
+          ],
+          "latency_ms": 797.3
+        }
+      ]
+    },
+    "both_indexed": {
+      "pass_id": "both_indexed",
+      "swap_start_mb": 14383.75,
+      "swap_end_mb": 14279.75,
+      "swap_peak_mb": 14383.75,
+      "results": [
+        {
+          "q_num": 1,
+          "question": "What time does the Westgate clinic open on weekdays?",
+          "answer": "The Westgate clinic opens at 8:00 am on weekdays. [Source: northstar_clinic_ops_v2_1.docx, section 1. Clinic Hours and Locations]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "1. Clinic Hours and Locations"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.984
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.9804
+            }
+          ],
+          "latency_ms": 2083.0
+        },
+        {
+          "q_num": 2,
+          "question": "How many hours of advance notice are required to reschedule a lab slot?",
+          "answer": "The current requirement is 36 hours of advance notice to reschedule a lab slot, as the policy was updated from 48 hours to 36 hours effective 1 April 2026 [Source: northstar_clinic_ops_v2_1.docx, section: 8. Change Log > Version 2.1 (1 April 2026)].",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 2,
+              "rerank_score": 0.9974
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 1,
+              "rerank_score": 0.9974
+            },
+            {
+              "rank": 3,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)",
+              "page_num": 1,
+              "rerank_score": 0.9337
+            },
+            {
+              "rank": 4,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 1,
+              "rerank_score": 0.876
+            },
+            {
+              "rank": 5,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 3,
+              "rerank_score": 0.8716
+            }
+          ],
+          "latency_ms": 4058.7
+        },
+        {
+          "q_num": 3,
+          "question": "What is the annual continuing education stipend per clinician?",
+          "answer": "The annual continuing education stipend per clinician is £450. [Source: northstar_clinic_ops_v2_1.docx, section 3. Staff Policies > 3.2 Education Stipend]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "3. Staff Policies > 3.2 Education Stipend"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.2 Education Stipend",
+              "page_num": 1,
+              "rerank_score": 0.9926
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.2 Education Stipend",
+              "page_num": 2,
+              "rerank_score": 0.9922
+            },
+            {
+              "rank": 3,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 3,
+              "rerank_score": 0.277
+            },
+            {
+              "rank": 4,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 1,
+              "rerank_score": 0.2625
+            }
+          ],
+          "latency_ms": 2939.6
+        },
+        {
+          "q_num": 4,
+          "question": "What is the unit cost for sterile saline 500ml?",
+          "answer": "The unit cost for sterile saline 500ml is £2.40. [Source: northstar_clinic_ops_v2_1.docx, section 2. Medical Supplies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "2. Medical Supplies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.9885
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.9839
+            }
+          ],
+          "latency_ms": 2527.5
+        },
+        {
+          "q_num": 5,
+          "question": "What temperature range must the vaccine fridge stay in, and how often is it logged?",
+          "answer": "The vaccine fridge must stay between 2°C and 8°C and is logged twice daily at 8:30 am and 4:30 pm. [Source: northstar_clinic_ops_v2_1.pdf, section 4. Cold Chain and Sterilization]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "4. Cold Chain and Sterilization"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 2,
+              "rerank_score": 0.9931
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 1,
+              "rerank_score": 0.9924
+            }
+          ],
+          "latency_ms": 2765.4
+        },
+        {
+          "q_num": 6,
+          "question": "By when must an urgent courier request be submitted for same-day dispatch?",
+          "answer": "An urgent courier request must be submitted by 11:30 am for same-day dispatch. [Source: northstar_clinic_ops_v2_1.pdf, section 6. Courier Delivery]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "6. Courier Delivery"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "6. Courier Delivery",
+              "page_num": 3,
+              "rerank_score": 0.9966
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "6. Courier Delivery",
+              "page_num": 1,
+              "rerank_score": 0.9958
+            }
+          ],
+          "latency_ms": 2164.5
+        },
+        {
+          "q_num": 7,
+          "question": "A partner clinic 18 miles away orders £240 of supplies. Is courier delivery free?",
+          "answer": "No, courier delivery is not free because the partner clinic is 18 miles away, which exceeds the 15-mile limit. [Source: northstar_clinic_ops_v2_1.docx, section 6. Courier Delivery]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "6. Courier Delivery"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "6. Courier Delivery",
+              "page_num": 1,
+              "rerank_score": 0.9837
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "6. Courier Delivery",
+              "page_num": 3,
+              "rerank_score": 0.9831
+            }
+          ],
+          "latency_ms": 2515.4
+        },
+        {
+          "q_num": 8,
+          "question": "What is the petty cash float, and when must a bank deposit be made?",
+          "answer": "The petty cash float is £100, and a bank deposit must be made whenever cash on hand exceeds £300. [Source: northstar_clinic_ops_v2_1.pdf, section 5. Cash and Partner Billing]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "5. Cash and Partner Billing"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 3,
+              "rerank_score": 0.9971
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 1,
+              "rerank_score": 0.9968
+            }
+          ],
+          "latency_ms": 2198.3
+        },
+        {
+          "q_num": 9,
+          "question": "Who supplies nitrile gloves and what is the lead time?",
+          "answer": "SafeCare Ltd supplies nitrile gloves with a lead time of 10 days. [Source: northstar_clinic_ops_v2_1.pdf, section: 2. Medical Supplies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 1,
+              "section_header": "2. Medical Supplies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.9588
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "2. Medical Supplies",
+              "page_num": 1,
+              "rerank_score": 0.8573
+            }
+          ],
+          "latency_ms": 2535.2
+        },
+        {
+          "q_num": 10,
+          "question": "Does the staff pharmacy discount apply to prescription co-pays?",
+          "answer": "No, the staff pharmacy discount does not apply to prescription co-pays. [Source: northstar_clinic_ops_v2_1.pdf, section 3. Staff Policies > 3.4 Onboarding and Discounts]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 2,
+              "rerank_score": 0.9989
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 1,
+              "rerank_score": 0.9987
+            }
+          ],
+          "latency_ms": 2353.0
+        },
+        {
+          "q_num": 11,
+          "question": "How many supervised shifts must a new phlebotomist complete before working solo?",
+          "answer": "A new phlebotomist must complete 8 supervised shifts before working solo. [Source: northstar_clinic_ops_v2_1.pdf, section 3. Staff Policies > 3.4 Onboarding and Discounts]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 2,
+              "rerank_score": 0.9991
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.4 Onboarding and Discounts",
+              "page_num": 1,
+              "rerank_score": 0.999
+            }
+          ],
+          "latency_ms": 1896.5
+        },
+        {
+          "q_num": 12,
+          "question": "When is a fit-note required for sick leave, and by what time must absence be reported?",
+          "answer": "A fit-note is required after 5 consecutive calendar days of absence, and absence must be reported by 7:00 am on the first day. [Source: northstar_clinic_ops_v2_1.pdf, section 3. Staff Policies > 3.3 Sick Leave]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "3. Staff Policies > 3.3 Sick Leave"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.3 Sick Leave",
+              "page_num": 2,
+              "rerank_score": 0.9915
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.3 Sick Leave",
+              "page_num": 1,
+              "rerank_score": 0.9915
+            }
+          ],
+          "latency_ms": 2704.7
+        },
+        {
+          "q_num": 13,
+          "question": "How often must autoclaves undergo spore testing?",
+          "answer": "Autoclaves must undergo spore testing every 4 weeks. [Source: northstar_clinic_ops_v2_1.pdf, section 4. Cold Chain and Sterilization]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 2,
+              "section_header": "4. Cold Chain and Sterilization"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 2,
+              "rerank_score": 0.9776
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "4. Cold Chain and Sterilization",
+              "page_num": 1,
+              "rerank_score": 0.9767
+            }
+          ],
+          "latency_ms": 2114.9
+        },
+        {
+          "q_num": 14,
+          "question": "Where is the Southbank fire assembly point?",
+          "answer": "The Southbank fire assembly point is the Riverside Car Park north gate. [Source: northstar_clinic_ops_v2_1.pdf, section 7. Emergencies]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "7. Emergencies"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "7. Emergencies",
+              "page_num": 3,
+              "rerank_score": 0.998
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "7. Emergencies",
+              "page_num": 1,
+              "rerank_score": 0.9978
+            }
+          ],
+          "latency_ms": 1664.1
+        },
+        {
+          "q_num": 15,
+          "question": "What is the late invoice fee for partner clinics?",
+          "answer": "The late invoice fee for partner clinics is 1.5% monthly after 30 days. [Source: northstar_clinic_ops_v2_1.pdf, section 5. Cash and Partner Billing]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "page_num": 3,
+              "section_header": "5. Cash and Partner Billing"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 3,
+              "rerank_score": 0.9929
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "5. Cash and Partner Billing",
+              "page_num": 1,
+              "rerank_score": 0.9921
+            },
+            {
+              "rank": 3,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "6. Courier Delivery",
+              "page_num": 1,
+              "rerank_score": 0.0285
+            }
+          ],
+          "latency_ms": 2325.3
+        },
+        {
+          "q_num": 16,
+          "question": "Who is the designated fire marshal at Westgate?",
+          "answer": "The designated fire marshal at Westgate is Hannah Okafor. [Source: northstar_clinic_ops_v2_1.docx, section 1. Clinic Hours and Locations]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "1. Clinic Hours and Locations"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.8911
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.5984
+            }
+          ],
+          "latency_ms": 2231.8
+        },
+        {
+          "q_num": 17,
+          "question": "What was the lab reschedule notice in version 2.0?",
+          "answer": "The lab reschedule notice in version 2.0 was 48 hours. [Source: northstar_clinic_ops_v2_1.docx, section: 8. Change Log > Version 2.0 (1 October 2025)]",
+          "refused": false,
+          "citations": [
+            {
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "page_num": 1,
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)"
+            }
+          ],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)",
+              "page_num": 1,
+              "rerank_score": 0.9843
+            },
+            {
+              "rank": 2,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "8. Change Log > Version 2.0 (1 October 2025)",
+              "page_num": 3,
+              "rerank_score": 0.983
+            },
+            {
+              "rank": 3,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "8. Change Log > Version 2.1 (1 April 2026)",
+              "page_num": 1,
+              "rerank_score": 0.9715
+            },
+            {
+              "rank": 4,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 1,
+              "rerank_score": 0.7599
+            },
+            {
+              "rank": 5,
+              "title": "northstar_clinic_ops_v2_1.pdf",
+              "section_header": "3. Staff Policies > 3.1 Lab Rescheduling",
+              "page_num": 2,
+              "rerank_score": 0.696
+            }
+          ],
+          "latency_ms": 3166.4
+        },
+        {
+          "q_num": 18,
+          "question": "Does the clinic offer dental insurance?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 608.6
+        },
+        {
+          "q_num": 19,
+          "question": "What is the hourly rate for a lead triage nurse?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [],
+          "latency_ms": 506.6
+        },
+        {
+          "q_num": 20,
+          "question": "What time does the Eastbridge clinic open?",
+          "answer": "Not found in the documents.",
+          "refused": true,
+          "citations": [],
+          "top_5_chunks": [
+            {
+              "rank": 1,
+              "title": "northstar_clinic_ops_v2_1.docx",
+              "section_header": "1. Clinic Hours and Locations",
+              "page_num": 1,
+              "rerank_score": 0.0262
+            }
+          ],
+          "latency_ms": 998.7
+        }
+      ]
+    }
+  },
+  "top5_comparison_vs_hash": {
+    "set_changed_count": 2,
+    "order_changed_count": 2,
+    "total_questions": 20,
+    "per_question": [
+      {
+        "q_num": 1,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "1. Clinic Hours and Locations",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "1. Clinic Hours and Locations",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "1. Clinic Hours and Locations",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "1. Clinic Hours and Locations",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 2,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.0 (1 October 2025)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            3
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.0 (1 October 2025)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            3
+          ]
+        ]
+      },
+      {
+        "q_num": 3,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.2 Education Stipend",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.2 Education Stipend",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.2 Education Stipend",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.2 Education Stipend",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 4,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "2. Medical Supplies",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "2. Medical Supplies",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "2. Medical Supplies",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "2. Medical Supplies",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 5,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "4. Cold Chain and Sterilization",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "4. Cold Chain and Sterilization",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "4. Cold Chain and Sterilization",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "4. Cold Chain and Sterilization",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 6,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "6. Courier Delivery",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "6. Courier Delivery",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "6. Courier Delivery",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "6. Courier Delivery",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 7,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "6. Courier Delivery",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "6. Courier Delivery",
+            3
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "6. Courier Delivery",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "6. Courier Delivery",
+            3
+          ]
+        ]
+      },
+      {
+        "q_num": 8,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "5. Cash and Partner Billing",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "5. Cash and Partner Billing",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "5. Cash and Partner Billing",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "5. Cash and Partner Billing",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 9,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "2. Medical Supplies",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "2. Medical Supplies",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "2. Medical Supplies",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "2. Medical Supplies",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 10,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 11,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.4 Onboarding and Discounts",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 12,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.3 Sick Leave",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.3 Sick Leave",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.3 Sick Leave",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.3 Sick Leave",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 13,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "4. Cold Chain and Sterilization",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "4. Cold Chain and Sterilization",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "4. Cold Chain and Sterilization",
+            2
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "4. Cold Chain and Sterilization",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 14,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "7. Emergencies",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "7. Emergencies",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "7. Emergencies",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "7. Emergencies",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 15,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "5. Cash and Partner Billing",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "5. Cash and Partner Billing",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "6. Courier Delivery",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "5. Cash and Partner Billing",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "5. Cash and Partner Billing",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "6. Courier Delivery",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 16,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "1. Clinic Hours and Locations",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "1. Clinic Hours and Locations",
+            1
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "1. Clinic Hours and Locations",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "1. Clinic Hours and Locations",
+            1
+          ]
+        ]
+      },
+      {
+        "q_num": 17,
+        "top5_set_changed": true,
+        "order_changed": true,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.0 (1 October 2025)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "8. Change Log > Version 2.0 (1 October 2025)",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            2
+          ]
+        ],
+        "hash_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.0 (1 October 2025)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "8. Change Log > Version 2.1 (1 April 2026)",
+            3
+          ],
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            1
+          ],
+          [
+            "northstar_clinic_ops_v2_1.pdf",
+            "3. Staff Policies > 3.1 Lab Rescheduling",
+            2
+          ]
+        ]
+      },
+      {
+        "q_num": 18,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [],
+        "hash_top5": []
+      },
+      {
+        "q_num": 19,
+        "top5_set_changed": false,
+        "order_changed": false,
+        "nomic_top5": [],
+        "hash_top5": []
+      },
+      {
+        "q_num": 20,
+        "top5_set_changed": true,
+        "order_changed": true,
+        "nomic_top5": [
+          [
+            "northstar_clinic_ops_v2_1.docx",
+            "1. Clinic Hours and Locations",
+            1
+          ]
+        ],
+        "hash_top5": []
+      }
+    ]
+  }
+}

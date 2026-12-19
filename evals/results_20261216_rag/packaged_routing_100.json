@@ -1,0 +1,1245 @@
+{
+  "total": 100,
+  "tool_ok": 96,
+  "tool_pct": 96.0,
+  "args_ok": 95,
+  "args_pct": 95.0,
+  "median_latency_ms": 461.35,
+  "records": [
+    {
+      "id": "ho_001",
+      "prompt": "serch my brain docs for q3 roadmap",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "q3 roadmap",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 843.5
+    },
+    {
+      "id": "ho_002",
+      "prompt": "what do my notes say about redis eviction?",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "redis eviction",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 332.49
+    },
+    {
+      "id": "ho_003",
+      "prompt": "brain: onboarding",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 119.11
+    },
+    {
+      "id": "ho_004",
+      "prompt": "check my files for the stripe webhook secret rotation steps",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "stripe webhook secret rotation steps",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 383.5
+    },
+    {
+      "id": "ho_005",
+      "prompt": "did i save anything about postgres vacuum tuning?",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "postgres vacuum tuning",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 345.0
+    },
+    {
+      "id": "ho_006",
+      "prompt": "find local docs on incident sev1 escalation",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "incident sev1 escalation",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 473.37
+    },
+    {
+      "id": "ho_007",
+      "prompt": "look up travel reimbursement policy in my knowledge base",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "travel reimbursement policy",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 343.66
+    },
+    {
+      "id": "ho_008",
+      "prompt": "search uploaded pdfs for battery thermal throttling numbers",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "battery thermal throttling numbers",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 366.9
+    },
+    {
+      "id": "ho_009",
+      "prompt": "any doc mentioning vendor SOC2 report?",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "vendor SOC2 report",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 355.62
+    },
+    {
+      "id": "ho_010",
+      "prompt": "pull up my saved notes on OAuth PKCE flow",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "OAuth PKCE flow",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 463.44
+    },
+    {
+      "id": "ho_011",
+      "prompt": "lokup dns migration checklist in brain",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "dns migration checklist",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 450.65
+    },
+    {
+      "id": "ho_012",
+      "prompt": "where in my documents did we decide the API rate limit?",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "API rate limit",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 351.06
+    },
+    {
+      "id": "ho_013",
+      "prompt": "find my notes about customer churn from last quarter",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "customer churn last quarter",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 355.78
+    },
+    {
+      "id": "ho_014",
+      "prompt": "search brain for grpc deadline config and summarize",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "grpc deadline config",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 449.88
+    },
+    {
+      "id": "ho_015",
+      "prompt": "check my local docs for kafka partition count",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "kafka partition count",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 354.98
+    },
+    {
+      "id": "ho_016",
+      "prompt": "retrieve anything in brain about TLS cert renewal",
+      "expected_tool": "brain_search",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "TLS cert renewal",
+        "limit": 5
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 343.9
+    },
+    {
+      "id": "ho_017",
+      "prompt": "list ledger tables",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 335.81
+    },
+    {
+      "id": "ho_018",
+      "prompt": "wat tables are in my ledger?",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 320.18
+    },
+    {
+      "id": "ho_019",
+      "prompt": "show all structured tables and views in ledger",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 319.44
+    },
+    {
+      "id": "ho_020",
+      "prompt": "which ledger tables do i have right now?",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 320.74
+    },
+    {
+      "id": "ho_021",
+      "prompt": "can you print the list of ledger views?",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 328.58
+    },
+    {
+      "id": "ho_022",
+      "prompt": "ledger tables please",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 334.49
+    },
+    {
+      "id": "ho_023",
+      "prompt": "what's inside the ledger schema? list the tables",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 328.14
+    },
+    {
+      "id": "ho_024",
+      "prompt": "show me all available v_ views in ledger",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 321.7
+    },
+    {
+      "id": "ho_025",
+      "prompt": "run sql: SELECT * FROM v_orders LIMIT 20",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_orders LIMIT 20"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 521.43
+    },
+    {
+      "id": "ho_026",
+      "prompt": "query v_subscriptions for active plans using SELECT",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_subscriptions WHERE status = 'active'"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 544.41
+    },
+    {
+      "id": "ho_027",
+      "prompt": "SELECT vendor, total FROM v_bills WHERE total > 1000",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT vendor, total FROM v_bills WHERE total > 1000"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 984.08
+    },
+    {
+      "id": "ho_028",
+      "prompt": "count all rows in v_leads with a read-only sql query",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT COUNT(*) FROM v_leads"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 723.59
+    },
+    {
+      "id": "ho_029",
+      "prompt": "run ledger sql to get top 5 items from v_inventory",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_inventory ORDER BY quantity DESC LIMIT 5"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 811.58
+    },
+    {
+      "id": "ho_030",
+      "prompt": "execute SELECT id, status FROM v_shipments WHERE status = 'delayed'",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT id, status FROM v_shipments WHERE status = 'delayed'"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 876.19
+    },
+    {
+      "id": "ho_031",
+      "prompt": "use sql on v_payroll to sum salaries by team",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT team, SUM(salary) FROM v_payroll GROUP BY team"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 759.57
+    },
+    {
+      "id": "ho_032",
+      "prompt": "fetch the newest 10 rows from v_tickets via sql",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_tickets ORDER BY ticket_id DESC LIMIT 10"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 577.38
+    },
+    {
+      "id": "ho_033",
+      "prompt": "run a select query on v_contracts where renewal_year = 2026",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_contracts WHERE renewal_year = 2026"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 593.98
+    },
+    {
+      "id": "ho_034",
+      "prompt": "sql query: SELECT category, SUM(cost) FROM v_spend GROUP BY category",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT category, SUM(cost) FROM v_spend GROUP BY category"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 569.8
+    },
+    {
+      "id": "ho_035",
+      "prompt": "add a row to Expenses: Item='Domain renewal', Amount=18",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Expenses",
+        "values": {
+          "Item": "Domain renewal",
+          "Amount": 18
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 736.31
+    },
+    {
+      "id": "ho_036",
+      "prompt": "insert into Ledger table Contacts: Name='Maya Lin', Role='CTO'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Contacts",
+        "values": {
+          "Name": "Maya Lin",
+          "Role": "CTO"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 738.5
+    },
+    {
+      "id": "ho_037",
+      "prompt": "log a new row in Bugs table with Title='Safari crash' and Severity='high'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Bugs",
+        "values": {
+          "Title": "Safari crash",
+          "Severity": "high"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 747.88
+    },
+    {
+      "id": "ho_038",
+      "prompt": "add row to Deals: Account='Northstar', Value=12000, Stage='Proposal'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Deals",
+        "values": {
+          "Account": "Northstar",
+          "Value": 12000,
+          "Stage": "Proposal"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 715.16
+    },
+    {
+      "id": "ho_039",
+      "prompt": "record a new entry in Ledger table Purchases: Vendor='Fastly', Cost=250",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Purchases",
+        "values": {
+          "Vendor": "Fastly",
+          "Cost": 250
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 570.65
+    },
+    {
+      "id": "ho_040",
+      "prompt": "insert row into Hardware table with Asset='MacBook Pro' and Owner='Sam'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Hardware",
+        "values": {
+          "Asset": "MacBook Pro",
+          "Owner": "Sam"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 718.76
+    },
+    {
+      "id": "ho_041",
+      "prompt": "add a record to the Renewals ledger table: Service='Figma', Month='May'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Renewals",
+        "values": {
+          "Service": "Figma",
+          "Month": "May"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 741.08
+    },
+    {
+      "id": "ho_042",
+      "prompt": "put a new row into Shipments: Tracking='TRK991', Carrier='DHL'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Shipments",
+        "values": {
+          "Tracking": "TRK991",
+          "Carrier": "DHL"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 605.96
+    },
+    {
+      "id": "ho_043",
+      "prompt": "add row in Candidates table: Name='Leo', Status='Onsite'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Candidates",
+        "values": {
+          "Name": "Leo",
+          "Status": "Onsite"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 704.18
+    },
+    {
+      "id": "ho_044",
+      "prompt": "insert a row to Invoices: Client='Initech', Total=3200",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Invoices",
+        "values": {
+          "Client": "Initech",
+          "Total": 3200
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 759.77
+    },
+    {
+      "id": "ho_045",
+      "prompt": "add to ledger table Incidents: Service='Auth', Impact='P2'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Incidents",
+        "values": {
+          "Service": "Auth",
+          "Impact": "P2"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 557.83
+    },
+    {
+      "id": "ho_046",
+      "prompt": "new row in Vendors table with Name='Linear' and Plan='Standard'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "ledger_add_row",
+      "got_args": {
+        "table_name": "Vendors",
+        "values": {
+          "Name": "Linear",
+          "Plan": "Standard"
+        }
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 702.96
+    },
+    {
+      "id": "ho_047",
+      "prompt": "create a draft titled 'Board Update Q2' with content 'ARR grew 18%'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Board Update Q2",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 462.11
+    },
+    {
+      "id": "ho_048",
+      "prompt": "make a new draft doc called 'Migration Plan' containing 'Phase 1: Dual write'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Migration Plan",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 437.53
+    },
+    {
+      "id": "ho_049",
+      "prompt": "start a draft named 'Retrospective Dec' with body 'What went well'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Retrospective Dec",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 355.32
+    },
+    {
+      "id": "ho_050",
+      "prompt": "save a new draft document titled 'API Deprecation Notice'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "API Deprecation Notice",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 373.78
+    },
+    {
+      "id": "ho_051",
+      "prompt": "create draft 'On-Call Handoff' with text 'No active alerts'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "On-Call Handoff",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 361.61
+    },
+    {
+      "id": "ho_052",
+      "prompt": "new draft document called 'Security FAQ' with content 'All data stays local'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Security FAQ",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 440.82
+    },
+    {
+      "id": "ho_053",
+      "prompt": "create a draft titled 'Partner Outreach' about co-marketing",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Partner Outreach",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 439.45
+    },
+    {
+      "id": "ho_054",
+      "prompt": "open a new draft named 'Hiring Rubric' with content 'Systems + debugging'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Hiring Rubric",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 461.35
+    },
+    {
+      "id": "ho_055",
+      "prompt": "draft_create title 'Release Checklist v2'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Release Checklist v2",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 351.25
+    },
+    {
+      "id": "ho_056",
+      "prompt": "write a draft document titled 'Customer Case Study' with notes on latency",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Customer Case Study",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 449.62
+    },
+    {
+      "id": "ho_057",
+      "prompt": "append 'Phase 2: Cutover' to draft 'Migration Plan'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Migration Plan",
+        "content": "Phase 2: Cutover"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 604.92
+    },
+    {
+      "id": "ho_058",
+      "prompt": "add 'Reviewed by legal' to the end of draft 'API Deprecation Notice'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "API_Deprecation_Notice",
+        "content": "Reviewed by legal"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 602.33
+    },
+    {
+      "id": "ho_059",
+      "prompt": "append 'Action item: rotate keys' to my draft 'Retrospective Dec'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Retrospective Dec",
+        "content": "Action item: rotate keys"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 600.19
+    },
+    {
+      "id": "ho_060",
+      "prompt": "update draft 'Board Update Q2' by appending 'Cash runway is 24 months'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Board Update Q2",
+        "content": "Cash runway is 24 months"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 516.46
+    },
+    {
+      "id": "ho_061",
+      "prompt": "tack 'Pager quiet overnight' onto draft 'On-Call Handoff'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "On-Call Handoff",
+        "content": "Tack 'Pager quiet overnight' onto draft 'On-Call Handoff'"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 735.06
+    },
+    {
+      "id": "ho_062",
+      "prompt": "append 'Supports Apple Silicon' to existing draft 'Security FAQ'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Security FAQ",
+        "content": "Supports Apple Silicon"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 562.92
+    },
+    {
+      "id": "ho_063",
+      "prompt": "add 'Verify backups first' to draft document 'Release Checklist v2'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Release Checklist v2",
+        "content": "Verify backups first"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 580.68
+    },
+    {
+      "id": "ho_064",
+      "prompt": "append 'Include coding round' to draft 'Hiring Rubric'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Hiring Rubric",
+        "content": "Include coding round"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 581.57
+    },
+    {
+      "id": "ho_065",
+      "prompt": "add text 'Quote approved by VP' to draft 'Customer Case Study'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Customer Case Study",
+        "content": "Quote approved by VP"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 575.37
+    },
+    {
+      "id": "ho_066",
+      "prompt": "append 'Send deck by Friday' to the 'Partner Outreach' draft",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Partner_Outreach",
+        "content": "Send deck by Friday"
+      },
+      "tool_ok": true,
+      "args_ok": false,
+      "latency_ms": 582.09
+    },
+    {
+      "id": "ho_067",
+      "prompt": "run dag workflow 'wf_nightly_backup'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "wf_nightly_backup"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 472.14
+    },
+    {
+      "id": "ho_068",
+      "prompt": "execute workflow 'lead_enrichment' in the dag engine",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "lead_enrichment"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 474.1
+    },
+    {
+      "id": "ho_069",
+      "prompt": "trigger saved dag 'wf_churn_alert'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "wf_churn_alert"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 363.42
+    },
+    {
+      "id": "ho_070",
+      "prompt": "start the dag workflow named 'monthly_close'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "monthly_close"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 353.39
+    },
+    {
+      "id": "ho_071",
+      "prompt": "run saved workflow 'wf_doc_reindex' now",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "wf_doc_reindex"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 474.27
+    },
+    {
+      "id": "ho_072",
+      "prompt": "kick off dag 'support_digest'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "support_digest"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 343.68
+    },
+    {
+      "id": "ho_073",
+      "prompt": "execute the saved dag workflow ID 'wf_kpi_rollup'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "wf_kpi_rollup"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 379.98
+    },
+    {
+      "id": "ho_074",
+      "prompt": "run workflow 'security_scan_dag' via dag",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "security_scan_dag"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 468.67
+    },
+    {
+      "id": "ho_075",
+      "prompt": "generate an image of a minimalist geometric mountain logo",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "minimalist geometric mountain logo"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 473.9
+    },
+    {
+      "id": "ho_076",
+      "prompt": "draw a cozy coffee shop interior in watercolor style",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "cozy coffee shop interior in watercolor style"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 521.6
+    },
+    {
+      "id": "ho_077",
+      "prompt": "create a logo for a local-first AI app called Flint",
+      "expected_tool": "image_generate",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Flint Logo",
+        "content": ""
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 449.08
+    },
+    {
+      "id": "ho_078",
+      "prompt": "generate a cyberpunk server room illustration",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "cyberpunk server room"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 466.83
+    },
+    {
+      "id": "ho_079",
+      "prompt": "make an image of an astronaut reading a book on Mars",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "astronaut reading a book on Mars"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 497.11
+    },
+    {
+      "id": "ho_080",
+      "prompt": "draw a clean flat icon of a compass in blue and white",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "a clean flat icon of a compass in blue and white"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 553.13
+    },
+    {
+      "id": "ho_081",
+      "prompt": "generate artwork of a misty pine forest at dawn",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "misty pine forest at dawn"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 484.9
+    },
+    {
+      "id": "ho_082",
+      "prompt": "create an image of a retro mechanical keyboard on a wooden desk",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "a retro mechanical keyboard on a wooden desk"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 504.38
+    },
+    {
+      "id": "ho_083",
+      "prompt": "Write a SQL query example to find duplicate emails in Postgres.",
+      "expected_tool": "NONE",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT email, COUNT(*) as count FROM users GROUP BY email HAVING count > 1"
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 636.39
+    },
+    {
+      "id": "ho_084",
+      "prompt": "Explain how B-tree indexes work in SQLite.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 156.99
+    },
+    {
+      "id": "ho_085",
+      "prompt": "Write a Python function that merges two sorted lists.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 162.14
+    },
+    {
+      "id": "ho_086",
+      "prompt": "What is the difference between a process and a thread?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 156.55
+    },
+    {
+      "id": "ho_087",
+      "prompt": "Draft a polite email declining a meeting invitation in your reply.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 157.49
+    },
+    {
+      "id": "ho_088",
+      "prompt": "How do I fix a CORS error in FastAPI?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 127.18
+    },
+    {
+      "id": "ho_089",
+      "prompt": "What is 17 * 24 + 19?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 126.9
+    },
+    {
+      "id": "ho_090",
+      "prompt": "Summarize the pros and cons of RAG vs fine-tuning.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 161.07
+    },
+    {
+      "id": "ho_091",
+      "prompt": "Why does git rebase rewrite commit hashes?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 120.64
+    },
+    {
+      "id": "ho_092",
+      "prompt": "Give me a regex to validate an ISO-8601 date.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 160.57
+    },
+    {
+      "id": "ho_093",
+      "prompt": "How do you draw a circle using SVG path commands?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 129.13
+    },
+    {
+      "id": "ho_094",
+      "prompt": "Explain the CAP theorem with a short example.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 162.2
+    },
+    {
+      "id": "ho_095",
+      "prompt": "What does HTTP 502 Bad Gateway usually mean?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 121.37
+    },
+    {
+      "id": "ho_096",
+      "prompt": "Write a bash one-liner to find the 5 largest files in a directory.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 127.11
+    },
+    {
+      "id": "ho_097",
+      "prompt": "How does cosine similarity differ from dot product?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 156.04
+    },
+    {
+      "id": "ho_098",
+      "prompt": "Can you proofread this sentence: 'Their going to the office tomorrow'?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 120.82
+    },
+    {
+      "id": "ho_099",
+      "prompt": "What is a DAG in Apache Airflow conceptually?",
+      "expected_tool": "NONE",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "apache_airflow_dag"
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 485.45
+    },
+    {
+      "id": "ho_100",
+      "prompt": "Suggest 5 good names for a personal finance spreadsheet.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 162.92
+    }
+  ]
+}

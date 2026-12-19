@@ -1,0 +1,29 @@
+{
+  "name": "_ (9)",
+  "created": "2026-07-01T03:04:02.590Z",
+  "section_type": "footer",
+  "fidelity_score": 85,
+  "analysis": {
+    "section_type": "footer",
+    "background_color": "#003366",
+    "columns": 2,
+    "component_count": 6,
+    "decorative_count": 2,
+    "color_tokens": {
+      "background": "#FFFFFF",
+      "surface": "#003366",
+      "text_primary": "#000000",
+      "text_secondary": "#777777",
+      "accent": "#003366",
+      "border": "#CCCCCC"
+    }
+  },
+  "preprocessing": {
+    "was_cropped": true,
+    "section_count": 2
+  },
+  "warnings": [
+    "Detected 2 sections in the image. Currently processing as a single combined section."
+  ],
+  "unresolved_components": []
+}

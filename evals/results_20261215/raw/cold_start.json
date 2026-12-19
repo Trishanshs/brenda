@@ -1,0 +1,100 @@
+{
+  "os_file_cache_cleared": false,
+  "os_file_cache_note": "sudo purge not run (no interactive sudo)",
+  "runs": [
+    {
+      "run": 1,
+      "window_ready_s": 0.445,
+      "backend_health_s": 4.607,
+      "ui_usable_s": 4.607,
+      "router_health_s": 5.258,
+      "reasoner_health_s": 6.958,
+      "first_response_s": 6.425,
+      "first_reply": "Ready.",
+      "error": null
+    },
+    {
+      "run": 2,
+      "window_ready_s": 0.393,
+      "backend_health_s": 0.969,
+      "ui_usable_s": 0.969,
+      "router_health_s": 0.751,
+      "reasoner_health_s": 2.079,
+      "first_response_s": 1.971,
+      "first_reply": "Ready.",
+      "error": null
+    },
+    {
+      "run": 3,
+      "window_ready_s": 0.055,
+      "backend_health_s": 0.798,
+      "ui_usable_s": 0.798,
+      "router_health_s": 0.687,
+      "reasoner_health_s": 1.912,
+      "first_response_s": 1.803,
+      "first_reply": "Ready.",
+      "error": null
+    },
+    {
+      "run": 4,
+      "window_ready_s": 0.052,
+      "backend_health_s": 0.814,
+      "ui_usable_s": 0.814,
+      "router_health_s": 0.705,
+      "reasoner_health_s": 1.905,
+      "first_response_s": 1.8,
+      "first_reply": "Ready.",
+      "error": null
+    },
+    {
+      "run": 5,
+      "window_ready_s": 0.053,
+      "backend_health_s": 0.893,
+      "ui_usable_s": 0.893,
+      "router_health_s": 0.782,
+      "reasoner_health_s": 0.895,
+      "first_response_s": 1.89,
+      "first_reply": "Ready.",
+      "error": null
+    }
+  ],
+  "summary": {
+    "window_ready_s": {
+      "n": 5,
+      "median": 0.055,
+      "min": 0.052,
+      "max": 0.445
+    },
+    "backend_health_s": {
+      "n": 5,
+      "median": 0.893,
+      "min": 0.798,
+      "max": 4.607
+    },
+    "ui_usable_s": {
+      "n": 5,
+      "median": 0.893,
+      "min": 0.798,
+      "max": 4.607
+    },
+    "router_health_s": {
+      "n": 5,
+      "median": 0.751,
+      "min": 0.687,
+      "max": 5.258
+    },
+    "reasoner_health_s": {
+      "n": 5,
+      "median": 1.912,
+      "min": 0.895,
+      "max": 6.958
+    },
+    "first_response_s": {
+      "n": 5,
+      "median": 1.89,
+      "min": 1.8,
+      "max": 6.425
+    },
+    "failures": 0
+  }
+}

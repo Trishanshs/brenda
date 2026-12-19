@@ -1,0 +1,572 @@
+{
+  "total": 50,
+  "tool_ok": 31,
+  "tool_pct": 62.0,
+  "args_ok": 31,
+  "args_pct": 62.0,
+  "median_latency_ms": 529.65,
+  "records": [
+    {
+      "id": "dev_01",
+      "prompt": "search brain for disaster recovery plan",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 407.79
+    },
+    {
+      "id": "dev_02",
+      "prompt": "what did i write in my notes about caching?",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 150.54
+    },
+    {
+      "id": "dev_03",
+      "prompt": "look up employee handbook in local docs",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 339.15
+    },
+    {
+      "id": "dev_04",
+      "prompt": "find saved files mentioning GDPR deletion",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 147.53
+    },
+    {
+      "id": "dev_05",
+      "prompt": "check brain docs for release freeze dates",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 494.65
+    },
+    {
+      "id": "dev_06",
+      "prompt": "serch my knowledge base for gpu benchmarks",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 339.96
+    },
+    {
+      "id": "dev_07",
+      "prompt": "any notes on SSO SAML setup?",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 148.38
+    },
+    {
+      "id": "dev_08",
+      "prompt": "pull up my local document about Q2 hiring",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 147.97
+    },
+    {
+      "id": "dev_09",
+      "prompt": "brain search: SLA uptime",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 146.84
+    },
+    {
+      "id": "dev_10",
+      "prompt": "did i upload anything about vendor risk?",
+      "expected_tool": "brain_search",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 147.8
+    },
+    {
+      "id": "dev_11",
+      "prompt": "list all ledger tables",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 373.65
+    },
+    {
+      "id": "dev_12",
+      "prompt": "show me what tables exist in ledger",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 373.6
+    },
+    {
+      "id": "dev_13",
+      "prompt": "which views are available in my ledger?",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 374.02
+    },
+    {
+      "id": "dev_14",
+      "prompt": "print ledger tables and views",
+      "expected_tool": "ledger_tables",
+      "got_tool": "ledger_tables",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 373.23
+    },
+    {
+      "id": "dev_15",
+      "prompt": "run sql: SELECT * FROM v_clients LIMIT 5",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_clients LIMIT 5"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 564.94
+    },
+    {
+      "id": "dev_16",
+      "prompt": "query v_projects using SELECT where status = 'active'",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_projects WHERE status = 'active' LIMIT 100"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 704.58
+    },
+    {
+      "id": "dev_17",
+      "prompt": "SELECT COUNT(*) FROM v_payments",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT COUNT(*) FROM v_payments"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 529.65
+    },
+    {
+      "id": "dev_18",
+      "prompt": "run read-only sql on v_assets to list laptops",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_assets WHERE asset_type = 'laptop' LIMIT 100"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 741.51
+    },
+    {
+      "id": "dev_19",
+      "prompt": "fetch top 10 rows from v_metrics via sql",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT * FROM v_metrics LIMIT 10"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 582.65
+    },
+    {
+      "id": "dev_20",
+      "prompt": "sql SELECT name, role FROM v_staff",
+      "expected_tool": "ledger_sql",
+      "got_tool": "ledger_sql",
+      "got_args": {
+        "sql": "SELECT name, role FROM v_staff"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 551.68
+    },
+    {
+      "id": "dev_21",
+      "prompt": "add row to Expenses: Item='Monitors', Cost=600",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 825.3
+    },
+    {
+      "id": "dev_22",
+      "prompt": "insert into Ledger table Leads: Company='Acme', Owner='Jo'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 791.3
+    },
+    {
+      "id": "dev_23",
+      "prompt": "add a new row to Tasks table with Title='Fix CI' and Priority='P1'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 798.33
+    },
+    {
+      "id": "dev_24",
+      "prompt": "record an entry in Vendors: Name='Vercel', Plan='Pro'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 804.38
+    },
+    {
+      "id": "dev_25",
+      "prompt": "insert row into Budgets table: Team='Infra', Limit=50000",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 844.55
+    },
+    {
+      "id": "dev_26",
+      "prompt": "add row in Bugs: Title='Memory leak', Status='Open'",
+      "expected_tool": "ledger_add_row",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 794.02
+    },
+    {
+      "id": "dev_27",
+      "prompt": "create a draft titled 'Q3 Goals' with content 'Ship v2'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Q3 Goals",
+        "content": "Ship v2"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 619.72
+    },
+    {
+      "id": "dev_28",
+      "prompt": "start a new draft called 'Runbook Auth' containing 'Check Redis'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Runbook Auth",
+        "content": "Check Redis"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 601.34
+    },
+    {
+      "id": "dev_29",
+      "prompt": "make a draft document named 'Meeting Notes' with body 'Discussed pricing'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Meeting Notes",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 462.39
+    },
+    {
+      "id": "dev_30",
+      "prompt": "create draft 'Changelog 2.0' about new router",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Changelog 2.0",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 534.59
+    },
+    {
+      "id": "dev_31",
+      "prompt": "save a new draft titled 'Onboarding Guide'",
+      "expected_tool": "draft_create",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Onboarding Guide",
+        "content": ""
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 502.78
+    },
+    {
+      "id": "dev_32",
+      "prompt": "append 'Step 2: Restart API' to draft 'Runbook Auth'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Runbook Auth",
+        "content": "Step 2: Restart API"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 750.24
+    },
+    {
+      "id": "dev_33",
+      "prompt": "add 'Approved by PM' to the end of draft 'Q3 Goals'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Q3 Goals",
+        "content": "Approved by PM"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 693.21
+    },
+    {
+      "id": "dev_34",
+      "prompt": "append 'Follow up Tuesday' to draft 'Meeting Notes'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Meeting Notes",
+        "content": "Follow up Tuesday"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 667.36
+    },
+    {
+      "id": "dev_35",
+      "prompt": "update draft 'Changelog 2.0' by appending 'Fixed memory growth'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Changelog 2.0",
+        "content": "Fixed memory growth"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 753.41
+    },
+    {
+      "id": "dev_36",
+      "prompt": "append 'Setup VPN first' to existing draft 'Onboarding Guide'",
+      "expected_tool": "draft_append",
+      "got_tool": "draft_append",
+      "got_args": {
+        "doc_ref": "Onboarding Guide",
+        "content": "Setup VPN first"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 673.35
+    },
+    {
+      "id": "dev_37",
+      "prompt": "run dag workflow 'wf_daily_sync'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "wf_daily_sync"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 493.2
+    },
+    {
+      "id": "dev_38",
+      "prompt": "execute saved workflow 'invoice_batch' in dag",
+      "expected_tool": "dag_run",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 498.82
+    },
+    {
+      "id": "dev_39",
+      "prompt": "trigger dag 'wf_cleanup'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "wf_cleanup"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 477.36
+    },
+    {
+      "id": "dev_40",
+      "prompt": "start the dag workflow 'weekly_report'",
+      "expected_tool": "dag_run",
+      "got_tool": "dag_run",
+      "got_args": {
+        "workflow_id": "weekly_report"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 477.03
+    },
+    {
+      "id": "dev_41",
+      "prompt": "generate an image of a minimalist fox logo",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "minimalist fox logo"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 650.65
+    },
+    {
+      "id": "dev_42",
+      "prompt": "draw a neon Tokyo street at night",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "neon Tokyo street at night"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 688.64
+    },
+    {
+      "id": "dev_43",
+      "prompt": "create a logo for a coffee brand called Ember",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "logo for coffee brand Ember"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 510.76
+    },
+    {
+      "id": "dev_44",
+      "prompt": "make an image of a calm mountain lake",
+      "expected_tool": "image_generate",
+      "got_tool": "image_generate",
+      "got_args": {
+        "prompt": "a calm mountain lake"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 649.11
+    },
+    {
+      "id": "dev_45",
+      "prompt": "Write a Python decorator to retry a function 3 times.",
+      "expected_tool": "NONE",
+      "got_tool": "draft_create",
+      "got_args": {
+        "title": "Retry Function Example",
+        "content": ""
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 548.97
+    },
+    {
+      "id": "dev_46",
+      "prompt": "What is the difference between HTTP PUT and PATCH?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 201.11
+    },
+    {
+      "id": "dev_47",
+      "prompt": "Calculate 256 / 16 + 42.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 200.77
+    },
+    {
+      "id": "dev_48",
+      "prompt": "Explain what a SQL JOIN does.",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 146.83
+    },
+    {
+      "id": "dev_49",
+      "prompt": "How do I center a div in CSS?",
+      "expected_tool": "NONE",
+      "got_tool": "NONE",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "latency_ms": 197.67
+    },
+    {
+      "id": "dev_50",
+      "prompt": "Give me 3 tips for writing clearer commit messages.",
+      "expected_tool": "NONE",
+      "got_tool": "brain_search",
+      "got_args": {
+        "query": "writing clearer commit messages",
+        "limit": 5
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "latency_ms": 565.58
+    }
+  ]
+}

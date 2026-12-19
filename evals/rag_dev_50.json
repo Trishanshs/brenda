@@ -1,0 +1,560 @@
+[
+  {
+    "id": "dev_001",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 1,
+    "question": "How often does Aurora flush its ring buffer?",
+    "ground_truth": "250 milliseconds",
+    "expected_keywords": [
+      "250"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_002",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 1,
+    "question": "Which TLS version and cipher suite does Aurora prefer for external collectors?",
+    "ground_truth": "TLS 1.3 and TLS_AES_256_GCM_SHA384",
+    "expected_keywords": [
+      "1.3",
+      "tls_aes_256_gcm_sha384"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_003",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 2,
+    "question": "How often does Aurora compaction run?",
+    "ground_truth": "every 6 hours",
+    "expected_keywords": [
+      "6 hours"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_004",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 2,
+    "question": "What is the maximum query fan-out across Aurora shards?",
+    "ground_truth": "32 concurrent workers",
+    "expected_keywords": [
+      "32"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_005",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 3,
+    "question": "What is the Standard tier span cap per tenant in Aurora?",
+    "ground_truth": "12000 spans per second",
+    "expected_keywords": [
+      "12000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_006",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 3,
+    "question": "How are Aurora control-plane audit logs signed and how long are they retained?",
+    "ground_truth": "Ed25519, 365 days",
+    "expected_keywords": [
+      "ed25519",
+      "365"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_007",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 4,
+    "question": "When does the Aurora cross-region replication lag alert fire?",
+    "ground_truth": "exceeds 180 seconds",
+    "expected_keywords": [
+      "180"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_008",
+    "format": "pdf",
+    "expected_doc": "aurora_architecture_spec.pdf",
+    "expected_page": 5,
+    "question": "What is the minimum production node sizing for Aurora?",
+    "ground_truth": "8 vCPU, 32 GB RAM, 1 TB NVMe RAID-1",
+    "expected_keywords": [
+      "8 vcpu",
+      "32 gb"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_009",
+    "format": "pdf",
+    "expected_doc": "meridian_incident_postmortem.pdf",
+    "expected_page": 1,
+    "question": "Who were the Incident Commander and Scribe for INC-2026-114?",
+    "ground_truth": "Nadia Okafor and Marcus Chen",
+    "expected_keywords": [
+      "nadia okafor",
+      "marcus chen"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_010",
+    "format": "pdf",
+    "expected_doc": "meridian_incident_postmortem.pdf",
+    "expected_page": 4,
+    "question": "When are Meridian's monthly chaos failover drills scheduled?",
+    "ground_truth": "every third Thursday at 16:00 UTC",
+    "expected_keywords": [
+      "third thursday",
+      "16:00"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_011",
+    "format": "docx",
+    "expected_doc": "northstar_hr_policy.docx",
+    "question": "Within how many business days is the Northstar home-office stipend reimbursed?",
+    "ground_truth": "14 business days",
+    "expected_keywords": [
+      "14"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_012",
+    "format": "docx",
+    "expected_doc": "northstar_hr_policy.docx",
+    "question": "What is the standard city nightly hotel rate cap at Northstar?",
+    "ground_truth": "$240",
+    "expected_keywords": [
+      "240"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_013",
+    "format": "docx",
+    "expected_doc": "northstar_hr_policy.docx",
+    "question": "How many PTO days does a Director receive at Northstar?",
+    "ground_truth": "28",
+    "expected_keywords": [
+      "28"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_014",
+    "format": "docx",
+    "expected_doc": "northstar_hr_policy.docx",
+    "question": "What is the equipment refresh cycle for a Director at Northstar?",
+    "ground_truth": "Every 30 months",
+    "expected_keywords": [
+      "30"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_015",
+    "format": "docx",
+    "expected_doc": "northstar_hr_policy.docx",
+    "question": "What is the learning budget for an Executive at Northstar?",
+    "ground_truth": "$5,000",
+    "expected_keywords": [
+      "5,000",
+      "5000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_016",
+    "format": "docx",
+    "expected_doc": "northstar_hr_policy.docx",
+    "question": "What is the learning budget for an Engineer at Northstar?",
+    "ground_truth": "$2,000",
+    "expected_keywords": [
+      "2,000",
+      "2000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_017",
+    "format": "docx",
+    "expected_doc": "cobalt_vendor_sla.docx",
+    "question": "What is the target resolution time for a P1 Critical ticket with Cobalt?",
+    "ground_truth": "4 hours",
+    "expected_keywords": [
+      "4 hours"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_018",
+    "format": "docx",
+    "expected_doc": "cobalt_vendor_sla.docx",
+    "question": "What is the initial response time for a P4 Low ticket with Cobalt?",
+    "ground_truth": "24 business hours",
+    "expected_keywords": [
+      "24 business hours"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_019",
+    "format": "docx",
+    "expected_doc": "cobalt_vendor_sla.docx",
+    "question": "What is the update cadence for P2 High tickets with Cobalt?",
+    "ground_truth": "Every 2 hours",
+    "expected_keywords": [
+      "2 hours"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_020",
+    "format": "docx",
+    "expected_doc": "cobalt_vendor_sla.docx",
+    "question": "To what email address must Cobalt send data breach notifications?",
+    "ground_truth": "security@northstar.example",
+    "expected_keywords": [
+      "security@northstar.example"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_021",
+    "format": "csv",
+    "expected_doc": "q4_cloud_spend.csv",
+    "question": "What is the monthly spend of analytics-warehouse?",
+    "ground_truth": "5890",
+    "expected_keywords": [
+      "5890"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_022",
+    "format": "csv",
+    "expected_doc": "q4_cloud_spend.csv",
+    "question": "Who owns notif-dispatcher?",
+    "ground_truth": "Elena Rostova",
+    "expected_keywords": [
+      "elena rostova"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_023",
+    "format": "csv",
+    "expected_doc": "q4_cloud_spend.csv",
+    "question": "What is the monthly USD spend for edge-waf?",
+    "ground_truth": "1450",
+    "expected_keywords": [
+      "1450"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_024",
+    "format": "csv",
+    "expected_doc": "sales_pipeline_q4.csv",
+    "question": "Who owns the Nordic Grid deal and what is its ARR?",
+    "ground_truth": "Liam Vance, 150000",
+    "expected_keywords": [
+      "liam vance",
+      "150000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_025",
+    "format": "csv",
+    "expected_doc": "sales_pipeline_q4.csv",
+    "question": "What stage is Atlas Freight in?",
+    "ground_truth": "closed_lost",
+    "expected_keywords": [
+      "closed_lost"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_026",
+    "format": "csv",
+    "expected_doc": "q4_cloud_spend.csv",
+    "is_csv_agg": true,
+    "question": "What is the total monthly USD spend for us-west-2 in q4_cloud_spend.csv?",
+    "ground_truth": "12630",
+    "expected_keywords": [
+      "12630",
+      "12,630"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_027",
+    "format": "csv",
+    "expected_doc": "q4_cloud_spend.csv",
+    "is_csv_agg": true,
+    "question": "What is the total monthly USD spend for the payments team in q4_cloud_spend.csv?",
+    "ground_truth": "6480",
+    "expected_keywords": [
+      "6480",
+      "6,480"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_028",
+    "format": "csv",
+    "expected_doc": "q4_cloud_spend.csv",
+    "is_csv_agg": true,
+    "question": "How many services are in region eu-central-1 in q4_cloud_spend.csv?",
+    "ground_truth": "3",
+    "expected_keywords": [
+      "3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_029",
+    "format": "csv",
+    "expected_doc": "sales_pipeline_q4.csv",
+    "is_csv_agg": true,
+    "question": "What is the total ARR USD across all deals in sales_pipeline_q4.csv?",
+    "ground_truth": "1920000",
+    "expected_keywords": [
+      "1920000",
+      "1,920,000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_030",
+    "format": "csv",
+    "expected_doc": "sales_pipeline_q4.csv",
+    "is_csv_agg": true,
+    "question": "What is the total ARR USD for Alice Mercer's closed_won deals in sales_pipeline_q4.csv?",
+    "ground_truth": "505000",
+    "expected_keywords": [
+      "505000",
+      "505,000"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_031",
+    "format": "md",
+    "expected_doc": "project_kestrel_runbook.md",
+    "question": "What protocol is enabled on the Project Kestrel control plane API?",
+    "ground_truth": "mTLS",
+    "expected_keywords": [
+      "mtls"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_032",
+    "format": "md",
+    "expected_doc": "project_kestrel_runbook.md",
+    "question": "What is the Slack channel for Project Kestrel ops?",
+    "ground_truth": "#kestrel-ops",
+    "expected_keywords": [
+      "kestrel-ops"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_033",
+    "format": "md",
+    "expected_doc": "project_kestrel_runbook.md",
+    "question": "How many seconds do you have to verify /readyz after a Kestrel rollback?",
+    "ground_truth": "120 seconds",
+    "expected_keywords": [
+      "120"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_034",
+    "format": "md",
+    "expected_doc": "project_kestrel_runbook.md",
+    "question": "What action is taken when queue depth exceeds 10000 in Project Kestrel?",
+    "ground_truth": "Auto-scale + page primary",
+    "expected_keywords": [
+      "auto-scale",
+      "page primary"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_035",
+    "format": "md",
+    "expected_doc": "project_kestrel_runbook.md",
+    "question": "What action is taken for a SEV-2 alert in Project Kestrel?",
+    "ground_truth": "Page secondary on-call",
+    "expected_keywords": [
+      "secondary"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_036",
+    "format": "md",
+    "expected_doc": "flint_security_handbook.md",
+    "question": "How many Argon2id iterations does Flint use for password hashing?",
+    "ground_truth": "3 iterations",
+    "expected_keywords": [
+      "3"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_037",
+    "format": "md",
+    "expected_doc": "flint_security_handbook.md",
+    "question": "What KMS provider is used for Flint DEK envelope encryption?",
+    "ground_truth": "AWS KMS",
+    "expected_keywords": [
+      "aws kms"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_038",
+    "format": "md",
+    "expected_doc": "flint_security_handbook.md",
+    "question": "How many consecutive failed logins lock an account in Flint?",
+    "ground_truth": "5",
+    "expected_keywords": [
+      "5"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_039",
+    "format": "md",
+    "expected_doc": "flint_security_handbook.md",
+    "question": "Which tool runs secret scanning in Flint CI?",
+    "ground_truth": "gitleaks",
+    "expected_keywords": [
+      "gitleaks"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_040",
+    "format": "md",
+    "expected_doc": "flint_security_handbook.md",
+    "question": "What certificate renewal mechanism does Flint use?",
+    "ground_truth": "ACME",
+    "expected_keywords": [
+      "acme"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "dev_041",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the daily parking reimbursement cap at Northstar Corp?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_042",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Docker base image tag used by Project Kestrel?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_043",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the monthly spend for payment-router in q4_cloud_spend.csv?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_044",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What was the exact Redis memory usage during INC-2026-114?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_045",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the phone number for Cobalt's 24/7 support hotline?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_046",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the ClickHouse cluster size in Aurora Telemetry Engine?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_047",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the expected close date for Orion Energy in sales_pipeline_q4.csv?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_048",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What OAuth2 scopes are required for Flint's Google Drive integration?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_049",
+    "format": "none",
+    "expected_doc": null,
+    "question": "How many stock options are granted to Senior Engineers at Northstar Corp?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "dev_050",
+    "format": "none",
+    "expected_doc": null,
+    "question": "What is the Terraform state bucket name for Project Kestrel?",
+    "ground_truth": "NOT_IN_DOCS",
+    "expected_keywords": [],
+    "answerable": false
+  }
+]

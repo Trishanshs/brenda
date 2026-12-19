@@ -1,0 +1,20 @@
+{
+  "name": "Animated Footer - Awwwards",
+  "created": "2026-07-13T04:01:08.596Z",
+  "section_type": "generic",
+  "fidelity_score": 90,
+  "analysis": {
+    "spatial_map": {},
+    "features": {
+      "typography": {},
+      "gradient_texture": {},
+      "assets": {}
+    }
+  },
+  "preprocessing": {
+    "was_cropped": true,
+    "section_count": 2
+  },
+  "warnings": [],
+  "unresolved_components": []
+}

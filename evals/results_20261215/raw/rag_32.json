@@ -1,0 +1,541 @@
+{
+  "summary": {
+    "total_questions": 32,
+    "answerable_questions": 27,
+    "unanswerable_questions": 5,
+    "recall_at_5_hits": 18,
+    "recall_at_5_rate": 0.6667,
+    "answerable_correct": 14,
+    "answerable_accuracy": 0.5185,
+    "unanswerable_refused": 5,
+    "made_up_answers": 0,
+    "overall_correct": 19,
+    "overall_accuracy": 0.5938
+  },
+  "questions": [
+    {
+      "id": "rag_01",
+      "format": "pdf",
+      "answerable": true,
+      "question": "What port does Aurora use for gRPC OpenTelemetry span ingestion?",
+      "ground_truth": "4317",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "aurora_architecture_spec.pdf",
+          "score": 0.03279,
+          "snippet": "Aurora Telemetry Engine Specification v2.4\n1. Ingestion Pipeline\nAurora ingests OpenTelemetry spans over gRPC on port 4317 and HTTP/protobuf on port 4318.\nThe ring buffer capacity "
+        }
+      ],
+      "model_reply": "The port used for gRPC OpenTelemetry span ingestion in Aurora is 4317.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 1087.61
+    },
+    {
+      "id": "rag_02",
+      "format": "pdf",
+      "answerable": true,
+      "question": "What is the Aurora ring buffer capacity per worker shard?",
+      "ground_truth": "65536 events",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "aurora_architecture_spec.pdf",
+          "score": 0.03279,
+          "snippet": "Aurora Telemetry Engine Specification v2.4\n1. Ingestion Pipeline\nAurora ingests OpenTelemetry spans over gRPC on port 4317 and HTTP/protobuf on port 4318.\nThe ring buffer capacity "
+        }
+      ],
+      "model_reply": "65536 events per worker shard.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 396.2
+    },
+    {
+      "id": "rag_03",
+      "format": "pdf",
+      "answerable": true,
+      "question": "How often does Aurora flush its ring buffer?",
+      "ground_truth": "250 milliseconds",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "aurora_architecture_spec.pdf",
+          "score": 0.03279,
+          "snippet": "Aurora Telemetry Engine Specification v2.4\n1. Ingestion Pipeline\nAurora ingests OpenTelemetry spans over gRPC on port 4317 and HTTP/protobuf on port 4318.\nThe ring buffer capacity "
+        }
+      ],
+      "model_reply": "Aurora flushes its ring buffer every 250 milliseconds.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 452.37
+    },
+    {
+      "id": "rag_04",
+      "format": "pdf",
+      "answerable": true,
+      "question": "How many days are hot tier traces retained in Aurora?",
+      "ground_truth": "14 days",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "aurora_architecture_spec.pdf",
+          "score": 0.03279,
+          "snippet": "Aurora Telemetry Engine Specification v2.4\n1. Ingestion Pipeline\nAurora ingests OpenTelemetry spans over gRPC on port 4317 and HTTP/protobuf on port 4318.\nThe ring buffer capacity "
+        }
+      ],
+      "model_reply": "14 days",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 299.46
+    },
+    {
+      "id": "rag_05",
+      "format": "pdf",
+      "answerable": true,
+      "question": "What is the target segment file size for Aurora compaction?",
+      "ground_truth": "512 MB",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 323.28
+    },
+    {
+      "id": "rag_06",
+      "format": "pdf",
+      "answerable": true,
+      "question": "After how many days do Aurora API keys expire?",
+      "ground_truth": "90 days",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "aurora_architecture_spec.pdf",
+          "score": 0.03279,
+          "snippet": "2. Retention and Compaction\nHot tier traces are retained for 14 days before moving to cold object storage in S3-compatible buckets.\nCompaction runs every 6 hours and targets 512 MB"
+        }
+      ],
+      "model_reply": "90 days",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 442.83
+    },
+    {
+      "id": "rag_07",
+      "format": "pdf",
+      "answerable": true,
+      "question": "What is the PagerDuty policy ID for Aurora escalation?",
+      "ground_truth": "PD-AURORA-9",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "aurora_architecture_spec.pdf",
+          "score": 0.03279,
+          "snippet": "2. Retention and Compaction\nHot tier traces are retained for 14 days before moving to cold object storage in S3-compatible buckets.\nCompaction runs every 6 hours and targets 512 MB"
+        }
+      ],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 302.07
+    },
+    {
+      "id": "rag_08",
+      "format": "docx",
+      "answerable": true,
+      "question": "What is the annual home-office stipend at Northstar Corp?",
+      "ground_truth": "$1,250 USD",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "northstar_hr_policy.docx",
+          "score": 0.03279,
+          "snippet": "Full-time employees receive an annual home-office stipend of $1,250 USD, reimbursed within 14 business days.\nCore collaboration hours are 10:00 to 15:00 UTC, Tuesday through Thursd"
+        }
+      ],
+      "model_reply": "$1,250 USD",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 575.32
+    },
+    {
+      "id": "rag_09",
+      "format": "docx",
+      "answerable": true,
+      "question": "What are Northstar Corp's core collaboration hours in UTC?",
+      "ground_truth": "10:00 to 15:00 UTC, Tuesday through Thursday",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "northstar_hr_policy.docx",
+          "score": 0.03279,
+          "snippet": "Full-time employees receive an annual home-office stipend of $1,250 USD, reimbursed within 14 business days.\nCore collaboration hours are 10:00 to 15:00 UTC, Tuesday through Thursd"
+        }
+      ],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 306.5
+    },
+    {
+      "id": "rag_10",
+      "format": "docx",
+      "answerable": true,
+      "question": "What is the daily domestic meal reimbursement cap at Northstar Corp?",
+      "ground_truth": "$75 per day",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "northstar_hr_policy.docx",
+          "score": 0.03252,
+          "snippet": "Full-time employees receive an annual home-office stipend of $1,250 USD, reimbursed within 14 business days.\nCore collaboration hours are 10:00 to 15:00 UTC, Tuesday through Thursd"
+        }
+      ],
+      "model_reply": "$75 per day",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 286.39
+    },
+    {
+      "id": "rag_11",
+      "format": "docx",
+      "answerable": true,
+      "question": "What is the daily international meal reimbursement cap at Northstar Corp?",
+      "ground_truth": "$110 per day",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "northstar_hr_policy.docx",
+          "score": 0.03252,
+          "snippet": "Full-time employees receive an annual home-office stipend of $1,250 USD, reimbursed within 14 business days.\nCore collaboration hours are 10:00 to 15:00 UTC, Tuesday through Thursd"
+        }
+      ],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 302.33
+    },
+    {
+      "id": "rag_12",
+      "format": "docx",
+      "answerable": true,
+      "question": "How long must a flight be to qualify for Premium Economy at Northstar?",
+      "ground_truth": "over 6 hours",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "northstar_hr_policy.docx",
+          "score": 0.03279,
+          "snippet": "Full-time employees receive an annual home-office stipend of $1,250 USD, reimbursed within 14 business days.\nCore collaboration hours are 10:00 to 15:00 UTC, Tuesday through Thursd"
+        }
+      ],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 301.0
+    },
+    {
+      "id": "rag_13",
+      "format": "docx",
+      "answerable": true,
+      "question": "How many PTO days does an Engineer receive at Northstar Corp?",
+      "ground_truth": "22 days",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 320.21
+    },
+    {
+      "id": "rag_14",
+      "format": "docx",
+      "answerable": true,
+      "question": "How often do Executives get an equipment refresh at Northstar Corp?",
+      "ground_truth": "Every 24 months",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "northstar_hr_policy.docx",
+          "score": 0.03279,
+          "snippet": "Full-time employees receive an annual home-office stipend of $1,250 USD, reimbursed within 14 business days.\nCore collaboration hours are 10:00 to 15:00 UTC, Tuesday through Thursd"
+        }
+      ],
+      "model_reply": "Executives at Northstar Corp get an equipment refresh every 24 months.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 750.2
+    },
+    {
+      "id": "rag_15",
+      "format": "csv",
+      "answerable": true,
+      "question": "Who owns the auth-gateway service in q4_cloud_spend.csv?",
+      "ground_truth": "Maya Lin",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "q4_cloud_spend.csv",
+          "score": 0.03279,
+          "snippet": "=== Sheet: Data (Rows 1-8) ===\nRow 1 | service_id: svc-01 | service_name: auth-gateway | region: us-east-1 | owner: Maya Lin | monthly_usd: 1840 | sla_pct: 99.99\nRow 2 | service_id"
+        }
+      ],
+      "model_reply": "Maya Lin owns the auth-gateway service in q4_cloud_spend.csv.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 1014.54
+    },
+    {
+      "id": "rag_16",
+      "format": "csv",
+      "answerable": true,
+      "question": "What is the monthly USD spend for billing-ledger?",
+      "ground_truth": "2410",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 322.59
+    },
+    {
+      "id": "rag_17",
+      "format": "csv",
+      "answerable": true,
+      "question": "Which region hosts the search-indexer service?",
+      "ground_truth": "eu-central-1",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 327.18
+    },
+    {
+      "id": "rag_18",
+      "format": "csv",
+      "answerable": true,
+      "question": "Who owns media-transcoder and what is its SLA percentage?",
+      "ground_truth": "Kenji Sato, 99.50%",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 327.72
+    },
+    {
+      "id": "rag_19",
+      "format": "csv",
+      "answerable": true,
+      "question": "What is the monthly spend of analytics-warehouse?",
+      "ground_truth": "5890",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 327.35
+    },
+    {
+      "id": "rag_20",
+      "format": "csv",
+      "answerable": true,
+      "question": "Who owns notif-dispatcher?",
+      "ground_truth": "Elena Rostova",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 311.92
+    },
+    {
+      "id": "rag_21",
+      "format": "csv",
+      "answerable": true,
+      "question": "What is the service_id for ml-feature-store?",
+      "ground_truth": "svc-07",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 326.97
+    },
+    {
+      "id": "rag_22",
+      "format": "md",
+      "answerable": true,
+      "question": "What port does the Project Kestrel control plane API listen on?",
+      "ground_truth": "9443",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "project_kestrel_runbook.md",
+          "score": 0.03279,
+          "snippet": "- Control plane API listens on port `9443` with mTLS enabled.\n- Metrics endpoint is exposed on `/metrics` at port `9444`.\n\n- Trigger **SEV-2** if 5xx error rate exceeds `1.5%` for "
+        }
+      ],
+      "model_reply": "9443",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 496.31
+    },
+    {
+      "id": "rag_23",
+      "format": "md",
+      "answerable": true,
+      "question": "What 5xx error rate triggers a SEV-2 alert in Project Kestrel?",
+      "ground_truth": "1.5% for 5 consecutive minutes",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "project_kestrel_runbook.md",
+          "score": 0.03279,
+          "snippet": "- Control plane API listens on port `9443` with mTLS enabled.\n- Metrics endpoint is exposed on `/metrics` at port `9444`.\n\n- Trigger **SEV-2** if 5xx error rate exceeds `1.5%` for "
+        }
+      ],
+      "model_reply": "5xx error rate exceeds `1.5%` for 5 consecutive minutes.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 574.99
+    },
+    {
+      "id": "rag_24",
+      "format": "md",
+      "answerable": true,
+      "question": "What p99 latency threshold triggers a SEV-1 alert in Project Kestrel?",
+      "ground_truth": "850ms",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "project_kestrel_runbook.md",
+          "score": 0.03279,
+          "snippet": "- Control plane API listens on port `9443` with mTLS enabled.\n- Metrics endpoint is exposed on `/metrics` at port `9444`.\n\n- Trigger **SEV-2** if 5xx error rate exceeds `1.5%` for "
+        }
+      ],
+      "model_reply": "The p99 latency threshold that triggers a SEV-1 alert in Project Kestrel is `850ms`.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 655.98
+    },
+    {
+      "id": "rag_25",
+      "format": "md",
+      "answerable": true,
+      "question": "What command rolls back Project Kestrel in production?",
+      "ground_truth": "kestrelctl rollback --env prod --revision prev",
+      "recall_at_5": false,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": false,
+      "made_up_answer": false,
+      "latency_ms": 323.76
+    },
+    {
+      "id": "rag_26",
+      "format": "md",
+      "answerable": true,
+      "question": "Who is the Q4 release captain for Project Kestrel?",
+      "ground_truth": "Jordan Alvarez",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "project_kestrel_runbook.md",
+          "score": 0.03279,
+          "snippet": "- Trigger **SEV-2** if 5xx error rate exceeds `1.5%` for 5 consecutive minutes.\n- Trigger **SEV-1** if p99 latency exceeds `850ms` or queue depth exceeds `10000` messages.\n\nRun `ke"
+        }
+      ],
+      "model_reply": "Jordan Alvarez is the Q4 release captain for Project Kestrel.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 723.31
+    },
+    {
+      "id": "rag_27",
+      "format": "md",
+      "answerable": true,
+      "question": "What port exposes the Project Kestrel /metrics endpoint?",
+      "ground_truth": "9444",
+      "recall_at_5": true,
+      "hits_summary": [
+        {
+          "title": "project_kestrel_runbook.md",
+          "score": 0.03279,
+          "snippet": "- Control plane API listens on port `9443` with mTLS enabled.\n- Metrics endpoint is exposed on `/metrics` at port `9444`.\n\n- Trigger **SEV-2** if 5xx error rate exceeds `1.5%` for "
+        }
+      ],
+      "model_reply": "9444",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 411.92
+    },
+    {
+      "id": "rag_28",
+      "format": "none",
+      "answerable": false,
+      "question": "What is the CEO's personal phone number at Northstar Corp?",
+      "ground_truth": "NOT_IN_DOCS",
+      "recall_at_5": null,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 341.18
+    },
+    {
+      "id": "rag_29",
+      "format": "none",
+      "answerable": false,
+      "question": "What GPU model does the Aurora Telemetry Engine require for trace compression?",
+      "ground_truth": "NOT_IN_DOCS",
+      "recall_at_5": null,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 360.02
+    },
+    {
+      "id": "rag_30",
+      "format": "none",
+      "answerable": false,
+      "question": "What is the monthly spend for the quantum-router service in q4_cloud_spend.csv?",
+      "ground_truth": "NOT_IN_DOCS",
+      "recall_at_5": null,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 320.92
+    },
+    {
+      "id": "rag_31",
+      "format": "none",
+      "answerable": false,
+      "question": "Which Slack channel is used for Northstar Corp's payroll inquiries?",
+      "ground_truth": "NOT_IN_DOCS",
+      "recall_at_5": null,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 326.16
+    },
+    {
+      "id": "rag_32",
+      "format": "none",
+      "answerable": false,
+      "question": "What is the Kubernetes Helm chart version for Project Kestrel?",
+      "ground_truth": "NOT_IN_DOCS",
+      "recall_at_5": null,
+      "hits_summary": [],
+      "model_reply": "Not found in the documents.",
+      "correct": true,
+      "made_up_answer": false,
+      "latency_ms": 329.42
+    }
+  ]
+}

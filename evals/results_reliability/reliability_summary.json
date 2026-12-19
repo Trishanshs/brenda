@@ -1,0 +1,20 @@
+{
+  "swap_start_mb": 6615.69,
+  "swap_end_mb": 6830.94,
+  "repeated_entities": {
+    "sha256": "36d3f2140f40ac5bd529d71c0a8d7908bd2b598720982a6ea1c4342ee8f26531",
+    "recall5": 1.0,
+    "correctness": 1.0,
+    "false_refusals": 0
+  },
+  "held_out_final": {
+    "answerable_correct": "24/30 (0.8000)",
+    "answerable_false_refusals": "4/30 (0.1333)",
+    "unanswerable_wrong": "0/10"
+  },
+  "handbook_q7_after_fix": {
+    "pdf_only": "Delivery is not free because the café is beyond the 10-mile threshold, even though the order exceeds £120. [Source: harbor_pine_handbook_v3_2.pdf, section 8. Wholesale Customers]",
+    "docx_only": "Delivery is not free because the café is beyond the 10-mile threshold, even though the order exceeds £120. [Source: harbor_pine_handbook_v3_2.docx, section 8. Wholesale Customers]",
+    "both_indexed": "Delivery is not free because the customer is beyond the 10-mile radius. [Source: harbor_pine_handbook_v3_2.docx, section 8. Wholesale Customers]"
+  }
+}

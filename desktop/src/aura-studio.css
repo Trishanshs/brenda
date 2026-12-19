@@ -1,0 +1,1074 @@
+/* ============================================================================
+   Aura Studio — Quiet, High-Craft Rephrase Workbench & Persona Library
+   Built on Brenda's semantic tokens with calm monochrome hierarchy.
+   ============================================================================ */
+
+#tab-aura.aura-panel {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  padding: 24px 36px 36px;
+  box-sizing: border-box;
+}
+
+.aura-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: calc(100% - 2px);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.aura-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.aura-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.aura-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.aura-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.aura-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.aura-subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ── Segmented Controls ────────────────────────────────────────────────────── */
+.aura-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline);
+}
+
+.aura-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.aura-seg-btn:hover {
+  color: var(--ink);
+}
+
+.aura-seg-btn.active {
+  background: var(--surface-strong);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.aura-seg-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.aura-seg-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--hairline);
+  color: var(--body);
+  line-height: 1.5;
+}
+
+.aura-seg-btn.active .aura-seg-count {
+  color: var(--ink);
+}
+
+.aura-segmented--sm .aura-seg-btn {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 0.74rem;
+  border-radius: 5px;
+}
+
+/* ── Buttons (Calm, High-Contrast Monochrome Hierarchy) ────────────────────── */
+.aura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 130ms ease, background 130ms ease, border-color 130ms ease, color 130ms ease, transform 90ms ease;
+}
+
+.aura-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.aura-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aura-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.aura-btn-primary {
+  background: var(--ink);
+  color: var(--canvas);
+  font-weight: 600;
+}
+
+.aura-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.aura-btn-ghost {
+  background: transparent;
+  color: var(--body);
+  border: none;
+  padding: 0 8px;
+  height: 28px;
+  font-size: 0.78rem;
+}
+
+.aura-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.aura-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.aura-icon-btn:hover {
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.aura-icon-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+  color: var(--error);
+}
+
+.aura-icon-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.aura-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--canvas) 20%, transparent);
+  color: inherit;
+  line-height: 1.25;
+}
+
+/* ── Rephrase Workbench ────────────────────────────────────────────────────── */
+.aura-workbench {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 480px;
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.aura-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.aura-modes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.aura-wb-mode-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 130ms ease, background 130ms ease;
+}
+
+.aura-wb-mode-btn:hover {
+  color: var(--ink);
+  background: var(--hairline-soft);
+}
+
+.aura-wb-mode-btn.active {
+  background: var(--surface-strong);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.aura-wb-mode-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.aura-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Persona Select */
+.aura-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.aura-select-wrap > i {
+  position: absolute;
+  left: 9px;
+  font-size: 13px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.aura-select {
+  appearance: none;
+  height: 30px;
+  padding: 0 28px 0 28px;
+  border-radius: 7px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 162px;
+  max-width: 220px;
+  transition: border-color 130ms ease;
+}
+
+.aura-select:hover {
+  border-color: var(--hairline-strong);
+}
+
+.aura-select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.aura-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Strength Range Slider (Modern Web Guidance compliant) */
+.aura-strength {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--body);
+}
+
+.aura-strength-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.aura-range {
+  --slider-track-size: 3px;
+  --slider-thumb-size: 13px;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: var(--hairline-strong);
+  --slider-fill-color: var(--ink);
+  --slider-thumb-color: var(--ink);
+  --slider-direction: to right;
+  --attr-min: 1;
+  --attr-max: 5;
+  --control-value: 3;
+  --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+
+  appearance: none;
+  inline-size: 70px;
+  block-size: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aura-range:dir(rtl) {
+  --slider-direction: to left;
+}
+
+.aura-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.aura-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid var(--canvas-soft);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  transition: transform 120ms ease;
+}
+
+.aura-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.aura-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.aura-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+.aura-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid var(--canvas-soft);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.aura-range:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.aura-strength-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 12px;
+  text-align: center;
+}
+
+/* Split Editor Grid */
+.aura-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.aura-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface-card);
+}
+
+.aura-pane + .aura-pane {
+  border-left: 1px solid var(--hairline);
+}
+
+.aura-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--hairline-soft);
+  flex-shrink: 0;
+}
+
+.aura-pane-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.aura-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted-soft);
+  flex-shrink: 0;
+}
+
+.aura-status-dot.is-working {
+  background: var(--primary);
+  animation: aura-pulse 1.2s ease-in-out infinite;
+}
+
+.aura-status-dot.is-done {
+  background: var(--ok);
+}
+
+.aura-status-dot.is-error {
+  background: var(--error);
+}
+
+@keyframes aura-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.aura-pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.aura-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.aura-text-btn:hover {
+  color: var(--ink);
+  background: var(--surface-strong);
+}
+
+.aura-text-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.aura-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 300px;
+  padding: 20px 22px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.aura-textarea::placeholder {
+  color: var(--muted);
+}
+
+.aura-output-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  overflow-y: auto;
+}
+
+.aura-output-text {
+  flex: 1;
+  padding: 20px 22px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.aura-output-text:empty {
+  display: none;
+}
+
+.aura-output-text ins {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+  text-decoration: none;
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+
+.aura-output-text del {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+
+.aura-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.aura-empty-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--canvas-soft);
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.aura-empty-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.aura-empty-hint {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  max-width: 260px;
+  color: var(--muted);
+}
+
+.aura-pane-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--hairline-soft);
+  background: var(--canvas-soft);
+  font-size: 0.74rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.aura-metric {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.aura-metric-delta {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--body);
+  margin-left: 6px;
+}
+
+.aura-guard-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.aura-guard-pill.is-verified {
+  color: var(--ok);
+}
+
+/* ── Personas View (Calm Editorial Composer + 2-Column Voice Library) ──────── */
+.aura-profiles {
+  display: none;
+  grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.aura-card {
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.aura-creator {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+}
+
+.aura-card-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.aura-card-desc {
+  margin: 5px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.aura-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.aura-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.aura-input,
+.aura-sample-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  transition: border-color 130ms ease, background 130ms ease;
+}
+
+.aura-input::placeholder,
+.aura-sample-input::placeholder {
+  color: var(--muted);
+}
+
+.aura-input:focus,
+.aura-sample-input:focus {
+  outline: none;
+  border-color: var(--hairline-strong);
+  background: var(--surface-card);
+}
+
+.aura-sample-input {
+  resize: vertical;
+  min-height: 78px;
+}
+
+/* Soft Tonal Trait Chips — zero heavy border clutter */
+.aura-traits-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aura-trait-chip {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: var(--surface-strong);
+  color: var(--body);
+  transition: background 120ms ease, color 120ms ease, transform 90ms ease;
+}
+
+.aura-trait-chip:hover {
+  color: var(--ink);
+}
+
+.aura-trait-chip:active {
+  transform: scale(0.96);
+}
+
+.aura-trait-chip.is-selected {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.aura-samples-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aura-creator-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.aura-creator-actions .aura-btn-primary {
+  width: 100%;
+  height: 36px;
+}
+
+.aura-status-msg {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.aura-status-msg:empty {
+  display: none;
+}
+
+.aura-status-msg.is-error {
+  color: var(--error);
+}
+
+.aura-status-msg.is-success {
+  color: var(--ok);
+}
+
+/* Saved Personas Library (Clean 2-Column Tactile Grid) */
+.aura-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.aura-deck-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.aura-deck-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.aura-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aura-profile-card {
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 13px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.aura-profile-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hairline-strong);
+  background: var(--surface-card);
+}
+
+.aura-profile-card.is-active {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--hairline-strong));
+  background: var(--surface-card);
+}
+
+.aura-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.aura-profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.aura-profile-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.aura-profile-name {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aura-profile-kind {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.aura-profile-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.52;
+  color: var(--body);
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.aura-profile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.aura-use-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--body);
+  cursor: pointer;
+  transition: color 120ms ease, gap 120ms ease;
+}
+
+.aura-profile-card:hover .aura-use-link {
+  color: var(--ink);
+  gap: 7px;
+}
+
+.aura-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ok);
+}
+
+.aura-active-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.aura-profiles-empty {
+  grid-column: 1 / -1;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 13px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .aura-profiles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  #tab-aura.aura-panel {
+    padding: 16px;
+  }
+
+  .aura-split {
+    grid-template-columns: 1fr;
+  }
+
+  .aura-pane + .aura-pane {
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .aura-textarea,
+  .aura-output-body {
+    min-height: 210px;
+  }
+
+  .aura-profiles {
+    grid-template-columns: 1fr;
+  }
+
+  .aura-creator {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-seg-btn,
+  .aura-wb-mode-btn,
+  .aura-btn,
+  .aura-icon-btn,
+  .aura-trait-chip,
+  .aura-profile-card,
+  .aura-use-link,
+  .aura-range::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .aura-status-dot.is-working {
+    animation: none;
+  }
+}

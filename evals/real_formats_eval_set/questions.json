@@ -1,0 +1,202 @@
+[
+  {
+    "expected_stem": "01_water_utility",
+    "question": "What is the minimum chlorine level required by AquaGrid?",
+    "expected": "0.2 mg/L"
+  },
+  {
+    "expected_stem": "01_water_utility",
+    "question": "How often are AquaGrid hydrants flushed?",
+    "expected": "6 months"
+  },
+  {
+    "expected_stem": "01_water_utility",
+    "question": "What is the SLA uptime or target for AquaGrid Regional?",
+    "expected": "99.8%"
+  },
+  {
+    "expected_stem": "01_water_utility",
+    "question": "What is the base fee charged by AquaGrid Regional?",
+    "expected": "£48"
+  },
+  {
+    "expected_stem": "02_rail_freight",
+    "question": "What is the heaviest permitted axle weight for IronLine?",
+    "expected": "22.5 tonnes"
+  },
+  {
+    "expected_stem": "02_rail_freight",
+    "question": "What track width does IronLine use?",
+    "expected": "1,435 mm"
+  },
+  {
+    "expected_stem": "02_rail_freight",
+    "question": "What is the SLA uptime or target for IronLine Freight?",
+    "expected": "97.5%"
+  },
+  {
+    "expected_stem": "02_rail_freight",
+    "question": "What is the base fee charged by IronLine Freight?",
+    "expected": "£1,250"
+  },
+  {
+    "expected_stem": "03_solar_farm",
+    "question": "How fast must Helios disconnect during a grid fault?",
+    "expected": "150 ms"
+  },
+  {
+    "expected_stem": "03_solar_farm",
+    "question": "At what temperature limit must Helios inverters stay?",
+    "expected": "65 C"
+  },
+  {
+    "expected_stem": "03_solar_farm",
+    "question": "What is the SLA uptime or target for Helios Peak Array?",
+    "expected": "99.2%"
+  },
+  {
+    "expected_stem": "03_solar_farm",
+    "question": "What is the base fee charged by Helios Peak Array?",
+    "expected": "£310"
+  },
+  {
+    "expected_stem": "04_cold_storage",
+    "question": "How tall can stacked crates be inside FrostVault?",
+    "expected": "2.4 meters"
+  },
+  {
+    "expected_stem": "04_cold_storage",
+    "question": "On which weekday are FrostVault door seals checked?",
+    "expected": "Monday"
+  },
+  {
+    "expected_stem": "04_cold_storage",
+    "question": "What is the SLA uptime or target for FrostVault Logistics?",
+    "expected": "99.9%"
+  },
+  {
+    "expected_stem": "04_cold_storage",
+    "question": "What is the base fee charged by FrostVault Logistics?",
+    "expected": "£640"
+  },
+  {
+    "expected_stem": "05_marine_port",
+    "question": "At what wind speed do TideGate cranes stop?",
+    "expected": "45 knots"
+  },
+  {
+    "expected_stem": "05_marine_port",
+    "question": "How deep is the TideGate shipping channel?",
+    "expected": "14.5 meters"
+  },
+  {
+    "expected_stem": "05_marine_port",
+    "question": "What is the SLA uptime or target for TideGate Terminal?",
+    "expected": "98.9%"
+  },
+  {
+    "expected_stem": "05_marine_port",
+    "question": "What is the base fee charged by TideGate Terminal?",
+    "expected": "£2,100"
+  },
+  {
+    "expected_stem": "06_bakery_chain",
+    "question": "How long is CrustCraft's allergen cleaning cycle?",
+    "expected": "40-minute"
+  },
+  {
+    "expected_stem": "06_bakery_chain",
+    "question": "How frequently are CrustCraft sourdough starters fed?",
+    "expected": "8 hours"
+  },
+  {
+    "expected_stem": "06_bakery_chain",
+    "question": "What is the SLA uptime or target for CrustCraft Wholesale?",
+    "expected": "99.4%"
+  },
+  {
+    "expected_stem": "06_bakery_chain",
+    "question": "What is the base fee charged by CrustCraft Wholesale?",
+    "expected": "£85"
+  },
+  {
+    "expected_stem": "07_textile_mill",
+    "question": "What room humidity range does LoomWorks maintain?",
+    "expected": "55% to 65%"
+  },
+  {
+    "expected_stem": "07_textile_mill",
+    "question": "What warp tension setting does LoomWorks use?",
+    "expected": "18 newtons"
+  },
+  {
+    "expected_stem": "07_textile_mill",
+    "question": "What is the SLA uptime or target for LoomWorks Ltd?",
+    "expected": "98.4%"
+  },
+  {
+    "expected_stem": "07_textile_mill",
+    "question": "What is the base fee charged by LoomWorks Ltd?",
+    "expected": "£195"
+  },
+  {
+    "expected_stem": "08_data_center",
+    "question": "How much power does each VaultCore rack receive?",
+    "expected": "12 kW"
+  },
+  {
+    "expected_stem": "08_data_center",
+    "question": "How often are VaultCore backup generators load-tested?",
+    "expected": "biweekly"
+  },
+  {
+    "expected_stem": "08_data_center",
+    "question": "What is the SLA uptime or target for VaultCore Hosting?",
+    "expected": "99.99%"
+  },
+  {
+    "expected_stem": "08_data_center",
+    "question": "What is the base fee charged by VaultCore Hosting?",
+    "expected": "£890"
+  },
+  {
+    "expected_stem": "09_timber_yard",
+    "question": "To what moisture ceiling does OakRidge dry timber?",
+    "expected": "12%"
+  },
+  {
+    "expected_stem": "09_timber_yard",
+    "question": "After how many cuts are OakRidge blades sharpened?",
+    "expected": "400 cuts"
+  },
+  {
+    "expected_stem": "09_timber_yard",
+    "question": "What is the SLA uptime or target for OakRidge Mill?",
+    "expected": "98.0%"
+  },
+  {
+    "expected_stem": "09_timber_yard",
+    "question": "What is the base fee charged by OakRidge Mill?",
+    "expected": "£420"
+  },
+  {
+    "expected_stem": "10_glass_works",
+    "question": "What annealing temperature does ClearPane use?",
+    "expected": "540 C"
+  },
+  {
+    "expected_stem": "10_glass_works",
+    "question": "What bevel size is required on ClearPane architectural glass?",
+    "expected": "1.5 mm"
+  },
+  {
+    "expected_stem": "10_glass_works",
+    "question": "What is the SLA uptime or target for ClearPane Manufacturing?",
+    "expected": "99.1%"
+  },
+  {
+    "expected_stem": "10_glass_works",
+    "question": "What is the base fee charged by ClearPane Manufacturing?",
+    "expected": "£530"
+  }
+]

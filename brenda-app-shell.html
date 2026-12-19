@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Brenda — AI Workbook & Enrichment Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="desktop/src/assets/phosphor/style.css" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --cl-bg-canvas: light-dark(#f8f7f4, #111215);
+      --cl-bg-sidebar: light-dark(#f2f1ed, #16181c);
+      --cl-bg-surface: light-dark(#ffffff, #1b1d22);
+      --cl-bg-subtle: light-dark(#f5f4f0, #21242b);
+      --cl-bg-hover: light-dark(rgba(24, 25, 31, 0.04), rgba(255, 255, 255, 0.045));
+      --cl-bg-selected: light-dark(rgba(37, 99, 235, 0.07), rgba(59, 130, 246, 0.14));
+
+      --cl-border-subtle: light-dark(#eae8e3, #252830);
+      --cl-border-default: light-dark(#dcd9d2, #313540);
+      --cl-border-strong: light-dark(#c2bfb6, #454a59);
+
+      --cl-fg-primary: light-dark(#18191f, #f1f2f5);
+      --cl-fg-secondary: light-dark(#52545e, #9ca0ad);
+      --cl-fg-muted: light-dark(#868892, #6b707d);
+
+      --cl-blue: light-dark(#2563eb, #3b82f6);
+      --cl-blue-hover: light-dark(#1d4ed8, #60a5fa);
+      --cl-blue-subtle: light-dark(#eff6ff, rgba(59, 130, 246, 0.15));
+      --cl-blue-border: light-dark(#bfdbfe, rgba(59, 130, 246, 0.32));
+
+      --cl-periwinkle-bg: light-dark(#eef1fc, rgba(123, 144, 226, 0.15));
+      --cl-periwinkle-fg: light-dark(#4458b8, #93a5f0);
+      --cl-periwinkle-border: light-dark(#d4dcf9, rgba(123, 144, 226, 0.30));
+
+      --cl-mint-bg: light-dark(#eaf8f3, rgba(115, 203, 176, 0.14));
+      --cl-mint-fg: light-dark(#176951, #7dd8bc);
+      --cl-mint-border: light-dark(#c2eadc, rgba(115, 203, 176, 0.28));
+
+      --cl-amber-bg: light-dark(#fef6e7, rgba(245, 158, 11, 0.14));
+      --cl-amber-fg: light-dark(#9a5b08, #fbbf24);
+      --cl-amber-border: light-dark(#fde3b4, rgba(245, 158, 11, 0.28));
+
+      --cl-coral-bg: light-dark(#fdf0f0, rgba(240, 150, 149, 0.15));
+      --cl-coral-fg: light-dark(#a83837, #f59e9d);
+      --cl-coral-border: light-dark(#f9d3d3, rgba(240, 150, 149, 0.30));
+
+      --cl-shadow-xs: light-dark(0 1px 2px rgba(18, 19, 26, 0.04), 0 1px 2px rgba(0, 0, 0, 0.25));
+      --cl-shadow-sm: light-dark(0 2px 6px rgba(18, 19, 26, 0.06), 0 4px 12px rgba(0, 0, 0, 0.32));
+
+      --cl-r-xs: 5px;
+      --cl-r-sm: 7px;
+      --cl-r-md: 10px;
+      --cl-r-lg: 14px;
+      --cl-r-pill: 999px;
+
+      --cl-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --cl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: var(--cl-bg-canvas);
+      color: var(--cl-fg-primary);
+      font-family: var(--cl-font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ======================================================================
+       UI LIBRARY CLASSES
+       ====================================================================== */
+    .cl-brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #f5f3ee;
+      border: 1px solid var(--cl-border-default);
+      box-shadow: var(--cl-shadow-xs);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cl-brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cl-btn {
+      height: 29px;
+      padding: 0 11px;
+      border-radius: var(--cl-r-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: background 110ms ease, border-color 110ms ease;
+      white-space: nowrap;
+    }
+
+    .cl-btn-primary {
+      background: var(--cl-blue);
+      color: #ffffff;
+      box-shadow: var(--cl-shadow-xs);
+    }
+
+    .cl-btn-primary:hover {
+      background: var(--cl-blue-hover);
+    }
+
+    .cl-btn-secondary {
+      background: var(--cl-bg-surface);
+      color: var(--cl-fg-primary);
+      border-color: var(--cl-border-default);
+      box-shadow: var(--cl-shadow-xs);
+    }
+
+    .cl-btn-secondary:hover {
+      background: var(--cl-bg-subtle);
+      border-color: var(--cl-border-strong);
+    }
+
+    .cl-btn-soft {
+      background: var(--cl-blue-subtle);
+      color: var(--cl-blue);
+      border-color: var(--cl-blue-border);
+    }
+
+    .cl-btn-ghost {
+      color: var(--cl-fg-secondary);
+    }
+
+    .cl-btn-ghost:hover {
+      background: var(--cl-bg-hover);
+      color: var(--cl-fg-primary);
+    }
+
+    .cl-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--cl-r-xs);
+      display: inline-grid;
+      place-items: center;
+      color: var(--cl-fg-secondary);
+      transition: background 110ms, color 110ms;
+    }
+
+    .cl-icon-btn:hover {
+      background: var(--cl-bg-hover);
+      color: var(--cl-fg-primary);
+    }
+
+    .cl-pill {
+      height: 21px;
+      padding: 0 8px;
+      border-radius: var(--cl-r-pill);
+      font-size: 11px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .cl-pill-periwinkle {
+      background: var(--cl-periwinkle-bg);
+      color: var(--cl-periwinkle-fg);
+      border-color: var(--cl-periwinkle-border);
+    }
+
+    .cl-pill-mint {
+      background: var(--cl-mint-bg);
+      color: var(--cl-mint-fg);
+      border-color: var(--cl-mint-border);
+    }
+
+    .cl-pill-amber {
+      background: var(--cl-amber-bg);
+      color: var(--cl-amber-fg);
+      border-color: var(--cl-amber-border);
+    }
+
+    .cl-pill-coral {
+      background: var(--cl-coral-bg);
+      color: var(--cl-coral-fg);
+      border-color: var(--cl-coral-border);
+    }
+
+    .cl-pill-neutral {
+      background: var(--cl-bg-subtle);
+      color: var(--cl-fg-secondary);
+      border-color: var(--cl-border-subtle);
+    }
+
+    .cl-kbd {
+      font-family: var(--cl-font-mono);
+      font-size: 10.5px;
+      padding: 0 5px;
+      line-height: 1.55;
+      border-radius: 4px;
+      background: var(--cl-bg-subtle);
+      border: 1px solid var(--cl-border-default);
+      color: var(--cl-fg-muted);
+    }
+
+    .cl-card {
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-subtle);
+      border-radius: var(--cl-r-md);
+      box-shadow: var(--cl-shadow-xs);
+      padding: 14px 16px;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .cl-card-interactive:hover {
+      border-color: var(--cl-border-strong);
+      box-shadow: var(--cl-shadow-sm);
+    }
+
+    /* ======================================================================
+       CLAY-STYLE SHELL ARCHITECTURE
+       ====================================================================== */
+    .shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 242px;
+      background: var(--cl-bg-sidebar);
+      border-right: 1px solid var(--cl-border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 150ms ease;
+      user-select: none;
+    }
+
+    .sidebar.is-collapsed {
+      width: 52px;
+    }
+
+    .sidebar.is-collapsed .hide-collapsed {
+      display: none;
+    }
+
+    .sidebar-head {
+      height: 48px;
+      padding: 0 11px;
+      border-bottom: 1px solid var(--cl-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sidebar.is-collapsed .sidebar-head {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .sidebar.is-collapsed .ws-picker {
+      display: none;
+    }
+
+    .ws-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      border-radius: var(--cl-r-sm);
+      font-weight: 600;
+      font-size: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ws-picker:hover {
+      background: var(--cl-bg-hover);
+    }
+
+    .sidebar-cta-box {
+      padding: 10px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .search-bar {
+      height: 29px;
+      padding: 0 8px;
+      border-radius: var(--cl-r-sm);
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cl-fg-muted);
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--cl-blue);
+    }
+
+    .search-bar input {
+      width: 100%;
+      font-size: 12px;
+      color: var(--cl-fg-primary);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--cl-fg-muted);
+      padding: 0 8px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: var(--cl-r-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--cl-fg-secondary);
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--cl-bg-hover);
+      color: var(--cl-fg-primary);
+    }
+
+    .nav-item.is-active {
+      background: var(--cl-bg-surface);
+      color: var(--cl-fg-primary);
+      font-weight: 500;
+      border: 1px solid var(--cl-border-subtle);
+      box-shadow: var(--cl-shadow-xs);
+    }
+
+    .sidebar.is-collapsed .nav-item {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .sidebar-foot {
+      padding: 10px;
+      border-top: 1px solid var(--cl-border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .usage-card {
+      padding: 9px 10px;
+      border-radius: var(--cl-r-sm);
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .usage-track {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--cl-bg-subtle);
+      overflow: hidden;
+    }
+
+    .usage-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--cl-mint-fg);
+      border-radius: 99px;
+    }
+
+    /* Main Column */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--cl-bg-canvas);
+    }
+
+    .topbar {
+      height: 48px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--cl-border-subtle);
+      background: var(--cl-bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .crumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--cl-fg-muted);
+    }
+
+    .crumbs strong {
+      color: var(--cl-fg-primary);
+      font-weight: 600;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: var(--cl-r-sm);
+      background: var(--cl-bg-subtle);
+      border: 1px solid var(--cl-border-subtle);
+      gap: 2px;
+    }
+
+    .segmented button {
+      height: 24px;
+      padding: 0 10px;
+      border-radius: var(--cl-r-xs);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cl-fg-secondary);
+    }
+
+    .segmented button:hover {
+      color: var(--cl-fg-primary);
+    }
+
+    .segmented button.is-active {
+      background: var(--cl-bg-surface);
+      color: var(--cl-fg-primary);
+      box-shadow: var(--cl-shadow-xs);
+    }
+
+    .view {
+      flex: 1;
+      min-height: 0;
+      display: none;
+      overflow: hidden;
+    }
+
+    .view.is-active {
+      display: flex;
+    }
+
+    /* ======================================================================
+       VIEW 1: CLAY ENRICHMENT WORKBOOK (Table + Waterfall Inspector)
+       ====================================================================== */
+    .workbook-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .table-toolbar {
+      height: 44px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--cl-border-subtle);
+      background: var(--cl-bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-split {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .grid-scroll {
+      flex: 1;
+      overflow: auto;
+      background: var(--cl-bg-canvas);
+    }
+
+    /* Clay-style crisp data table */
+    .clay-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--cl-bg-surface);
+    }
+
+    .clay-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--cl-bg-subtle);
+      border-bottom: 1px solid var(--cl-border-default);
+      border-right: 1px solid var(--cl-border-subtle);
+      padding: 7px 11px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--cl-fg-secondary);
+      white-space: nowrap;
+    }
+
+    .clay-table td {
+      border-bottom: 1px solid var(--cl-border-subtle);
+      border-right: 1px solid var(--cl-border-subtle);
+      padding: 8px 11px;
+      vertical-align: middle;
+      white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clay-table tbody tr {
+      cursor: pointer;
+      transition: background 90ms;
+    }
+
+    .clay-table tbody tr:hover {
+      background: var(--cl-bg-hover);
+    }
+
+    .clay-table tbody tr.is-selected {
+      background: var(--cl-bg-selected);
+    }
+
+    .row-num {
+      width: 40px;
+      text-align: center;
+      font-family: var(--cl-font-mono);
+      font-size: 11px;
+      color: var(--cl-fg-muted);
+    }
+
+    .col-header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Right Waterfall & Row Inspector Drawer */
+    .inspector-drawer {
+      width: 330px;
+      border-left: 1px solid var(--cl-border-subtle);
+      background: var(--cl-bg-surface);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .inspector-head {
+      height: 44px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--cl-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .inspector-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .waterfall-step {
+      padding: 10px 12px;
+      border-radius: var(--cl-r-sm);
+      border: 1px solid var(--cl-border-subtle);
+      background: var(--cl-bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .waterfall-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ======================================================================
+       VIEW 2: COMMAND HUB (Clay Workbook Launcher)
+       ====================================================================== */
+    .hub-wrap {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+    }
+
+    .hub-inner {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hub-title {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .hub-sub {
+      font-size: 13px;
+      color: var(--cl-fg-secondary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .prompt-box {
+      width: 100%;
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-default);
+      border-radius: var(--cl-r-lg);
+      box-shadow: var(--cl-shadow-sm);
+      overflow: hidden;
+    }
+
+    .prompt-box:focus-within {
+      border-color: var(--cl-blue);
+    }
+
+    .prompt-area {
+      width: 100%;
+      padding: 14px 16px 8px;
+      min-height: 56px;
+      resize: none;
+      font-size: 13.5px;
+      color: var(--cl-fg-primary);
+    }
+
+    .prompt-bar {
+      padding: 8px 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prompt-sources {
+      padding: 9px 14px;
+      border-top: 1px solid var(--cl-border-subtle);
+      background: var(--cl-bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .templates-grid {
+      width: 100%;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* ======================================================================
+       VIEW 3: UI LIBRARY REFERENCE
+       ====================================================================== */
+    .kit-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px 48px;
+    }
+
+    .kit-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .inspector-drawer {
+        display: none;
+      }
+
+      .templates-grid,
+      .kit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #view-settings {
+        flex-direction: column;
+      }
+
+      .settings-sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--cl-border-subtle);
+      }
+    }
+
+    /* ======================================================================
+       VIEW 4: FINCH OS SYSTEM SETTINGS (Clay-Harmonized Two-Pane)
+       ====================================================================== */
+    #view-settings {
+      background: var(--cl-bg-canvas);
+      --t1: #2f8f5b;
+      --t2: #2563eb;
+      --t3: #7f62d0;
+      --t4: #c9871f;
+      --t5: #c85a7c;
+      --ok: var(--cl-mint-fg);
+      --bad: var(--cl-coral-fg);
+    }
+
+    html[data-theme="dark"] #view-settings {
+      --t1: #6fcf97;
+      --t2: #7ab6ec;
+      --t3: #a894ec;
+      --t4: #e8b04a;
+      --t5: #ec86a6;
+    }
+
+    .settings-sidebar {
+      width: 228px;
+      min-width: 228px;
+      background: var(--cl-bg-sidebar);
+      border-right: 1px solid var(--cl-border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px 20px;
+      gap: 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .settings-sidebar-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cl-fg-primary);
+    }
+
+    .settings-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .settings-nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: var(--cl-r-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--cl-fg-secondary);
+      text-align: left;
+      width: 100%;
+      transition: background 110ms, color 110ms;
+    }
+
+    .settings-nav-item:hover {
+      background: var(--cl-bg-hover);
+      color: var(--cl-fg-primary);
+    }
+
+    .settings-nav-item[aria-selected="true"] {
+      background: var(--cl-bg-surface);
+      color: var(--cl-fg-primary);
+      box-shadow: var(--cl-shadow-xs);
+    }
+
+    .settings-nav-item[aria-selected="true"]::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      border-inline-start: 2.5px solid var(--cl-blue);
+    }
+
+    .settings-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 34px 56px;
+    }
+
+    .settings-panel {
+      display: none;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .settings-panel.is-active {
+      display: block;
+    }
+
+    .settings-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .settings-section-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--cl-fg-primary);
+    }
+
+    .settings-section-desc {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--cl-fg-secondary);
+      max-width: 54ch;
+      line-height: 1.5;
+    }
+
+    /* Neural Ledger */
+    .neural-ledger {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .neural-big {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--cl-fg-primary);
+    }
+
+    .neural-big small {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--cl-fg-muted);
+      margin-left: 5px;
+    }
+
+    .neural-cap {
+      font-size: 12.5px;
+      color: var(--cl-fg-secondary);
+      max-width: 34ch;
+      line-height: 1.4;
+    }
+
+    .neural-cap b {
+      color: var(--cl-fg-primary);
+      font-weight: 600;
+    }
+
+    .neural-cap.bad b {
+      color: var(--bad);
+    }
+
+    .neural-hw {
+      margin-left: auto;
+      display: flex;
+      gap: 20px;
+      text-align: right;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .neural-hw small {
+      display: block;
+      font-size: 11px;
+      color: var(--cl-fg-muted);
+    }
+
+    .neural-meter {
+      position: relative;
+      height: 14px;
+      border-radius: 5px;
+      background: var(--cl-bg-subtle);
+      border: 1px solid var(--cl-border-subtle);
+      overflow: hidden;
+    }
+
+    .neural-seg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--c);
+      opacity: 0.9;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+    }
+
+    .neural-seg + .neural-seg {
+      border-left: 1.5px solid var(--cl-bg-canvas);
+    }
+
+    .neural-seg.hib {
+      background: repeating-linear-gradient(-55deg, transparent 0 4px, var(--cl-border-default) 4px 5.5px);
+      border: 1px dashed var(--c);
+      opacity: 0.7;
+    }
+
+    .neural-seg.dim {
+      opacity: 0.22;
+    }
+
+    .cap-line {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--cl-fg-primary);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .neural-scale {
+      position: relative;
+      height: 16px;
+      margin: 5px 0 22px;
+      font-family: var(--cl-font-mono);
+      font-size: 10.5px;
+      color: var(--cl-fg-muted);
+    }
+
+    .neural-scale span {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .neural-scale span:first-child {
+      transform: none;
+    }
+
+    /* Tier rows & hairline settings list */
+    .tier-list,
+    .settings-list {
+      border-top: 1px solid var(--cl-border-subtle);
+    }
+
+    .tier-model-row,
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--cl-border-subtle);
+    }
+
+    .tier-model-row {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .tier-model-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 13px;
+      bottom: 13px;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+
+    .tier-model-info,
+    .settings-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .tier-model-name,
+    .settings-row-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cl-fg-primary);
+    }
+
+    .tier-model-desc,
+    .settings-row-desc {
+      font-size: 12px;
+      color: var(--cl-fg-secondary);
+      line-height: 1.45;
+    }
+
+    .tier-model-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--cl-fg-muted);
+    }
+
+    .tier-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cl-fg-muted);
+    }
+
+    .tier-status-dot.live {
+      background: var(--ok);
+    }
+
+    .tier-status-dot.idle {
+      background: var(--cl-amber-fg);
+    }
+
+    .tier-model-actions,
+    .settings-row-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .settings-select,
+    .settings-number {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--cl-r-sm);
+      border: 1px solid var(--cl-border-default);
+      background: var(--cl-bg-surface);
+      color: var(--cl-fg-primary);
+      font-family: var(--cl-font-sans);
+      font-size: 12.5px;
+    }
+
+    .settings-number {
+      width: 84px;
+      font-family: var(--cl-font-mono);
+      text-align: right;
+    }
+
+    .settings-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settings-slider-wrap input[type="range"] {
+      width: 140px;
+      accent-color: var(--cl-blue);
+    }
+
+    .settings-slider-val {
+      font-family: var(--cl-font-mono);
+      font-size: 12px;
+      color: var(--cl-fg-secondary);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    /* Native switch attribute with universal visual styling */
+    .settings-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: var(--cl-r-pill);
+      background: var(--cl-border-default);
+      cursor: pointer;
+      transition: background 140ms ease;
+      flex-shrink: 0;
+    }
+
+    .settings-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: var(--cl-shadow-xs);
+      transition: transform 140ms ease;
+    }
+
+    .settings-switch:checked {
+      background: var(--cl-blue);
+    }
+
+    .settings-switch:checked::after {
+      transform: translateX(16px);
+    }
+
+    .settings-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: var(--cl-r-md);
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .settings-actions-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--cl-fg-secondary);
+    }
+
+    .settings-btn-danger {
+      background: var(--cl-coral-bg);
+      color: var(--cl-coral-fg);
+      border-color: var(--cl-coral-border);
+    }
+
+    .settings-btn-danger:hover {
+      filter: brightness(0.96);
+    }
+
+    .settings-about-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border-radius: var(--cl-r-md);
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-subtle);
+    }
+
+    .settings-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--cl-r-md);
+      background: var(--cl-fg-primary);
+      color: var(--cl-bg-surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--cl-shadow-sm);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 160ms, transform 160ms;
+    }
+
+    .settings-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.reduced-effects * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+
+    /* ── Brain RAG Citation Preview (Paper & Instruments) ───────────────── */
+    .rag-sheet {
+      margin-top: 18px;
+      background: var(--cl-bg-surface);
+      border: 1px solid var(--cl-border-subtle);
+      border-radius: var(--cl-r-lg);
+      box-shadow: var(--cl-shadow-xs);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .rag-sheet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--cl-border-subtle);
+      font-size: 11.5px;
+      color: var(--cl-fg-muted);
+    }
+
+    .rag-sheet-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--cl-fg-secondary);
+    }
+
+    .rag-sheet-kicker code {
+      font-family: var(--cl-font-mono);
+      font-size: 11px;
+      color: var(--cl-fg-primary);
+    }
+
+    .rag-mode-tabs {
+      display: inline-flex;
+      background: var(--cl-bg-subtle);
+      border-radius: var(--cl-r-pill);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .rag-mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--cl-fg-secondary);
+      font-family: var(--cl-font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: var(--cl-r-pill);
+      cursor: pointer;
+      transition: color 120ms ease, background 120ms ease;
+    }
+
+    .rag-mode-tab.is-active {
+      background: var(--cl-bg-surface);
+      color: var(--cl-fg-primary);
+      box-shadow: var(--cl-shadow-xs);
+    }
+
+    .rag-query-row {
+      padding: 14px 18px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cl-fg-secondary);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .rag-query-mention {
+      font-family: var(--cl-font-mono);
+      font-size: 11.5px;
+      color: var(--cl-blue);
+    }
+
+    .rag-prose {
+      padding: 12px 18px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--cl-fg-primary);
+      letter-spacing: -0.005em;
+    }
+
+    .rag-prose strong {
+      font-weight: 600;
+    }
+
+    /* Quiet inline superscript reference markers */
+    .cite-ref {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      margin: 0 1px;
+      vertical-align: super;
+      font-family: var(--cl-font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      border-radius: 4px;
+      border: 1px solid var(--cl-border-default);
+      background: var(--cl-bg-subtle);
+      color: var(--cl-fg-secondary);
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+
+    .cite-ref:hover {
+      border-color: var(--cl-blue);
+      color: var(--cl-blue);
+      transform: translateY(-1px);
+    }
+
+    .cite-ref.is-active {
+      background: var(--cl-blue);
+      border-color: var(--cl-blue);
+      color: #fff;
+    }
+
+    /* Hairline-separated footnote rail (zero nested cards) */
+    .rag-footnotes {
+      border-top: 1px solid var(--cl-border-subtle);
+      padding: 6px 18px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rag-footnote-item {
+      border-bottom: 1px solid var(--cl-border-subtle);
+    }
+
+    .rag-footnote-item:last-child {
+      border-bottom: 0;
+    }
+
+    .rag-footnote-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--cl-font-sans);
+      color: var(--cl-fg-primary);
+      transition: background 120ms ease;
+      border-radius: var(--cl-r-xs);
+    }
+
+    .rag-footnote-row:hover {
+      background: var(--cl-bg-hover);
+    }
+
+    .rag-footnote-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .rag-footnote-idx {
+      font-family: var(--cl-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--cl-fg-muted);
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .rag-footnote-item.is-open .rag-footnote-idx {
+      color: var(--cl-blue);
+    }
+
+    .rag-footnote-doc {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--cl-fg-primary);
+    }
+
+    .rag-footnote-loc {
+      font-family: var(--cl-font-mono);
+      font-size: 11px;
+      color: var(--cl-fg-muted);
+    }
+
+    .rag-footnote-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--cl-fg-muted);
+      flex-shrink: 0;
+    }
+
+    .rag-footnote-item.is-open .rag-footnote-action {
+      color: var(--cl-blue);
+    }
+
+    .rag-footnote-quote {
+      display: none;
+      margin: 0 0 10px 22px;
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid var(--cl-blue);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--cl-fg-secondary);
+    }
+
+    .rag-footnote-item.is-open .rag-footnote-quote {
+      display: block;
+    }
+
+    .rag-quote-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-family: var(--cl-font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--cl-blue);
+      cursor: pointer;
+    }
+
+    .rag-quote-link:hover {
+      text-decoration: underline;
+    }
+
+    .rag-raw-list {
+      padding: 14px 18px 16px;
+      font-family: var(--cl-font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--cl-fg-secondary);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <button class="ws-picker" title="Brenda Local Workspace">
+          <span class="cl-brand-mark">
+            <img src="desktop/src/assets/brenda-logo.png" alt="Brenda"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span style="display:none;font-weight:700;font-size:11px;color:#2563eb;">B</span>
+          </span>
+          <span class="truncate">Brenda</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="color:var(--cl-fg-muted);margin-left:auto">
+            <path d="m7 15 5 5 5-5" />
+            <path d="m7 9 5-5 5 5" />
+          </svg>
+        </button>
+        <button class="cl-icon-btn" id="collapseSidebarBtn" title="Collapse sidebar (⌘B)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M9 3v18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-cta-box">
+        <button class="cl-btn cl-btn-primary" id="newWorkbookBtn" style="width:100%;justify-content:space-between;">
+          <span style="display:flex;align-items:center;gap:6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span class="hide-collapsed">New workbook</span>
+          </span>
+          <span class="hide-collapsed" style="font-family:var(--cl-font-mono);font-size:10.5px;opacity:0.85;">⌘K</span>
+        </button>
+
+        <label class="search-bar hide-collapsed">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" id="navSearchInput" placeholder="Search workbooks..." />
+        </label>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarScroll"></div>
+
+      <div class="sidebar-foot hide-collapsed">
+        <div class="usage-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;">
+            <span style="font-weight:600;">Local Compute</span>
+            <span class="cl-pill cl-pill-mint" style="height:18px;font-size:10px;">$0 / token</span>
+          </div>
+          <div class="usage-track">
+            <div class="usage-fill"></div>
+          </div>
+          <div style="font-size:11px;color:var(--cl-fg-muted);">llama-server · SovereignDB</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="crumbs">
+          <span>Workbooks</span>
+          <span>/</span>
+          <strong id="crumbTitle">Vendor & Contract Enrichment</strong>
+        </div>
+
+        <div class="segmented" role="tablist">
+          <button class="is-active" data-view="table">Enrichment Table</button>
+          <button data-view="hub">Command Hub</button>
+          <button data-view="kit">UI Library</button>
+          <button data-view="settings">Settings</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="cl-btn cl-btn-secondary" id="themeToggleBtn"
+            style="height:28px;padding:0 10px;font-size:12px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span id="themeText">Dark</span>
+          </button>
+          <button class="cl-btn cl-btn-primary" id="runEnrichmentBtn"
+            style="height:28px;padding:0 11px;font-size:12px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Run 6 Rows
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CLAY-STYLE ENRICHMENT TABLE -->
+      <section class="view is-active" id="view-table">
+        <div class="workbook-wrap">
+          <div class="table-toolbar">
+            <div class="toolbar-group">
+              <button class="cl-btn cl-btn-secondary" id="addColBtn" style="height:27px;font-size:12px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Add enrichment
+              </button>
+              <button class="cl-btn cl-btn-ghost" style="height:27px;font-size:12px;">Filter</button>
+              <button class="cl-btn cl-btn-ghost" style="height:27px;font-size:12px;">Sort</button>
+            </div>
+            <div class="toolbar-group">
+              <span class="cl-pill cl-pill-periwinkle"><i class="ph ph-sparkle" aria-hidden="true"></i> Brain RAG</span>
+              <span class="cl-pill cl-pill-mint"><i class="ph ph-database" aria-hidden="true"></i> Ledger SQL</span>
+              <span class="cl-pill cl-pill-coral"><i class="ph ph-warning-circle" aria-hidden="true"></i> Human Gate</span>
+            </div>
+          </div>
+
+          <div class="grid-split">
+            <div class="grid-scroll">
+              <table class="clay-table" id="clayTable">
+                <thead>
+                  <tr>
+                    <th class="row-num">#</th>
+                    <th>Counterparty</th>
+                    <th>
+                      <span class="col-header-tag">
+                        <span class="cl-pill cl-pill-periwinkle" style="height:18px;padding:0 6px;font-size:10px;"><i class="ph ph-sparkle" aria-hidden="true"></i>
+                          Brain</span>
+                        Contract Clause
+                      </span>
+                    </th>
+                    <th>
+                      <span class="col-header-tag">
+                        <span class="cl-pill cl-pill-mint" style="height:18px;padding:0 6px;font-size:10px;"><i class="ph ph-database" aria-hidden="true"></i>
+                          Ledger</span>
+                        Annual Value
+                      </span>
+                    </th>
+                    <th>
+                      <span class="col-header-tag">
+                        <span class="cl-pill cl-pill-amber" style="height:18px;padding:0 6px;font-size:10px;"><i class="ph ph-lightning" aria-hidden="true"></i>
+                          DAG</span>
+                        Renewal Window
+                      </span>
+                    </th>
+                    <th>
+                      <span class="col-header-tag">
+                        <span class="cl-pill cl-pill-coral"
+                          style="height:18px;padding:0 6px;font-size:10px;">Gate</span>
+                        Approval Status
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="clayTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Right Row Waterfall Inspector -->
+            <aside class="inspector-drawer">
+              <div class="inspector-head">
+                <span id="inspectorTitle">Row 1 · Northwind Cloud</span>
+                <span class="cl-pill cl-pill-neutral"
+                  style="font-family:var(--cl-font-mono);font-size:10px;">SHA-256</span>
+              </div>
+              <div class="inspector-body" id="inspectorBody"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: COMMAND HUB -->
+      <section class="view" id="view-hub">
+        <div class="hub-wrap">
+          <div class="hub-inner">
+            <h1 class="hub-title">What should Brenda enrich or look through?</h1>
+            <p class="hub-sub">Query local Brain documents, build a Ledger enrichment table, or run a gated DAG.</p>
+
+            <div class="prompt-box">
+              <textarea class="prompt-area" id="hubInput" rows="2"
+                placeholder="Ask anything, or use @brain / @ledger / @draft / @dag / @web"></textarea>
+              <div class="prompt-bar">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button class="cl-btn cl-btn-ghost" style="height:26px;padding:0 8px;font-size:12px;">+ Attach PDF /
+                    CSV</button>
+                  <span class="cl-pill cl-pill-neutral">Auto Router</span>
+                </div>
+                <button class="cl-btn cl-btn-primary" id="hubSendBtn">Run Prompt</button>
+              </div>
+              <div class="prompt-sources">
+                <span style="font-size:11.5px;color:var(--cl-fg-muted);">Active local sources</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="cl-pill cl-pill-periwinkle"><i class="ph ph-sparkle" aria-hidden="true"></i> Brain</span>
+                  <span class="cl-pill cl-pill-mint"><i class="ph ph-database" aria-hidden="true"></i> Ledger</span>
+                  <span class="cl-pill cl-pill-amber"><i class="ph ph-lightning" aria-hidden="true"></i> DAG</span>
+                  <span class="cl-pill cl-pill-neutral"><i class="ph ph-file-text" aria-hidden="true"></i> Draft</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rag-sheet" id="ragPreviewCard">
+              <div class="rag-sheet-bar">
+                <span class="rag-sheet-kicker">
+                  <code>@brain</code>
+                  <span>·</span>
+                  <span>2 cited sources</span>
+                </span>
+                <div class="rag-mode-tabs" role="tablist" aria-label="RAG layout mode">
+                  <button class="rag-mode-tab is-active" data-rag-mode="after" type="button">After</button>
+                  <button class="rag-mode-tab" data-rag-mode="before" type="button">Before</button>
+                </div>
+              </div>
+
+              <div class="rag-query-row">
+                <span class="rag-query-mention">@brain</span>
+                <span>how should we swap shift?</span>
+              </div>
+
+              <div id="ragPreviewAfter">
+                <div class="rag-prose">
+                  Request shift swaps in the scheduling app at least <strong>48 hours</strong> before the shift<button class="cite-ref is-active" type="button" data-cite-idx="0" aria-label="Citation 1">1</button><button class="cite-ref" type="button" data-cite-idx="1" aria-label="Citation 2">2</button>, and have them approved by the site manager. Swaps requested with less notice are only approved in emergencies<button class="cite-ref is-active" type="button" data-cite-idx="0" aria-label="Citation 1">1</button>.
+                </div>
+
+                <div class="rag-footnotes">
+                  <div class="rag-footnote-item is-open" data-footnote-idx="0">
+                    <button class="rag-footnote-row" type="button" data-cite-idx="0" aria-expanded="true">
+                      <span class="rag-footnote-left">
+                        <span class="rag-footnote-idx">1</span>
+                        <span class="rag-footnote-doc">harbor_pine_handbook_v3_2.pdf</span>
+                        <span class="rag-footnote-loc">p.2 · 5.2 Shift swaps</span>
+                      </span>
+                      <span class="rag-footnote-action">Excerpt <i class="ph ph-caret-up" aria-hidden="true"></i></span>
+                    </button>
+                    <div class="rag-footnote-quote">
+                      <div>Swaps must be requested in the scheduling app at least 48 hours before the shift and approved by the site manager. Swaps requested with less notice are only approved in emergencies.</div>
+                      <button class="rag-quote-link" type="button" data-open-doc="harbor_pine_handbook_v3_2.pdf · Page 2">Open PDF at p.2 →</button>
+                    </div>
+                  </div>
+
+                  <div class="rag-footnote-item" data-footnote-idx="1">
+                    <button class="rag-footnote-row" type="button" data-cite-idx="1" aria-expanded="false">
+                      <span class="rag-footnote-left">
+                        <span class="rag-footnote-idx">2</span>
+                        <span class="rag-footnote-doc">harbor_pine_handbook_v3_2.docx</span>
+                        <span class="rag-footnote-loc">10. Change Log</span>
+                      </span>
+                      <span class="rag-footnote-action">Excerpt <i class="ph ph-caret-down" aria-hidden="true"></i></span>
+                    </button>
+                    <div class="rag-footnote-quote">
+                      <div>Shift swap notice reduced from 72 hours to 48 hours. Uniform allowance increased from £45 to £60 per year.</div>
+                      <button class="rag-quote-link" type="button" data-open-doc="harbor_pine_handbook_v3_2.docx · 10. Change Log">Open DOCX →</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rag-raw-list" id="ragPreviewBefore" style="display:none;">• harbor_pine_handbook_v3_2.pdf (RRF 0.03101): [Document: harbor_pine_handbook_v3_2.pdf | Section: Page 2 — 5.2 Shift swaps | Page: 2]
+5.6 Staff discount
+Staff get 30% off drinks and 25% off retail bags of beans.
+The discount does not apply to gift cards or to item
+
+• harbor_pine_handbook_v3_2.pdf (RRF 0.01639): [Document: harbor_pine_handbook_v3_2.pdf | Section: Page 3 — Location Assembly point First aider | Page: 3]
+Location Assembly point First aider
+Roastery Gate at Tanner's Yard Marta Kowalczyk
+The 24-hour operations emerge
+
+• harbor_pine_handbook_v3_2.docx (RRF 0.0308): [Document: harbor_pine_handbook_v3_2.docx | Section: 10. Change Log > Version 3.2 (1 March 2026) | Page: 1]
+Shift swap notice reduced from 72 hours to 48 hours.</div>
+            </div>
+
+            <div class="templates-grid">
+              <button class="cl-card cl-card-interactive" style="text-align:left;" data-open-table="true">
+                <span class="cl-pill cl-pill-periwinkle" style="margin-bottom:8px;"><i class="ph ph-sparkle" aria-hidden="true"></i> Brain → Ledger</span>
+                <div style="font-weight:600;font-size:13px;margin-bottom:2px;">Contract Audit Grid</div>
+                <div style="font-size:12px;color:var(--cl-fg-secondary);">Extract renewal dates & clauses from local
+                  PDFs.</div>
+              </button>
+              <button class="cl-card cl-card-interactive" style="text-align:left;" data-open-table="true">
+                <span class="cl-pill cl-pill-mint" style="margin-bottom:8px;"><i class="ph ph-database" aria-hidden="true"></i> SQLite View</span>
+                <div style="font-weight:600;font-size:13px;margin-bottom:2px;">Vendor Spend Rollup</div>
+                <div style="font-size:12px;color:var(--cl-fg-secondary);">Reconcile invoices against read-only v_*
+                  views.</div>
+              </button>
+              <button class="cl-card cl-card-interactive" style="text-align:left;" data-open-table="true">
+                <span class="cl-pill cl-pill-coral" style="margin-bottom:8px;"><i class="ph ph-warning-circle" aria-hidden="true"></i> Human Gate</span>
+                <div style="font-weight:600;font-size:13px;margin-bottom:2px;">Approval Queue</div>
+                <div style="font-size:12px;color:var(--cl-fg-secondary);">Review pending write-origin mutations.</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: UI LIBRARY SHOWCASE -->
+      <section class="view" id="view-kit">
+        <div class="kit-scroll">
+          <div class="kit-inner">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <h2 style="font-size:18px;font-weight:600;letter-spacing:-0.015em;">Brenda Clay UI Library</h2>
+                <p style="font-size:12.5px;color:var(--cl-fg-secondary);">High-clarity alabaster surfaces, cobalt
+                  actions, and pastel enrichment pills.</p>
+              </div>
+              <button class="cl-btn cl-btn-secondary" id="kitThemeBtn">Switch Light / Dark</button>
+            </div>
+
+            <div class="kit-grid">
+              <div class="cl-card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="font-size:12px;font-weight:600;color:var(--cl-fg-secondary);">Buttons</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button class="cl-btn cl-btn-primary">Run Enrichment</button>
+                  <button class="cl-btn cl-btn-secondary">Add Column</button>
+                  <button class="cl-btn cl-btn-soft">Soft Cobalt</button>
+                  <button class="cl-btn cl-btn-ghost">Ghost</button>
+                </div>
+              </div>
+
+              <div class="cl-card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="font-size:12px;font-weight:600;color:var(--cl-fg-secondary);">Enrichment Pills & Keycaps
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+                  <span class="cl-pill cl-pill-periwinkle"><i class="ph ph-sparkle" aria-hidden="true"></i> Brain RAG</span>
+                  <span class="cl-pill cl-pill-mint"><i class="ph ph-database" aria-hidden="true"></i> Verified SQL</span>
+                  <span class="cl-pill cl-pill-amber"><i class="ph ph-lightning" aria-hidden="true"></i> DAG Running</span>
+                  <span class="cl-pill cl-pill-coral"><i class="ph ph-warning-circle" aria-hidden="true"></i> Gate Pending</span>
+                  <span class="cl-kbd">⌘K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SYSTEM SETTINGS -->
+      <section class="view" id="view-settings">
+        <aside class="settings-sidebar">
+          <div class="settings-sidebar-head">
+            <i class="ph ph-gear-six" aria-hidden="true"></i>
+            <span>Settings</span>
+          </div>
+          <label class="search-bar">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" id="settingsSearchInput" placeholder="Search settings…" />
+          </label>
+          <div class="settings-nav" role="tablist" aria-label="Settings sections">
+            <button type="button" class="settings-nav-item" data-section="neural" aria-selected="true">
+              <i class="ph ph-brain" aria-hidden="true"></i> Neural &amp; Models
+            </button>
+            <button type="button" class="settings-nav-item" data-section="compute" aria-selected="false">
+              <i class="ph ph-lightning" aria-hidden="true"></i> Compute &amp; Vitals
+            </button>
+            <button type="button" class="settings-nav-item" data-section="privacy" aria-selected="false">
+              <i class="ph ph-shield-check" aria-hidden="true"></i> Privacy &amp; Defense
+            </button>
+            <button type="button" class="settings-nav-item" data-section="storage" aria-selected="false">
+              <i class="ph ph-hard-drives" aria-hidden="true"></i> Storage &amp; Cache
+            </button>
+            <button type="button" class="settings-nav-item" data-section="developer" aria-selected="false">
+              <i class="ph ph-plugs-connected" aria-hidden="true"></i> Developer &amp; Ports
+            </button>
+            <button type="button" class="settings-nav-item" data-section="appearance" aria-selected="false">
+              <i class="ph ph-palette" aria-hidden="true"></i> Appearance &amp; UI
+            </button>
+            <button type="button" class="settings-nav-item" data-section="about" aria-selected="false">
+              <i class="ph ph-info" aria-hidden="true"></i> System About
+            </button>
+          </div>
+        </aside>
+        <div class="settings-content" id="settingsContentRoot"></div>
+      </section>
+
+      <!-- VIEW 5: BRENDA API KEYS -->
+      <section class="view" id="view-api-keys" style="padding:28px 32px;overflow-y:auto;">
+        <div style="width:100%;max-width:860px;margin:0 auto;">
+          <div class="settings-head" style="margin-bottom:16px;">
+            <div>
+              <div class="settings-section-title">Brenda API Keys</div>
+              <div class="settings-section-desc">Generate <code>brenda_</code> keys for external API access via <code>X-API-Key</code>.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;">
+            <input id="brendaKeyNameInput" type="text" class="cl-input" placeholder="Key name (e.g. 'n8n workflow')" style="flex:1;min-width:0;" />
+            <button type="button" class="cl-btn cl-btn-primary" id="brendaKeyGenBtn" style="width:auto;flex-shrink:0;white-space:nowrap;">Generate Key</button>
+          </div>
+          <div id="brendaNewKeyBanner" style="display:none;margin-bottom:16px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,119,89,0.5);background:rgba(255,119,89,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
+              <strong style="font-size:12px;color:#ff7759;">Save this key now — it is only shown once</strong>
+              <button type="button" class="cl-btn cl-btn-secondary" id="brendaNewKeyDismiss" style="width:auto;flex-shrink:0;padding:3px 10px;font-size:11px;">Dismiss</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <code id="brendaNewKeyValue" style="flex:1;min-width:0;padding:6px 10px;background:rgba(0,0,0,0.2);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;white-space:nowrap;overflow-x:auto;"></code>
+              <button type="button" class="cl-btn cl-btn-secondary" id="brendaNewKeyCopy" style="width:auto;flex-shrink:0;white-space:nowrap;">Copy</button>
+            </div>
+          </div>
+          <div id="brendaApiKeysList" class="settings-list"></div>
+          <pre id="brendaApiUsageSnippet" style="margin-top:16px;padding:12px 14px;border-radius:8px;background:rgba(0,0,0,0.06);font-family:'JetBrains Mono',monospace;font-size:11.5px;overflow-x:auto;"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const WORKBOOKS = [
+        { id: 'w1', name: 'Vendor & Contract Enrichment', active: true },
+        { id: 'w2', name: 'Q4 Renewal Pipeline', active: false },
+        { id: 'w3', name: 'Brain Indexed Research', active: false },
+        { id: 'w4', name: 'Tauri Release Checklist', active: false },
+      ];
+
+      let ROWS = [
+        { id: 1, company: 'Northwind Cloud', clause: 'Auto-renews 30d prior · Net 30', value: '$48,000', window: '14 days', status: 'Needs Approval', pill: 'cl-pill-coral' },
+        { id: 2, company: 'Harbor Systems', clause: 'Fixed 24m term · No uplift cap', value: '$32,500', window: '42 days', status: 'Verified', pill: 'cl-pill-mint' },
+        { id: 3, company: 'Kestrel Analytics', clause: 'Data residency EU-West addendum', value: '$19,200', window: '68 days', status: 'Enriched', pill: 'cl-pill-periwinkle' },
+        { id: 4, company: 'Solstice Logistics', clause: 'MSA v4.2 · 60d termination notice', value: '$64,000', window: '19 days', status: 'Needs Approval', pill: 'cl-pill-coral' },
+        { id: 5, company: 'Vespera AI Labs', clause: 'Annual true-up capped at 5%', value: '$27,800', window: '91 days', status: 'Verified', pill: 'cl-pill-mint' },
+        { id: 6, company: 'Meridian Freight', clause: 'Pending PDF OCR chunking', value: '$15,000', window: 'Queued', status: 'Running DAG', pill: 'cl-pill-amber' },
+      ];
+
+      let selectedRowId = 1;
+
+      function renderSidebar(q = '') {
+        const filtered = WORKBOOKS.filter(w => !q || w.name.toLowerCase().includes(q.toLowerCase()));
+        document.getElementById('sidebarScroll').innerHTML = `
+          <div>
+            <div class="nav-label hide-collapsed"><span>Workbooks</span><span>+</span></div>
+            ${filtered.map(w => `
+              <button class="nav-item ${w.active ? 'is-active' : ''}" data-wb="${w.name}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                <span class="truncate hide-collapsed">${w.name}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div>
+            <div class="nav-label hide-collapsed"><span>Sovereign Modules</span></div>
+            <button class="nav-item" data-jump="table">
+              <span class="cl-pill cl-pill-periwinkle" style="width:16px;height:16px;padding:0;justify-content:center;font-size:9px;">B</span>
+              <span class="truncate hide-collapsed">Brain (Chroma + FTS5)</span>
+            </button>
+            <button class="nav-item" data-jump="table">
+              <span class="cl-pill cl-pill-mint" style="width:16px;height:16px;padding:0;justify-content:center;font-size:9px;">L</span>
+              <span class="truncate hide-collapsed">Ledger (SQLite)</span>
+            </button>
+            <button class="nav-item" data-jump="table">
+              <span class="cl-pill cl-pill-amber" style="width:16px;height:16px;padding:0;justify-content:center;font-size:9px;">D</span>
+              <span class="truncate hide-collapsed">DAG Engine</span>
+            </button>
+            <button class="nav-item" data-jump="api-keys">
+              <span class="cl-pill cl-pill-neutral" style="width:16px;height:16px;padding:0;justify-content:center;font-size:10px;"><i class="ph ph-key" aria-hidden="true"></i></span>
+              <span class="truncate hide-collapsed">API Keys</span>
+            </button>
+            <button class="nav-item" data-jump="settings">
+              <span class="cl-pill cl-pill-neutral" style="width:16px;height:16px;padding:0;justify-content:center;font-size:10px;"><i class="ph ph-gear-six" aria-hidden="true"></i></span>
+              <span class="truncate hide-collapsed">System Settings</span>
+            </button>
+          </div>
+        `;
+        document.querySelectorAll('[data-wb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('crumbTitle').textContent = btn.dataset.wb;
+            switchView('table');
+          });
+        });
+        document.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.jump));
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('clayTableBody');
+        tbody.innerHTML = ROWS.map(r => `
+          <tr class="${r.id === selectedRowId ? 'is-selected' : ''}" data-row-id="${r.id}">
+            <td class="row-num">${r.id}</td>
+            <td style="font-weight:500;">${r.company}</td>
+            <td style="color:var(--cl-fg-secondary);">${r.clause}</td>
+            <td style="font-family:var(--cl-font-mono);font-size:12px;">${r.value}</td>
+            <td>${r.window}</td>
+            <td><span class="cl-pill ${r.pill}">${r.status}</span></td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('tr').forEach(tr => {
+          tr.addEventListener('click', () => {
+            selectedRowId = Number(tr.dataset.rowId);
+            renderTable();
+            renderInspector();
+          });
+        });
+      }
+
+      function renderInspector() {
+        const r = ROWS.find(x => x.id === selectedRowId) || ROWS[0];
+        document.getElementById('inspectorTitle').textContent = `Row ${r.id} · ${r.company}`;
+        document.getElementById('inspectorBody').innerHTML = `
+          <div class="waterfall-step">
+            <div class="waterfall-top">
+              <span>1. Brain Hybrid RAG</span>
+              <span class="cl-pill cl-pill-periwinkle">Matched</span>
+            </div>
+            <div style="font-size:12px;color:var(--cl-fg-secondary);">${r.clause}</div>
+          </div>
+
+          <div class="waterfall-step">
+            <div class="waterfall-top">
+              <span>2. Ledger SQL Lookup</span>
+              <span class="cl-pill cl-pill-mint">v_contracts</span>
+            </div>
+            <div style="font-size:12px;font-family:var(--cl-font-mono);">${r.value} ARR · Window: ${r.window}</div>
+          </div>
+
+          <div class="waterfall-step">
+            <div class="waterfall-top">
+              <span>3. Human Gate Kernel</span>
+              <span class="cl-pill ${r.pill}">${r.status}</span>
+            </div>
+            <div style="font-size:12px;color:var(--cl-fg-secondary);">Write-origin taint verified. Ready to commit update to SovereignDB.</div>
+            ${r.status === 'Needs Approval' ? `
+              <button class="cl-btn cl-btn-primary" id="approveRowBtn" style="margin-top:6px;width:100%;">Approve & Commit Row</button>
+            ` : ''}
+          </div>
+        `;
+
+        const approveBtn = document.getElementById('approveRowBtn');
+        if (approveBtn) {
+          approveBtn.addEventListener('click', () => {
+            r.status = 'Verified';
+            r.pill = 'cl-pill-mint';
+            renderTable();
+            renderInspector();
+          });
+        }
+      }
+
+      function switchView(view) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('is-active'));
+        document.getElementById(`view-${view}`).classList.add('is-active');
+        document.querySelectorAll('.segmented button').forEach(b => b.classList.toggle('is-active', b.dataset.view === view));
+        if (view === 'settings') {
+          document.getElementById('crumbTitle').textContent = 'System Settings';
+        } else if (view === 'api-keys') {
+          document.getElementById('crumbTitle').textContent = 'API Keys';
+          loadShellApiKeys();
+        }
+      }
+
+      document.querySelectorAll('.segmented button').forEach(b => {
+        b.addEventListener('click', () => switchView(b.dataset.view));
+      });
+
+      document.getElementById('collapseSidebarBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('is-collapsed');
+      });
+
+      document.getElementById('navSearchInput').addEventListener('input', e => renderSidebar(e.target.value));
+
+      function applyTheme(mode) {
+        const html = document.documentElement;
+        const resolved = mode === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode;
+        html.dataset.theme = resolved;
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = mode === 'system' ? 'light dark' : resolved;
+        document.getElementById('themeText').textContent = resolved === 'light' ? 'Dark' : 'Light';
+      }
+
+      function toggleTheme() {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        updateSetting('systemTheme', next);
+        const seg = document.getElementById('seg-systemTheme');
+        if (seg) seg.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.value === next));
+      }
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('kitThemeBtn').addEventListener('click', toggleTheme);
+
+      // ── FinchOS Settings Controller ──────────────────────────────
+      const SETTINGS_KEY = 'brenda-system-settings';
+      const SETTINGS_DEFAULTS = {
+        tier1Model: 'brenda-operator-1.5b-4bit',
+        tier2Model: 'gemma-2-9b-instruct-q4_k_m',
+        tier3Model: 'qwen2.5-coder-14b-instruct-q3_k_s',
+        tier4Model: 'nomic-embed-text-v1.5',
+        tier5Enabled: true,
+        tierSwapStrategy: 'dynamic',
+        computeBackend: 'auto',
+        contextWindow: 8192,
+        gpuLayers: 99,
+        cpuThreads: 6,
+        quantPrecision: 'Q4_K_M',
+        lowMemGuard: true,
+        airGapMode: false,
+        cloudFallback: false,
+        memoryPersistence: true,
+        dbEncryption: false,
+        modelCacheDir: '~/.cache/huggingface/hub',
+        autoPrune: false,
+        tier1Port: 8180,
+        tier2Port: 18021,
+        tier3Port: 8182,
+        bridgePort: 18090,
+        zombieKiller: true,
+        systemTheme: 'light',
+        vitalsInSidebar: true,
+        aestheticEffects: true,
+      };
+      const TIER_GB = { 1: 1.6, 2: 5.8, 3: 8.5, 4: 0.3 };
+      const TIER_COLORS = { 1: 'var(--t1)', 2: 'var(--t2)', 3: 'var(--t3)', 4: 'var(--t4)' };
+      const STRATEGY_SETS = {
+        'all-resident': [1, 2, 3, 4],
+        'dynamic': [1, 4],
+        'balanced': [1, 2, 4],
+      };
+
+      let settings = {};
+      let activeSettingsSection = 'neural';
+      let ledgerSegs = {};
+
+      function loadSettings() {
+        try {
+          const saved = localStorage.getItem(SETTINGS_KEY);
+          settings = saved ? { ...SETTINGS_DEFAULTS, ...JSON.parse(saved) } : { ...SETTINGS_DEFAULTS };
+          if (settings.tier1Model === 'finchos-operator-1.5b-4bit') {
+            settings.tier1Model = SETTINGS_DEFAULTS.tier1Model;
+          }
+        } catch {
+          settings = { ...SETTINGS_DEFAULTS };
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch { /* ignore storage errors */ }
+      }
+
+      function showSettingsToast(msg) {
+        let toast = document.getElementById('settingsToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'settingsToast';
+          toast.className = 'settings-toast';
+          document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<i class="ph ph-check-circle" aria-hidden="true"></i> ${msg}`;
+        toast.classList.add('is-visible');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+
+      function updateSetting(key, value, silent = false) {
+        settings[key] = value;
+        saveSettings();
+        if (key === 'systemTheme') applyTheme(value);
+        if (key === 'vitalsInSidebar') {
+          const foot = document.querySelector('.sidebar-foot');
+          if (foot) foot.style.display = value ? '' : 'none';
+        }
+        if (key === 'aestheticEffects') {
+          document.body.classList.toggle('reduced-effects', !value);
+        }
+        if (!silent) showSettingsToast('Setting updated');
+      }
+
+      function switchSettingsSection(id) {
+        activeSettingsSection = id;
+        document.querySelectorAll('.settings-nav-item').forEach(btn => {
+          btn.setAttribute('aria-selected', String(btn.dataset.section === id));
+        });
+        document.querySelectorAll('.settings-panel').forEach(panel => {
+          panel.classList.toggle('is-active', panel.id === `settings-panel-${id}`);
+        });
+      }
+
+      function drawNeuralLedger(strategy) {
+        const res = STRATEGY_SETS[strategy] || STRATEGY_SETS.dynamic;
+        const totalRam = 16;
+        const budget = Math.round(totalRam * 0.65 * 10) / 10;
+        const maxScale = totalRam + 1;
+        const fmt = n => (Math.round(n * 10) / 10).toFixed(1);
+
+        let used = 0;
+        [1, 4, 2, 3].forEach(t => {
+          const el = ledgerSegs[t];
+          if (!el) return;
+          const hib = !res.includes(t);
+          el.classList.toggle('hib', hib);
+          if (!hib) used += TIER_GB[t];
+        });
+
+        let x = 0;
+        [1, 4, 2, 3].filter(t => res.includes(t)).concat([2, 3].filter(t => !res.includes(t))).forEach(t => {
+          const el = ledgerSegs[t];
+          if (!el) return;
+          el.style.left = `${(x / maxScale) * 100}%`;
+          el.style.width = `${(TIER_GB[t] / maxScale) * 100}%`;
+          x += TIER_GB[t];
+        });
+
+        const usedEl = document.getElementById('neural-used');
+        if (usedEl) usedEl.innerHTML = `${fmt(used)}<small>GB loaded</small>`;
+        const capEl = document.getElementById('neural-cap');
+        if (capEl) {
+          const over = used > budget;
+          capEl.classList.toggle('bad', over);
+          capEl.innerHTML = over
+            ? `<b>Over budget by ${fmt(used - budget)} GB.</b> Low-memory guard will refuse to load some models.`
+            : `<b>${fmt(budget - used)} GB free</b> inside your safe budget. Hatched models sit on disk until needed.`;
+        }
+        [2, 3].forEach(t => {
+          const dot = document.getElementById(`tier-dot-${t}`);
+          const txt = document.getElementById(`tier-status-${t}`);
+          const hib = !res.includes(t);
+          if (dot) {
+            dot.classList.toggle('live', !hib);
+            dot.classList.toggle('idle', hib);
+          }
+          if (txt) txt.textContent = hib ? 'Loads on demand' : (strategy === 'all-resident' ? 'Always Resident' : 'Loaded');
+        });
+      }
+
+      function initNeuralLedger() {
+        const meter = document.getElementById('neural-meter');
+        const scale = document.getElementById('neural-scale');
+        if (!meter || !scale) return;
+        meter.innerHTML = '';
+        scale.innerHTML = '';
+        ledgerSegs = {};
+
+        const totalRam = 16;
+        const budget = Math.round(totalRam * 0.65 * 10) / 10;
+        const maxScale = totalRam + 1;
+
+        [1, 4, 2, 3].forEach(t => {
+          const d = document.createElement('div');
+          d.className = 'neural-seg';
+          d.style.setProperty('--c', TIER_COLORS[t]);
+          meter.appendChild(d);
+          ledgerSegs[t] = d;
+        });
+
+        const capLine = document.createElement('div');
+        capLine.className = 'cap-line';
+        capLine.style.left = `${(budget / maxScale) * 100}%`;
+        meter.appendChild(capLine);
+
+        [0, 4, 8, budget, totalRam].forEach(v => {
+          const s = document.createElement('span');
+          s.style.left = `${(v / maxScale) * 100}%`;
+          s.textContent = v === budget ? `${v} GB safe budget` : `${v}`;
+          if (v === totalRam) s.style.transform = 'translateX(-80%)';
+          scale.appendChild(s);
+        });
+
+        document.querySelectorAll('.tier-model-row[data-tier]').forEach(row => {
+          const t = row.dataset.tier;
+          const on = () => Object.keys(ledgerSegs).forEach(k => ledgerSegs[k].classList.toggle('dim', k !== t));
+          const off = () => Object.keys(ledgerSegs).forEach(k => ledgerSegs[k].classList.remove('dim'));
+          row.addEventListener('mouseenter', on);
+          row.addEventListener('mouseleave', off);
+        });
+
+        drawNeuralLedger(settings.tierSwapStrategy);
+      }
+
+      function initSegmented(id, key, onChange) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const btns = el.querySelectorAll('button');
+        btns.forEach(b => {
+          b.classList.toggle('is-active', b.dataset.value === settings[key]);
+          b.addEventListener('click', () => {
+            btns.forEach(x => x.classList.remove('is-active'));
+            b.classList.add('is-active');
+            updateSetting(key, b.dataset.value);
+            if (onChange) onChange(b.dataset.value);
+          });
+        });
+      }
+
+      function renderSettings() {
+        const root = document.getElementById('settingsContentRoot');
+        const cores = navigator.hardwareConcurrency || 8;
+        const toggleRow = (key, label, desc) => `
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <span class="settings-row-label">${label}</span>
+              <span class="settings-row-desc">${desc}</span>
+            </div>
+            <div class="settings-row-control">
+              <input type="checkbox" switch class="settings-switch" data-setting="${key}" ${settings[key] ? 'checked' : ''} aria-label="${label}">
+            </div>
+          </div>`;
+        const portRow = (key, label, desc) => `
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <span class="settings-row-label">${label}</span>
+              <span class="settings-row-desc">${desc}</span>
+            </div>
+            <div class="settings-row-control">
+              <input type="number" class="settings-number" data-port="${key}" value="${settings[key]}" min="1024" max="65535" aria-label="${label}">
+            </div>
+          </div>`;
+
+        root.innerHTML = `
+          <div id="settings-panel-neural" class="settings-panel is-active">
+            <div class="settings-head">
+              <div>
+                <div class="settings-section-title">Neural engine</div>
+                <div class="settings-section-desc">Choose the model behind each tier. Brenda sizes defaults to your hardware and keeps loaded models inside your safe memory budget.</div>
+              </div>
+              <button type="button" class="cl-btn cl-btn-primary" data-hf="tier2">Browse Hugging Face Hub</button>
+            </div>
+            <div class="neural-ledger">
+              <div class="neural-big" id="neural-used">1.9<small>GB loaded</small></div>
+              <div class="neural-cap" id="neural-cap"></div>
+              <div class="neural-hw">
+                <div><span>16 GB</span><small>Apple Silicon</small></div>
+                <div><span>${cores}</span><small>CPU cores</small></div>
+                <div><span>Metal (MPS)</span><small>Compute backend</small></div>
+              </div>
+            </div>
+            <div class="neural-meter" id="neural-meter" role="img" aria-label="Memory used by each model tier"></div>
+            <div class="neural-scale" id="neural-scale"></div>
+
+            <div class="tier-list">
+              <div class="tier-model-row" style="--c:var(--t1)" data-tier="1">
+                <div class="tier-model-info">
+                  <span class="tier-model-name">Tier 1 — Router and operator</span>
+                  <span class="tier-model-desc">Intent routing, JSON output and tool dispatch. About 1.6 GB RAM.</span>
+                  <div class="tier-model-meta"><span class="tier-status-dot live"></span><span>Always Resident</span></div>
+                </div>
+                <div class="tier-model-actions">
+                  <select class="settings-select" data-setting="tier1Model" aria-label="Tier 1 model">
+                    <option value="brenda-operator-1.5b-4bit">brenda-operator-1.5b-4bit (Default)</option>
+                    <option value="qwen2.5-1.5b-instruct-q8_0">Qwen2.5-1.5B-Instruct-Q8_0</option>
+                    <option value="phi-3.5-mini-instruct-q4_k_m">Phi-3.5-mini-instruct-Q4_K_M</option>
+                    <option value="llama-3.2-1b-instruct-q8_0">Llama-3.2-1B-Instruct-Q8_0</option>
+                  </select>
+                  <button type="button" class="cl-btn cl-btn-secondary" data-hf="tier1"><i class="ph ph-magnifying-glass"></i>HF</button>
+                </div>
+              </div>
+
+              <div class="tier-model-row" style="--c:var(--t2)" data-tier="2">
+                <div class="tier-model-info">
+                  <span class="tier-model-name">Tier 2 — Reasoner and specialist</span>
+                  <span class="tier-model-desc">Multi-step planning and deep logic. About 5.8 GB RAM.</span>
+                  <div class="tier-model-meta"><span class="tier-status-dot idle" id="tier-dot-2"></span><span id="tier-status-2">Loads on demand</span></div>
+                </div>
+                <div class="tier-model-actions">
+                  <select class="settings-select" data-setting="tier2Model" aria-label="Tier 2 model">
+                    <option value="gemma-2-9b-instruct-q4_k_m">Gemma-2-9B-Instruct-Q4_K_M</option>
+                    <option value="qwen2.5-7b-instruct-q4_k_m">Qwen2.5-7B-Instruct-Q4_K_M</option>
+                    <option value="llama-3.1-8b-instruct-q4_k_m">Llama-3.1-8B-Instruct-Q4_K_M</option>
+                    <option value="deepseek-r1-distill-qwen-8b-q4_k_m">DeepSeek-R1-Distill-Qwen-8B-Q4_K_M</option>
+                  </select>
+                  <button type="button" class="cl-btn cl-btn-secondary" data-hf="tier2"><i class="ph ph-magnifying-glass"></i>HF</button>
+                </div>
+              </div>
+
+              <div class="tier-model-row" style="--c:var(--t3)" data-tier="3">
+                <div class="tier-model-info">
+                  <span class="tier-model-name">Tier 3 — Coder and heavy lifter</span>
+                  <span class="tier-model-desc">Code generation and document transforms. About 8.5 GB RAM.</span>
+                  <div class="tier-model-meta"><span class="tier-status-dot idle" id="tier-dot-3"></span><span id="tier-status-3">Loads on demand</span></div>
+                </div>
+                <div class="tier-model-actions">
+                  <select class="settings-select" data-setting="tier3Model" aria-label="Tier 3 model">
+                    <option value="qwen2.5-coder-14b-instruct-q3_k_s">Qwen2.5-Coder-14B-Instruct-Q3_K_S</option>
+                    <option value="qwen2.5-coder-7b-instruct-q4_k_m">Qwen2.5-Coder-7B-Instruct-Q4_K_M</option>
+                    <option value="deepseek-coder-v2-lite-instruct-q4_k_m">DeepSeek-Coder-V2-Lite-Q4_K_M</option>
+                    <option value="codellama-13b-instruct-q4_k_m">CodeLlama-13B-Instruct-Q4_K_M</option>
+                  </select>
+                  <button type="button" class="cl-btn cl-btn-secondary" data-hf="tier3"><i class="ph ph-magnifying-glass"></i>HF</button>
+                </div>
+              </div>
+
+              <div class="tier-model-row" style="--c:var(--t4)" data-tier="4">
+                <div class="tier-model-info">
+                  <span class="tier-model-name">Tier 4 — Memory embeddings (Brain)</span>
+                  <span class="tier-model-desc">Vector search over your ChromaDB memory. About 0.3 GB RAM.</span>
+                  <div class="tier-model-meta"><span class="tier-status-dot live"></span><span>Always Resident</span></div>
+                </div>
+                <div class="tier-model-actions">
+                  <select class="settings-select" data-setting="tier4Model" aria-label="Tier 4 model">
+                    <option value="nomic-embed-text-v1.5">nomic-embed-text-v1.5 (Default)</option>
+                    <option value="bge-small-en-v1.5">BGE-small-en-v1.5</option>
+                    <option value="all-minilm-l6-v2">all-MiniLM-L6-v2</option>
+                  </select>
+                  <button type="button" class="cl-btn cl-btn-secondary" data-hf="tier4"><i class="ph ph-magnifying-glass"></i>HF</button>
+                </div>
+              </div>
+
+              <div class="tier-model-row" style="--c:var(--t5)">
+                <div class="tier-model-info">
+                  <span class="tier-model-name">Tier 5 — Vision and speech</span>
+                  <span class="tier-model-desc">Reads images with Surya OCR and transcribes audio with Moonshine or Parakeet.</span>
+                </div>
+                <div class="tier-model-actions">
+                  <input type="checkbox" switch class="settings-switch" data-setting="tier5Enabled" ${settings.tier5Enabled ? 'checked' : ''} aria-label="Tier 5 vision and speech">
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-row" style="border-bottom:none;">
+              <div class="settings-row-info">
+                <span class="settings-row-label">How models share memory</span>
+                <span class="settings-row-desc">Dynamic Swap keeps only the router loaded and moves heavier models to disk when idle.</span>
+              </div>
+              <div class="settings-row-control">
+                <div class="segmented" id="seg-tierSwap">
+                  <button type="button" data-value="all-resident">All Resident (32GB+)</button>
+                  <button type="button" data-value="dynamic">Dynamic Swap</button>
+                  <button type="button" data-value="balanced">Balanced</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-actions-bar">
+              <div class="settings-actions-status"><i class="ph ph-cpu"></i><span>Tier models dynamically assign to allocated system RAM</span></div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="cl-btn cl-btn-secondary" id="resetNeuralBtn">Reset Defaults</button>
+                <button type="button" class="cl-btn cl-btn-primary" id="saveNeuralBtn">Save Model Tiers</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings-panel-compute" class="settings-panel">
+            <div class="settings-head">
+              <div>
+                <div class="settings-section-title">Compute &amp; Vitals</div>
+                <div class="settings-section-desc">Tune hardware acceleration, memory ceilings and inference settings for this machine.</div>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Compute backend</span>
+                  <span class="settings-row-desc">The engine that runs model inference.</span>
+                </div>
+                <div class="settings-row-control">
+                  <div class="segmented" id="seg-computeBackend">
+                    <button type="button" data-value="auto">Auto</button>
+                    <button type="button" data-value="metal">Metal</button>
+                    <button type="button" data-value="cuda">CUDA</button>
+                    <button type="button" data-value="vulkan">Vulkan</button>
+                    <button type="button" data-value="cpu">CPU</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Context window (KV Cache)</span>
+                  <span class="settings-row-desc">Maximum tokens per model. Larger windows use more RAM.</span>
+                </div>
+                <div class="settings-row-control settings-slider-wrap">
+                  <input type="range" min="2048" max="32768" step="1024" value="${settings.contextWindow}" data-range="contextWindow" aria-label="Context window">
+                  <span class="settings-slider-val" id="val-contextWindow">${Number(settings.contextWindow).toLocaleString()}</span>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">GPU layer offload</span>
+                  <span class="settings-row-desc">Transformer layers pushed to GPU/Metal VRAM. 99 offloads everything.</span>
+                </div>
+                <div class="settings-row-control settings-slider-wrap">
+                  <input type="range" min="0" max="99" step="1" value="${settings.gpuLayers}" data-range="gpuLayers" aria-label="GPU layers">
+                  <span class="settings-slider-val" id="val-gpuLayers">${settings.gpuLayers}</span>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">CPU threads</span>
+                  <span class="settings-row-desc">Threads for CPU inference. Recommended: physical cores minus 2.</span>
+                </div>
+                <div class="settings-row-control">
+                  <input type="number" class="settings-number" min="1" max="128" value="${settings.cpuThreads}" data-num="cpuThreads" aria-label="CPU threads">
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Quantization target</span>
+                  <span class="settings-row-desc">Preferred precision for downloaded models.</span>
+                </div>
+                <div class="settings-row-control">
+                  <select class="settings-select" data-setting="quantPrecision" aria-label="Quantization target">
+                    <option value="Q4_K_M">Q4_K_M (Recommended)</option>
+                    <option value="Q5_K_M">Q5_K_M (Higher Quality)</option>
+                    <option value="Q8_0">Q8_0 (Near-Lossless)</option>
+                    <option value="FP16">FP16 (Full Precision)</option>
+                  </select>
+                </div>
+              </div>
+              ${toggleRow('lowMemGuard', 'Low-memory guard', 'Blocks any model that would use more than 85% of available RAM.')}
+            </div>
+          </div>
+
+          <div id="settings-panel-privacy" class="settings-panel">
+            <div class="settings-head">
+              <div>
+                <div class="settings-section-title">Privacy &amp; Defense</div>
+                <div class="settings-section-desc">Decide what Brenda can reach, keep and send. Everything stays on this machine unless you change it.</div>
+              </div>
+            </div>
+            <div class="settings-list">
+              ${toggleRow('airGapMode', 'Strict air-gapped mode', 'Disables all outbound telemetry, external API fallbacks, and web crawlers. 100% on-device.')}
+              ${toggleRow('cloudFallback', 'Cloud fallback for heavy reasoning', 'Allows optional fallback to Claude or Gemini when local hardware is saturated.')}
+              ${toggleRow('memoryPersistence', 'Local memory persistence (ChromaDB)', 'Persist chat memories and document embeddings across system reboots.')}
+              ${toggleRow('dbEncryption', 'Database encryption at rest', 'Encrypts SovereignDB and memory embeddings using OS keychain and AES-256.')}
+            </div>
+          </div>
+
+          <div id="settings-panel-storage" class="settings-panel">
+            <div class="settings-head">
+              <div>
+                <div class="settings-section-title">Storage &amp; Cache</div>
+                <div class="settings-section-desc">Choose where models live and how local caches are cleaned up.</div>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Model cache folder</span>
+                  <span class="settings-row-desc">Where .gguf and .safetensors files from Hugging Face are saved.</span>
+                </div>
+                <div class="settings-row-control">
+                  <input type="text" class="cl-input" style="width:220px;" value="${settings.modelCacheDir}" data-setting="modelCacheDir" aria-label="Model cache folder">
+                  <button type="button" class="cl-btn cl-btn-secondary" id="browseCacheBtn" title="Choose folder"><i class="ph ph-folder-open"></i></button>
+                </div>
+              </div>
+              ${toggleRow('autoPrune', 'Remove unused models automatically', 'Delete unselected models when free disk space drops below 15 GB.')}
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Purge cache</span>
+                  <span class="settings-row-desc">Clear orphaned checkpoints, test logs and temporary evaluation runs.</span>
+                </div>
+                <div class="settings-row-control">
+                  <button type="button" class="cl-btn settings-btn-danger" id="purgeCacheBtn"><i class="ph ph-trash"></i>Purge Cache</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings-panel-developer" class="settings-panel">
+            <div class="settings-head">
+              <div>
+                <div class="settings-section-title">Developer &amp; Ports</div>
+                <div class="settings-section-desc">Local servers and port bridges used by the Sovereign runtime.</div>
+              </div>
+            </div>
+            <div class="settings-list">
+              ${portRow('tier1Port', 'Tier 1 router port', 'Listening port for the Router/Operator (llama-server).')}
+              ${portRow('tier2Port', 'Tier 2 reasoner port', 'Listening port for the Reasoner (llama-server).')}
+              ${portRow('tier3Port', 'Tier 3 coder port', 'Listening port for the Coder model.')}
+              ${portRow('bridgePort', 'Core FastAPI bridge port', 'Primary backend bridge port for all API routing.')}
+              ${toggleRow('zombieKiller', 'Zombie process auto-killer', 'Automatically scans and terminates rogue background instances on startup.')}
+            </div>
+            <div class="settings-actions-bar">
+              <div class="settings-actions-status"><i class="ph ph-plugs-connected"></i><span>Configures llama-server daemon ports &amp; FastAPI gateway bridge</span></div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="cl-btn cl-btn-secondary" id="resetPortsBtn">Reset Ports</button>
+                <button type="button" class="cl-btn cl-btn-primary" id="savePortsBtn">Save Port Bridges</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings-panel-appearance" class="settings-panel">
+            <div class="settings-head">
+              <div>
+                <div class="settings-section-title">Appearance &amp; UI</div>
+                <div class="settings-section-desc">Set the theme and decide what shows in the sidebar.</div>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Theme</span>
+                  <span class="settings-row-desc">Follows system preference or locks Light / Dark mode.</span>
+                </div>
+                <div class="settings-row-control">
+                  <div class="segmented" id="seg-systemTheme">
+                    <button type="button" data-value="system">System</button>
+                    <button type="button" data-value="light">Light</button>
+                    <button type="button" data-value="dark">Dark</button>
+                  </div>
+                </div>
+              </div>
+              ${toggleRow('vitalsInSidebar', 'Local Compute card in sidebar', 'Show the llama-server & SovereignDB status card in the left sidebar.')}
+              ${toggleRow('aestheticEffects', 'Motion & transitions', 'Smooth UI transitions and micro-animations across panels.')}
+            </div>
+          </div>
+
+          <div id="settings-panel-about" class="settings-panel">
+            <div class="settings-about-hero">
+              <span class="cl-brand-mark" style="width:40px;height:40px;border-radius:10px;">
+                <img src="desktop/src/assets/brenda-logo.png" alt="Brenda" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                <span style="display:none;font-weight:700;font-size:15px;color:#2563eb;">B</span>
+              </span>
+              <div>
+                <div style="font-size:16px;font-weight:600;">Brenda</div>
+                <div style="font-size:12px;color:var(--cl-fg-secondary);">Version 0.1.0 · Tauri 2.0 + FastAPI + llama.cpp</div>
+              </div>
+            </div>
+            <div class="settings-list">
+              <div class="settings-row"><span class="settings-row-label">Product</span><span class="settings-row-desc">Brenda</span></div>
+              <div class="settings-row"><span class="settings-row-label">Runtime</span><span class="settings-row-desc">Tauri 2.0 and Python FastAPI</span></div>
+              <div class="settings-row"><span class="settings-row-label">Neural backend</span><span class="settings-row-desc">llama.cpp (llama-server)</span></div>
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Reset all settings</span>
+                  <span class="settings-row-desc">Erase every custom setting and restore factory defaults.</span>
+                </div>
+                <div class="settings-row-control">
+                  <button type="button" class="cl-btn settings-btn-danger" id="resetAllSettingsBtn">Reset All</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Sync select values
+        root.querySelectorAll('select[data-setting]').forEach(sel => {
+          sel.value = settings[sel.dataset.setting];
+          sel.addEventListener('change', () => updateSetting(sel.dataset.setting, sel.value));
+        });
+        root.querySelectorAll('input[type="checkbox"][data-setting]').forEach(chk => {
+          chk.addEventListener('change', () => updateSetting(chk.dataset.setting, chk.checked));
+        });
+        root.querySelectorAll('input[type="text"][data-setting]').forEach(inp => {
+          inp.addEventListener('change', () => updateSetting(inp.dataset.setting, inp.value));
+        });
+        root.querySelectorAll('input[data-range]').forEach(rng => {
+          rng.addEventListener('input', () => {
+            const key = rng.dataset.range;
+            const v = parseInt(rng.value, 10);
+            const label = document.getElementById(`val-${key}`);
+            if (label) label.textContent = key === 'contextWindow' ? v.toLocaleString() : String(v);
+            updateSetting(key, v, true);
+          });
+        });
+        root.querySelectorAll('input[data-num]').forEach(num => {
+          num.addEventListener('change', () => updateSetting(num.dataset.num, parseInt(num.value, 10) || SETTINGS_DEFAULTS[num.dataset.num]));
+        });
+        root.querySelectorAll('[data-hf]').forEach(btn => {
+          btn.addEventListener('click', () => showSettingsToast(`Hugging Face Hub (${btn.dataset.hf.toUpperCase()}) requires local backend`));
+        });
+
+        initSegmented('seg-tierSwap', 'tierSwapStrategy', drawNeuralLedger);
+        initSegmented('seg-computeBackend', 'computeBackend');
+        initSegmented('seg-systemTheme', 'systemTheme');
+        initNeuralLedger();
+
+        document.getElementById('saveNeuralBtn')?.addEventListener('click', () => {
+          saveSettings();
+          showSettingsToast('Model tiers saved');
+        });
+        document.getElementById('resetNeuralBtn')?.addEventListener('click', () => {
+          ['tier1Model', 'tier2Model', 'tier3Model', 'tier4Model', 'tier5Enabled', 'tierSwapStrategy'].forEach(k => {
+            settings[k] = SETTINGS_DEFAULTS[k];
+          });
+          saveSettings();
+          renderSettings();
+          switchSettingsSection('neural');
+          showSettingsToast('Model tiers reset to defaults');
+        });
+        document.getElementById('savePortsBtn')?.addEventListener('click', () => {
+          root.querySelectorAll('input[data-port]').forEach(inp => {
+            settings[inp.dataset.port] = parseInt(inp.value, 10) || SETTINGS_DEFAULTS[inp.dataset.port];
+          });
+          saveSettings();
+          showSettingsToast('Port bridges saved');
+        });
+        document.getElementById('resetPortsBtn')?.addEventListener('click', () => {
+          ['tier1Port', 'tier2Port', 'tier3Port', 'bridgePort', 'zombieKiller'].forEach(k => {
+            settings[k] = SETTINGS_DEFAULTS[k];
+          });
+          saveSettings();
+          renderSettings();
+          switchSettingsSection('developer');
+          showSettingsToast('Port bridges reset to defaults');
+        });
+        document.getElementById('browseCacheBtn')?.addEventListener('click', () => showSettingsToast('Directory picker requires Tauri runtime'));
+        document.getElementById('purgeCacheBtn')?.addEventListener('click', () => {
+          if (confirm('Purge all cached evaluation data and orphaned checkpoints?')) showSettingsToast('Cache purge completed');
+        });
+        document.getElementById('resetAllSettingsBtn')?.addEventListener('click', () => {
+          if (!confirm('Reset ALL settings to factory defaults?')) return;
+          settings = { ...SETTINGS_DEFAULTS };
+          saveSettings();
+          applyTheme(settings.systemTheme);
+          updateSetting('vitalsInSidebar', settings.vitalsInSidebar, true);
+          updateSetting('aestheticEffects', settings.aestheticEffects, true);
+          renderSettings();
+          switchSettingsSection('about');
+          showSettingsToast('All settings reset to defaults');
+        });
+
+        initBrendaShellApiKeys();
+
+        switchSettingsSection(activeSettingsSection);
+      }
+
+      const BRENDA_KEYS_STORAGE = 'brenda_api_keys_v1';
+      let shellKeyDismissTimer = null;
+
+      function apiKeysBase() {
+        return `http://127.0.0.1:${settings.bridgePort || 18765}`;
+      }
+
+      function makeLocalBrendaKey() {
+        const bytes = new Uint8Array(24);
+        crypto.getRandomValues(bytes);
+        const token = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return `brenda_${token}`;
+      }
+
+      function readLocalKeys() {
+        try { return JSON.parse(localStorage.getItem(BRENDA_KEYS_STORAGE) || '[]'); } catch { return []; }
+      }
+
+      function writeLocalKeys(keys) {
+        try { localStorage.setItem(BRENDA_KEYS_STORAGE, JSON.stringify(keys)); } catch {}
+      }
+
+      function dismissShellNewKey() {
+        if (shellKeyDismissTimer) { clearTimeout(shellKeyDismissTimer); shellKeyDismissTimer = null; }
+        const banner = document.getElementById('brendaNewKeyBanner');
+        const valEl = document.getElementById('brendaNewKeyValue');
+        if (valEl) valEl.textContent = '';
+        if (banner) banner.style.display = 'none';
+      }
+
+      function showShellNewKey(rawKey) {
+        const banner = document.getElementById('brendaNewKeyBanner');
+        const valEl = document.getElementById('brendaNewKeyValue');
+        if (!banner || !valEl) return;
+        valEl.textContent = rawKey;
+        banner.style.display = 'block';
+        if (shellKeyDismissTimer) clearTimeout(shellKeyDismissTimer);
+        shellKeyDismissTimer = setTimeout(dismissShellNewKey, 30000);
+      }
+
+      async function fetchKeysOrLocal(path, opts) {
+        const res = await fetch(`${apiKeysBase()}${path}`, {
+          headers: { 'Content-Type': 'application/json' },
+          ...opts,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      async function loadShellApiKeys() {
+        const listEl = document.getElementById('brendaApiKeysList');
+        const snippetEl = document.getElementById('brendaApiUsageSnippet');
+        if (snippetEl) {
+          snippetEl.textContent = `curl -X POST "${apiKeysBase()}/api/keys/verify" \\\n  -H "X-API-Key: brenda_your_api_key_here"`;
+        }
+        if (!listEl) return;
+        let keys = [];
+        let online = true;
+        try {
+          const res = await fetchKeysOrLocal('/api/keys');
+          keys = (res.keys || []).filter(k => k.is_active);
+        } catch {
+          online = false;
+          keys = readLocalKeys().filter(k => k.is_active);
+        }
+        if (!keys.length) {
+          listEl.innerHTML = `<div class="settings-row"><span class="settings-row-desc">No active Brenda API keys yet${online ? '' : ' (offline preview mode)'}.</span></div>`;
+          return;
+        }
+        listEl.innerHTML = '';
+        keys.forEach(k => {
+          const row = document.createElement('div');
+          row.className = 'settings-row';
+          const created = k.created_at ? new Date(k.created_at * 1000).toLocaleDateString() : '';
+          row.innerHTML = `
+            <div class="settings-row-info">
+              <span class="settings-row-label"></span>
+              <span class="settings-row-desc">Created ${created} · Usage: ${k.usage_count || 0}</span>
+            </div>
+            <div class="settings-row-control" style="display:flex;gap:6px;">
+              <button type="button" class="cl-btn cl-btn-secondary" data-key-act="test">Test</button>
+              <button type="button" class="cl-btn cl-btn-secondary" data-key-act="rotate">Rotate</button>
+              <button type="button" class="cl-btn settings-btn-danger" data-key-act="delete">Delete</button>
+            </div>`;
+          row.querySelector('.settings-row-label').textContent = k.name;
+          row.querySelector('[data-key-act="test"]').addEventListener('click', async () => {
+            if (online) {
+              const r = await fetchKeysOrLocal(`/api/keys/${k.id}/test`, { method: 'POST' });
+              showSettingsToast(r.data?.detail || 'Key verified');
+            } else {
+              showSettingsToast(`Key "${k.name}" is active (local preview)`);
+            }
+          });
+          row.querySelector('[data-key-act="rotate"]').addEventListener('click', async () => {
+            if (!confirm('Rotate this Brenda API key? The previous key will stop working immediately.')) return;
+            if (online) {
+              const r = await fetchKeysOrLocal(`/api/keys/${k.id}/rotate`, { method: 'POST' });
+              if (r.data?.key) showShellNewKey(r.data.key);
+            } else {
+              const newKey = makeLocalBrendaKey();
+              const all = readLocalKeys().map(x => x.id === k.id ? { ...x, usage_count: 0 } : x);
+              writeLocalKeys(all);
+              showShellNewKey(newKey);
+            }
+            loadShellApiKeys();
+            showSettingsToast('Brenda API key rotated');
+          });
+          const delBtn = row.querySelector('[data-key-act="delete"]');
+          delBtn.addEventListener('click', async () => {
+            if (delBtn.dataset.confirm !== '1') {
+              delBtn.dataset.confirm = '1';
+              delBtn.textContent = 'Confirm?';
+              setTimeout(() => { if (delBtn.isConnected) { delBtn.dataset.confirm = ''; delBtn.textContent = 'Delete'; } }, 3000);
+              return;
+            }
+            if (online) {
+              await fetchKeysOrLocal(`/api/keys/${k.id}`, { method: 'DELETE' });
+            } else {
+              writeLocalKeys(readLocalKeys().filter(x => x.id !== k.id));
+            }
+            loadShellApiKeys();
+            showSettingsToast('Brenda API key deleted');
+          });
+          listEl.appendChild(row);
+        });
+      }
+
+      function initBrendaShellApiKeys() {
+        document.getElementById('brendaKeyGenBtn')?.addEventListener('click', async () => {
+          const inp = document.getElementById('brendaKeyNameInput');
+          const name = (inp?.value || '').trim();
+          if (!name) { showSettingsToast('Enter a key name first'); return; }
+          try {
+            const res = await fetchKeysOrLocal('/api/keys', { method: 'POST', body: JSON.stringify({ name }) });
+            if (res.data?.key) showShellNewKey(res.data.key);
+          } catch {
+            const rawKey = makeLocalBrendaKey();
+            const all = readLocalKeys();
+            all.unshift({ id: crypto.randomUUID(), name, created_at: Math.floor(Date.now() / 1000), usage_count: 0, is_active: true });
+            writeLocalKeys(all);
+            showShellNewKey(rawKey);
+          }
+          if (inp) inp.value = '';
+          loadShellApiKeys();
+          showSettingsToast('Brenda API key generated');
+        });
+        document.getElementById('brendaNewKeyCopy')?.addEventListener('click', () => {
+          const val = document.getElementById('brendaNewKeyValue')?.textContent || '';
+          if (val) navigator.clipboard.writeText(val).then(() => showSettingsToast('API key copied'));
+        });
+        document.getElementById('brendaNewKeyDismiss')?.addEventListener('click', dismissShellNewKey);
+        loadShellApiKeys();
+      }
+
+      document.querySelectorAll('.settings-nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchSettingsSection(btn.dataset.section));
+      });
+
+      document.getElementById('settingsSearchInput')?.addEventListener('input', e => {
+        const q = e.target.value.toLowerCase().trim();
+        if (!q) {
+          switchSettingsSection(activeSettingsSection);
+          document.querySelectorAll('#settingsContentRoot .settings-row, #settingsContentRoot .tier-model-row').forEach(r => r.style.display = '');
+          return;
+        }
+        document.querySelectorAll('.settings-panel').forEach(p => p.classList.add('is-active'));
+        document.querySelectorAll('#settingsContentRoot .settings-row, #settingsContentRoot .tier-model-row').forEach(r => {
+          r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      document.getElementById('runEnrichmentBtn').addEventListener('click', () => {
+        const row6 = ROWS.find(r => r.id === 6);
+        if (row6) {
+          row6.clause = 'Net 45 · Auto-renewal waived';
+          row6.window = '54 days';
+          row6.status = 'Enriched';
+          row6.pill = 'cl-pill-periwinkle';
+          renderTable();
+          renderInspector();
+        }
+      });
+
+      document.getElementById('newWorkbookBtn').addEventListener('click', () => switchView('hub'));
+      document.getElementById('hubSendBtn').addEventListener('click', () => switchView('table'));
+      document.querySelectorAll('[data-open-table]').forEach(b => b.addEventListener('click', () => switchView('table')));
+
+      // Interactive Brain RAG citation preview in Command Hub
+      function toggleFootnote(idx) {
+        const items = document.querySelectorAll('.rag-footnote-item');
+        const target = document.querySelector(`.rag-footnote-item[data-footnote-idx="${idx}"]`);
+        if (!target) return;
+        const willOpen = !target.classList.contains('is-open');
+        items.forEach(item => {
+          item.classList.remove('is-open');
+          const row = item.querySelector('.rag-footnote-row');
+          const icon = item.querySelector('.rag-footnote-action i');
+          if (row) row.setAttribute('aria-expanded', 'false');
+          if (icon) icon.className = 'ph ph-caret-down';
+        });
+        document.querySelectorAll('.cite-ref').forEach(ref => ref.classList.remove('is-active'));
+        if (willOpen) {
+          target.classList.add('is-open');
+          const row = target.querySelector('.rag-footnote-row');
+          const icon = target.querySelector('.rag-footnote-action i');
+          if (row) row.setAttribute('aria-expanded', 'true');
+          if (icon) icon.className = 'ph ph-caret-up';
+          document.querySelectorAll(`.cite-ref[data-cite-idx="${idx}"]`).forEach(ref => ref.classList.add('is-active'));
+        }
+      }
+
+      document.querySelectorAll('.rag-mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.rag-mode-tab').forEach(t => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          const isAfter = tab.dataset.ragMode === 'after';
+          document.getElementById('ragPreviewAfter').style.display = isAfter ? '' : 'none';
+          document.getElementById('ragPreviewBefore').style.display = isAfter ? 'none' : '';
+        });
+      });
+
+      document.querySelectorAll('[data-cite-idx]').forEach(el => {
+        el.addEventListener('click', () => toggleFootnote(el.dataset.citeIdx));
+      });
+
+      document.querySelectorAll('.rag-quote-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const toast = document.getElementById('settingsToast');
+          if (toast) {
+            toast.textContent = `Opening ${btn.dataset.openDoc}`;
+            toast.classList.add('is-visible');
+            setTimeout(() => toast.classList.remove('is-visible'), 2200);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+          e.preventDefault();
+          document.getElementById('sidebar').classList.toggle('is-collapsed');
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          switchView('hub');
+          document.getElementById('hubInput').focus();
+        }
+      });
+
+      loadSettings();
+      applyTheme(settings.systemTheme);
+      updateSetting('vitalsInSidebar', settings.vitalsInSidebar, true);
+      updateSetting('aestheticEffects', settings.aestheticEffects, true);
+      renderSidebar();
+      renderTable();
+      renderInspector();
+      renderSettings();
+    })();
+  </script>
+</body>
+
+</html>

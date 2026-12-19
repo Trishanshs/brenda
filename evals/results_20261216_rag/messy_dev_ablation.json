@@ -1,0 +1,205 @@
+[
+  {
+    "config": "0_baseline",
+    "overall_recall_at_5": 0.8,
+    "parseable_recall_at_5": 0.8571,
+    "reindex_ms": 8005.69,
+    "median_search_ms": 1614.5,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 0.0
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  },
+  {
+    "config": "1_candidate_k_40",
+    "overall_recall_at_5": 0.8,
+    "parseable_recall_at_5": 0.8571,
+    "reindex_ms": 7724.81,
+    "median_search_ms": 3239.74,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 0.0
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  },
+  {
+    "config": "2_rerank_maxlen_768",
+    "overall_recall_at_5": 0.8,
+    "parseable_recall_at_5": 0.8571,
+    "reindex_ms": 7908.17,
+    "median_search_ms": 1926.23,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 0.0
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  },
+  {
+    "config": "3_child_tokens_200",
+    "overall_recall_at_5": 0.9333,
+    "parseable_recall_at_5": 1.0,
+    "reindex_ms": 8150.38,
+    "median_search_ms": 1155.45,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  },
+  {
+    "config": "4_no_ctx_headers",
+    "overall_recall_at_5": 0.8,
+    "parseable_recall_at_5": 0.8571,
+    "reindex_ms": 8041.47,
+    "median_search_ms": 1653.44,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 0.0
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  },
+  {
+    "config": "5_wide_csv_batch_4",
+    "overall_recall_at_5": 0.8667,
+    "parseable_recall_at_5": 0.9286,
+    "reindex_ms": 8105.36,
+    "median_search_ms": 1593.53,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 0.5
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  },
+  {
+    "config": "6_combined_best",
+    "overall_recall_at_5": 0.8667,
+    "parseable_recall_at_5": 0.9286,
+    "reindex_ms": 8310.19,
+    "median_search_ms": 2967.38,
+    "by_format": {
+      "pdf_native": {
+        "count": 6,
+        "recall_at_5": 1.0
+      },
+      "docx_long": {
+        "count": 4,
+        "recall_at_5": 1.0
+      },
+      "csv_wide": {
+        "count": 2,
+        "recall_at_5": 0.5
+      },
+      "md_messy": {
+        "count": 2,
+        "recall_at_5": 1.0
+      },
+      "pdf_scanned": {
+        "count": 1,
+        "recall_at_5": 0.0
+      }
+    }
+  }
+]

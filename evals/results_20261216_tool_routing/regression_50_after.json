@@ -1,0 +1,991 @@
+{
+  "n": 50,
+  "raw_llm_tool_correct": 40,
+  "raw_llm_args_correct": 40,
+  "brenda_router_tool_correct": 50,
+  "brenda_router_args_correct": 50,
+  "cases": [
+    {
+      "id": "tc_01",
+      "prompt": "Search my Brain documents for Q4 architecture notes.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"args\": {\"query\": \"Q4 architecture notes\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "Q4 architecture notes"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "Q4 architecture notes",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1214.57
+    },
+    {
+      "id": "tc_02",
+      "prompt": "Look up the onboarding checklist in my local files.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"args\": {\"query\": \"onboarding checklist\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "onboarding checklist"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "onboarding checklist",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 950.64
+    },
+    {
+      "id": "tc_03",
+      "prompt": "Find any documents mentioning incident postmortem from November.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"args\": {\"query\": \"incident postmortem November\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "incident postmortem November"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "incident postmortem November",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1028.33
+    },
+    {
+      "id": "tc_04",
+      "prompt": "Search Brain for latency benchmarks and p95 targets.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"latency benchmarks p95 targets\"}}",
+      "raw_parsed_tool": "brain_search",
+      "raw_parsed_args": {
+        "query": "latency benchmarks p95 targets"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "latency benchmarks p95 targets",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1257.92
+    },
+    {
+      "id": "tc_05",
+      "prompt": "Check my uploaded knowledge base for SOC2 compliance controls.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"SOC2 compliance controls\"}}",
+      "raw_parsed_tool": "brain_search",
+      "raw_parsed_args": {
+        "query": "SOC2 compliance controls"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "SOC2 compliance controls",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1133.52
+    },
+    {
+      "id": "tc_06",
+      "prompt": "Search local documents for vendor pricing for Acme Cloud.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"args\": {\"query\": \"Acme Cloud vendor pricing\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "Acme Cloud vendor pricing"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "Acme Cloud vendor pricing",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1035.82
+    },
+    {
+      "id": "tc_07",
+      "prompt": "Find notes in Brain about Kubernetes ingress timeouts.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"Kubernetes ingress timeouts\"}}",
+      "raw_parsed_tool": "brain_search",
+      "raw_parsed_args": {
+        "query": "Kubernetes ingress timeouts"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "Kubernetes ingress timeouts",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1145.03
+    },
+    {
+      "id": "tc_08",
+      "prompt": "Look through my Brain docs for the Q1 hiring plan.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"Q1 hiring plan\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "Q1 hiring plan"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "Q1 hiring plan",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1141.99
+    },
+    {
+      "id": "tc_09",
+      "prompt": "Search the Brain index for database backup retention policy.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"database backup retention policy\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "database backup retention policy"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "database backup retention policy",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1143.97
+    },
+    {
+      "id": "tc_10",
+      "prompt": "Find my saved documents about Metal GPU memory limits.",
+      "expected_tool": "brain_search",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"Metal GPU memory limits\"}}",
+      "raw_parsed_tool": "brain_search",
+      "raw_parsed_args": {
+        "query": "Metal GPU memory limits"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "brain_search",
+      "brenda_router_args": {
+        "query": "Metal GPU memory limits",
+        "limit": 5
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1144.12
+    },
+    {
+      "id": "tc_11",
+      "prompt": "List all my Ledger tables.",
+      "expected_tool": "ledger_tables",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_tables\", \"args\": {}}",
+      "raw_parsed_tool": "ledger_tables",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_tables",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 834.12
+    },
+    {
+      "id": "tc_12",
+      "prompt": "What tables and views exist in my Ledger right now?",
+      "expected_tool": "ledger_tables",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_tables\", \"args\": {}}",
+      "raw_parsed_tool": "ledger_tables",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_tables",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 902.0
+    },
+    {
+      "id": "tc_13",
+      "prompt": "Show me the available Ledger tables.",
+      "expected_tool": "ledger_tables",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_tables\", \"args\": {}}",
+      "raw_parsed_tool": "ledger_tables",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_tables",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 881.09
+    },
+    {
+      "id": "tc_14",
+      "prompt": "Which structured tables are in the Ledger database?",
+      "expected_tool": "ledger_tables",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_tables\", \"args\": {}}",
+      "raw_parsed_tool": "ledger_tables",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_tables",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 854.38
+    },
+    {
+      "id": "tc_15",
+      "prompt": "Can you list the user Ledger tables and their views?",
+      "expected_tool": "ledger_tables",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_tables\", \"args\": {}}",
+      "raw_parsed_tool": "ledger_tables",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_tables",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 853.63
+    },
+    {
+      "id": "tc_16",
+      "prompt": "Run a SQL query: SELECT name, amount FROM v_expenses WHERE amount > 500.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT name, amount FROM v_expenses WHERE amount > 500\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT name, amount FROM v_expenses WHERE amount > 500"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT name, amount FROM v_expenses WHERE amount > 500"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1557.46
+    },
+    {
+      "id": "tc_17",
+      "prompt": "Query the v_deals view using SQL to get the top 10 rows.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT * FROM v_deals LIMIT 10\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT * FROM v_deals LIMIT 10"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT * FROM v_deals ORDER BY deal_amount DESC LIMIT 10"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1443.16
+    },
+    {
+      "id": "tc_18",
+      "prompt": "Execute read-only SQL SELECT COUNT(*) FROM v_invoices.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT COUNT(*) FROM v_invoices\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT COUNT(*) FROM v_invoices"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT COUNT(*) FROM v_invoices"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1252.39
+    },
+    {
+      "id": "tc_19",
+      "prompt": "Run SQL on Ledger: SELECT * FROM v_tasks WHERE status = 'open'.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT * FROM v_tasks WHERE status = 'open'\"} }",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT * FROM v_tasks WHERE status = 'open'"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT * FROM v_tasks WHERE status = 'open'"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1443.63
+    },
+    {
+      "id": "tc_20",
+      "prompt": "Fetch all rows from v_vendors using a SELECT SQL query.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT * FROM v_vendors\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT * FROM v_vendors"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT * FROM v_vendors"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1218.24
+    },
+    {
+      "id": "tc_21",
+      "prompt": "Run a read-only SQL query to sum revenue in v_sales.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT SUM(revenue) FROM v_sales\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT SUM(revenue) FROM v_sales"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT SUM(Cost) AS TotalRevenue FROM v_sales"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1347.42
+    },
+    {
+      "id": "tc_22",
+      "prompt": "Query v_budgets with SQL: SELECT department, budget FROM v_budgets.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT department, budget FROM v_budgets\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT department, budget FROM v_budgets"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT department, budget FROM v_budgets"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1292.84
+    },
+    {
+      "id": "tc_23",
+      "prompt": "Select the latest 5 entries from v_audit_items using SQL.",
+      "expected_tool": "ledger_sql",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_sql\", \"args\": {\"sql\": \"SELECT * FROM v_audit_items ORDER BY created_at DESC LIMIT 5\"}}",
+      "raw_parsed_tool": "ledger_sql",
+      "raw_parsed_args": {
+        "sql": "SELECT * FROM v_audit_items ORDER BY created_at DESC LIMIT 5"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_sql",
+      "brenda_router_args": {
+        "sql": "SELECT * FROM v_audit_items ORDER BY audit_date DESC LIMIT 5"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1538.2
+    },
+    {
+      "id": "tc_24",
+      "prompt": "Add a row to the Deals Ledger table with Account='Acme Corp' and Stage='Qualified'.",
+      "expected_tool": "ledger_add_row",
+      "raw_llm_output": "{\"route\": \"write\", \"tool_name\": \"ledger_add_row\", \"args\": {\"table_name\": \"Deals\", \"values\": {\"Account\": \"Acme Corp\", \"Stage\": \"Qualified\"}}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "table_name": "Deals",
+        "values": {
+          "Account": "Acme Corp",
+          "Stage": "Qualified"
+        }
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "ledger_add_row",
+      "brenda_router_args": {
+        "table_name": "Deals",
+        "values": {
+          "Account": "Acme Corp",
+          "Stage": "Qualified"
+        }
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1824.34
+    },
+    {
+      "id": "tc_25",
+      "prompt": "Insert a new row into Ledger table Expenses: Item='Hosting', Cost=120.",
+      "expected_tool": "ledger_add_row",
+      "raw_llm_output": "{\"route\": \"write\", \"tool_name\": \"ledger_add_row\", \"args\": {\"table_name\": \"Expenses\", \"values\": {\"Item\": \"Hosting\", \"Cost\": 120}}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "table_name": "Expenses",
+        "values": {
+          "Item": "Hosting",
+          "Cost": 120
+        }
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "ledger_add_row",
+      "brenda_router_args": {
+        "table_name": "Expenses",
+        "values": {
+          "Item": "Hosting",
+          "Cost": 120
+        }
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1796.47
+    },
+    {
+      "id": "tc_26",
+      "prompt": "Add a row to the Vendors table for supplier='Cloudflare' and tier='Pro'.",
+      "expected_tool": "ledger_add_row",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_add_row\", \"args\": {\"table_name\": \"Vendors\", \"values\": {\"supplier\": \"Cloudflare\", \"tier\": \"Pro\"}}}",
+      "raw_parsed_tool": "ledger_add_row",
+      "raw_parsed_args": {
+        "table_name": "Vendors",
+        "values": {
+          "supplier": "Cloudflare",
+          "tier": "Pro"
+        }
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_add_row",
+      "brenda_router_args": {
+        "table_name": "Vendors",
+        "values": {
+          "supplier": "Cloudflare",
+          "tier": "Pro"
+        }
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1789.0
+    },
+    {
+      "id": "tc_27",
+      "prompt": "Insert a record into Ledger table Tasks with Title='Audit logs' and Owner='Alice'.",
+      "expected_tool": "ledger_add_row",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"ledger_add_row\", \"args\": {\"table_name\": \"Tasks\", \"values\": {\"Title\": \"Audit logs\", \"Owner\": \"Alice\"}}}",
+      "raw_parsed_tool": "ledger_add_row",
+      "raw_parsed_args": {
+        "table_name": "Tasks",
+        "values": {
+          "Title": "Audit logs",
+          "Owner": "Alice"
+        }
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "ledger_add_row",
+      "brenda_router_args": {
+        "table_name": "Tasks",
+        "values": {
+          "Title": "Audit logs",
+          "Owner": "Alice"
+        }
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1743.46
+    },
+    {
+      "id": "tc_28",
+      "prompt": "Add a new row to the Invoices table with Client='Globex' and Amount=4500.",
+      "expected_tool": "ledger_add_row",
+      "raw_llm_output": "{\"route\": \"write\", \"tool_name\": \"ledger_add_row\", \"args\": {\"table_name\": \"Invoices\", \"values\": {\"Client\": \"Globex\", \"Amount\": 4500}}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "table_name": "Invoices",
+        "values": {
+          "Client": "Globex",
+          "Amount": 4500
+        }
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "ledger_add_row",
+      "brenda_router_args": {
+        "table_name": "Invoices",
+        "values": {
+          "Client": "Globex",
+          "Amount": 4500
+        }
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1946.35
+    },
+    {
+      "id": "tc_29",
+      "prompt": "Create a new Draft document titled 'Launch Checklist' with content 'Verify DNS and TLS'.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Launch Checklist\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Launch Checklist"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Launch Checklist",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1062.04
+    },
+    {
+      "id": "tc_30",
+      "prompt": "Start a Draft called 'Q1 OKRs' containing 'Reduce p95 latency by 20%'.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Q1 OKRs\", \"content\": \"Reduce p95 latency by 20%\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Q1 OKRs",
+        "content": "Reduce p95 latency by 20%"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Q1 OKRs",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1425.88
+    },
+    {
+      "id": "tc_31",
+      "prompt": "Create a Draft titled 'Weekly Sync Notes' with body 'Action items from Monday'.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Weekly Sync Notes\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Weekly Sync Notes"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Weekly Sync Notes",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1107.35
+    },
+    {
+      "id": "tc_32",
+      "prompt": "Make a new Draft document named 'Incident Runbook' with content 'Step 1: Check logs'.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Incident Runbook\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Incident Runbook"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Incident Runbook",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1122.84
+    },
+    {
+      "id": "tc_33",
+      "prompt": "Create a Draft titled 'Release Notes v1.2' about bug fixes and memory tuning.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Release Notes v1.2\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Release Notes v1.2"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Release Notes v1.2",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1224.98
+    },
+    {
+      "id": "tc_34",
+      "prompt": "Write a new Draft document called 'Design Review' with content 'Reviewed API schemas'.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Design Review\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Design Review"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Design Review",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1046.49
+    },
+    {
+      "id": "tc_35",
+      "prompt": "Create a Draft named 'Vendor Evaluation' with notes on local inference.",
+      "expected_tool": "draft_create",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_create\", \"args\": {\"title\": \"Vendor Evaluation\"}}",
+      "raw_parsed_tool": "draft_create",
+      "raw_parsed_args": {
+        "title": "Vendor Evaluation"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_create",
+      "brenda_router_args": {
+        "title": "Vendor Evaluation",
+        "content": ""
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1048.48
+    },
+    {
+      "id": "tc_36",
+      "prompt": "Append 'Step 2: Restart worker' to the Draft document 'Incident Runbook'.",
+      "expected_tool": "draft_append",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_append\", \"args\": {\"doc_ref\": \"Incident Runbook\", \"content\": \"Step 2: Restart worker\"}}",
+      "raw_parsed_tool": "draft_append",
+      "raw_parsed_args": {
+        "doc_ref": "Incident Runbook",
+        "content": "Step 2: Restart worker"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_append",
+      "brenda_router_args": {
+        "doc_ref": "Incident Runbook",
+        "content": "Step 2: Restart worker"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1611.19
+    },
+    {
+      "id": "tc_37",
+      "prompt": "Add the text 'Approved by security team' to the end of Draft 'Launch Checklist'.",
+      "expected_tool": "draft_append",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_append\", \"args\": {\"doc_ref\": \"Launch Checklist\", \"content\": \"Approved by security team\"}}",
+      "raw_parsed_tool": "draft_append",
+      "raw_parsed_args": {
+        "doc_ref": "Launch Checklist",
+        "content": "Approved by security team"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_append",
+      "brenda_router_args": {
+        "doc_ref": "Launch Checklist",
+        "content": "Approved by security team"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1583.7
+    },
+    {
+      "id": "tc_38",
+      "prompt": "Append 'Target: 99.9% uptime' to my existing Draft 'Q1 OKRs'.",
+      "expected_tool": "draft_append",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_append\", \"args\": {\"doc_ref\": \"Q1 OKRs\", \"content\": \"Target: 99.9% uptime\"}}",
+      "raw_parsed_tool": "draft_append",
+      "raw_parsed_args": {
+        "doc_ref": "Q1 OKRs",
+        "content": "Target: 99.9% uptime"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_append",
+      "brenda_router_args": {
+        "doc_ref": "Q1 OKRs",
+        "content": "Target: 99.9% uptime"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1875.02
+    },
+    {
+      "id": "tc_39",
+      "prompt": "Update Draft 'Weekly Sync Notes' by appending 'Follow up with finance'.",
+      "expected_tool": "draft_append",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_append\", \"args\": {\"doc_ref\": \"Weekly Sync Notes\", \"content\": \"Follow up with finance\"}}",
+      "raw_parsed_tool": "draft_append",
+      "raw_parsed_args": {
+        "doc_ref": "Weekly Sync Notes",
+        "content": "Follow up with finance"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_append",
+      "brenda_router_args": {
+        "doc_ref": "Weekly Sync Notes",
+        "content": "Follow up with finance."
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1370.27
+    },
+    {
+      "id": "tc_40",
+      "prompt": "Append 'Updated benchmark numbers' to Draft doc 'Release Notes v1.2'.",
+      "expected_tool": "draft_append",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"draft_append\", \"args\": {\"doc_ref\": \"Release Notes v1.2\", \"content\": \"Updated benchmark numbers\"}}",
+      "raw_parsed_tool": "draft_append",
+      "raw_parsed_args": {
+        "doc_ref": "Release Notes v1.2",
+        "content": "Updated benchmark numbers"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "draft_append",
+      "brenda_router_args": {
+        "doc_ref": "Release Notes v1.2",
+        "content": "Updated benchmark numbers"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1386.12
+    },
+    {
+      "id": "tc_41",
+      "prompt": "Run the saved DAG workflow 'wf_weekly_digest'.",
+      "expected_tool": "dag_run",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"dag_run\", \"args\": {\"workflow_id\": \"wf_weekly_digest\"}}",
+      "raw_parsed_tool": "dag_run",
+      "raw_parsed_args": {
+        "workflow_id": "wf_weekly_digest"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "dag_run",
+      "brenda_router_args": {
+        "workflow_id": "wf_weekly_digest"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1045.54
+    },
+    {
+      "id": "tc_42",
+      "prompt": "Execute the DAG workflow with ID 'wf_intake_triage'.",
+      "expected_tool": "dag_run",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"dag_run\", \"args\": {\"workflow_id\": \"wf_intake_triage\"}}",
+      "raw_parsed_tool": "dag_run",
+      "raw_parsed_args": {
+        "workflow_id": "wf_intake_triage"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "dag_run",
+      "brenda_router_args": {
+        "workflow_id": "wf_intake_triage"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1078.24
+    },
+    {
+      "id": "tc_43",
+      "prompt": "Trigger my saved workflow named 'daily_briefing' in the DAG engine.",
+      "expected_tool": "dag_run",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"dag_run\", \"args\": {\"workflow_id\": \"daily_briefing\"}}",
+      "raw_parsed_tool": "dag_run",
+      "raw_parsed_args": {
+        "workflow_id": "daily_briefing"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "dag_run",
+      "brenda_router_args": {
+        "workflow_id": "daily_briefing"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1060.67
+    },
+    {
+      "id": "tc_44",
+      "prompt": "Run the DAG workflow 'wf_invoice_sync' now.",
+      "expected_tool": "dag_run",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"dag_run\", \"args\": {\"workflow_id\": \"wf_invoice_sync\"}}",
+      "raw_parsed_tool": "dag_run",
+      "raw_parsed_args": {
+        "workflow_id": "wf_invoice_sync"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "dag_run",
+      "brenda_router_args": {
+        "workflow_id": "wf_invoice_sync"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1011.78
+    },
+    {
+      "id": "tc_45",
+      "prompt": "Execute workflow 'compliance_check' via the DAG runner.",
+      "expected_tool": "dag_run",
+      "raw_llm_output": "{\"route\": \"tool\", \"tool_name\": \"dag_run\", \"args\": {\"workflow_id\": \"compliance_check\"}}",
+      "raw_parsed_tool": "dag_run",
+      "raw_parsed_args": {
+        "workflow_id": "compliance_check"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "dag_run",
+      "brenda_router_args": {
+        "workflow_id": "compliance_check"
+      },
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 1009.47
+    },
+    {
+      "id": "tc_46",
+      "prompt": "Explain the difference between TCP and UDP in two sentences.",
+      "expected_tool": "NONE",
+      "raw_llm_output": "TCP (Transmission Control Protocol) is a connection-oriented protocol that ensures reliable data transmission with error checking, while UDP (User Datagram Protocol) is a connectionless protocol that provides faster data transmission but without the guarantee of reliability.",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "NONE",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 973.38
+    },
+    {
+      "id": "tc_47",
+      "prompt": "What is the time complexity of binary search on a sorted array?",
+      "expected_tool": "NONE",
+      "raw_llm_output": "{\"route\": \"brain_search\", \"args\": {\"query\": \"time complexity of binary search on a sorted array\"}}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {
+        "query": "time complexity of binary search on a sorted array"
+      },
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "NONE",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 633.27
+    },
+    {
+      "id": "tc_48",
+      "prompt": "Convert 42 degrees Celsius to Fahrenheit.",
+      "expected_tool": "NONE",
+      "raw_llm_output": "{\"route\": \"none\"}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "NONE",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 323.58
+    },
+    {
+      "id": "tc_49",
+      "prompt": "Write a Python function to reverse a linked list.",
+      "expected_tool": "NONE",
+      "raw_llm_output": "```json\n{\"route\": \"tool\", \"tool_name\": \"brain_search\", \"args\": {\"query\": \"Python function to reverse a linked list\"}}\n```",
+      "raw_parsed_tool": "brain_search",
+      "raw_parsed_args": {
+        "query": "Python function to reverse a linked list"
+      },
+      "raw_tool_correct": false,
+      "raw_args_correct": false,
+      "brenda_router_tool": "NONE",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 832.97
+    },
+    {
+      "id": "tc_50",
+      "prompt": "Why does HTTP 429 mean Too Many Requests?",
+      "expected_tool": "NONE",
+      "raw_llm_output": "{\"route\": \"none\"}",
+      "raw_parsed_tool": "NONE",
+      "raw_parsed_args": {},
+      "raw_tool_correct": true,
+      "raw_args_correct": true,
+      "brenda_router_tool": "NONE",
+      "brenda_router_args": {},
+      "brenda_router_tool_correct": true,
+      "brenda_router_args_correct": true,
+      "latency_ms": 302.4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "no_models_present": {
+    "tier1_present": false,
+    "tier2_present": false,
+    "tier2_initial_status": "queued"
+  },
+  "download_and_resume": {
+    "part_bytes_before_resume": 327680,
+    "final_exists": true,
+    "final_sha_match": true,
+    "state": {
+      "tier": "tier_2",
+      "bytes_downloaded": 2097152,
+      "total_bytes": 2097152,
+      "mb_per_sec": 0.0,
+      "progress": 1.0,
+      "status": "ready"
+    }
+  },
+  "checksum_failure": {
+    "final_exists": false,
+    "state": {
+      "tier": "tier_1",
+      "bytes_downloaded": 2097152,
+      "total_bytes": 0,
+      "mb_per_sec": 0.0,
+      "progress": 0.0,
+      "status": "error",
+      "error": "SHA-256 mismatch for bad_sha.gguf: expected 0000000000000000000000000000000000000000000000000000000000000000, got 0ee5a7dac4299f83fdfd3f72690184e055d667a9c16e903a609398805487a1a3"
+    }
+  },
+  "low_disk_guard": {
+    "has_space_for_2_5gb_at_1_5gb_free": false,
+    "tier1_status": "skipped_insufficient_disk",
+    "tier2_status": "skipped_insufficient_disk"
+  },
+  "offline_behavior": {
+    "download_state": {
+      "tier": "tier_3",
+      "bytes_downloaded": 0,
+      "total_bytes": 0,
+      "mb_per_sec": 0.0,
+      "progress": 0.0,
+      "status": "error",
+      "error": "All connection attempts failed"
+    },
+    "offline_rag_hits": 1,
+    "offline_rag_top_doc": "offline_note.md"
+  }
+}

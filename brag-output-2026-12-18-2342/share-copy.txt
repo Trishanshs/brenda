@@ -1,0 +1,1 @@
+Brenda v1.0.0 is a local-first AI workspace for macOS, Linux, and Windows. Hybrid RAG (95% recall@5, 100% refusal accuracy), rich docs, SQL tables, and DAG workflows behind a 50/50-tested Agent Security Kernel on 127.0.0.1. MIT licensed.

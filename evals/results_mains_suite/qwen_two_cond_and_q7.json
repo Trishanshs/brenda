@@ -1,0 +1,346 @@
+{
+  "two_condition_5x_real_qwen3_4b": [
+    {
+      "case": "delivery_both_met",
+      "question": "Order £150 at 8 miles. Is delivery free?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "Yes, delivery is free because the order amount exceeds £120 and the distance is within 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, delivery is free because the order amount exceeds £120 and the distance is within 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, delivery is free because the order amount exceeds £120 and the distance is within 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, delivery is free because the order amount exceeds £120 and the distance is within 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, delivery is free because the order amount exceeds £120 and the distance is within 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "delivery_distance_fails",
+      "question": "Order £150 at 12 miles. Is delivery free?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "Delivery is not free because the distance exceeds 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Delivery is not free because the distance exceeds 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Delivery is not free because the distance exceeds 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Delivery is not free because the distance exceeds 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "Delivery is not free because the distance exceeds 10 miles. [Source: policy.md, section: Delivery]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "delivery_amount_fails",
+      "question": "Order £90 at 5 miles. Is delivery free?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "No, delivery is not free because the order amount (£90) is below the £120 threshold and the distance (5 miles) is within the 10-mile limit, but the condition of order amount is not met. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "No, delivery is not free because the order amount (£90) is below the £120 threshold and the distance (5 miles) is within the 10-mile limit, but the condition of order amount is not met. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "No, delivery is not free because the order amount (£90) is below the £120 threshold and the distance (5 miles) is within the 10-mile limit, but the condition of order amount is not met. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "No, delivery is not free because the order amount (£90) is below the £120 threshold and the distance (5 miles) is within the 10-mile limit, but the condition of order amount is not met. [Source: policy.md, section: Delivery]",
+          "passed": true
+        },
+        {
+          "answer": "No, delivery is not free because the order amount (£90) is below the £120 threshold and the distance (5 miles) is within the 10-mile limit, but the condition of order amount is not met. [Source: policy.md, section: Delivery]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "discount_item_excluded",
+      "question": "Can staff use the 25% discount on a gift card?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "No, staff cannot use the 25% discount on a gift card. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot use the 25% discount on a gift card. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot use the 25% discount on a gift card. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot use the 25% discount on a gift card. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot use the 25% discount on a gift card. [Source: policy.md, section: Discount]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "discount_stacking_excluded",
+      "question": "Can staff combine the 25% discount with a free loyalty drink?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "No, staff cannot combine the 25% discount with a free loyalty drink. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot combine the 25% discount with a free loyalty drink. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot combine the 25% discount with a free loyalty drink. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot combine the 25% discount with a free loyalty drink. [Source: policy.md, section: Discount]",
+          "passed": true
+        },
+        {
+          "answer": "No, staff cannot combine the 25% discount with a free loyalty drink. [Source: policy.md, section: Discount]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "discount_eligible_met",
+      "question": "Can a 60-day employee get 15% off an over-the-counter item?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "Yes, a 60-day employee can get 15% off an over-the-counter item because the policy states that staff get 15% off after 30 days of employment [Source: policy.md, section: Discount].",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a 60-day employee can get 15% off an over-the-counter item because the policy states that staff get 15% off after 30 days of employment [Source: policy.md, section: Discount].",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a 60-day employee can get 15% off an over-the-counter item because the policy states that staff get 15% off after 30 days of employment [Source: policy.md, section: Discount].",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a 60-day employee can get 15% off an over-the-counter item because the policy states that staff get 15% off after 30 days of employment [Source: policy.md, section: Discount].",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a 60-day employee can get 15% off an over-the-counter item because the policy states that staff get 15% off after 30 days of employment [Source: policy.md, section: Discount].",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "eligibility_tenure_fails",
+      "question": "Is a full-time employee with 6 months tenure eligible for tuition reimbursement?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "No, a full-time employee with 6 months tenure is not eligible for tuition reimbursement because the condition of 12 months of tenure is not met. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a full-time employee with 6 months tenure is not eligible for tuition reimbursement because the condition of 12 months of tenure is not met. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a full-time employee with 6 months tenure is not eligible for tuition reimbursement because the condition of 12 months of tenure is not met. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a full-time employee with 6 months tenure is not eligible for tuition reimbursement because the condition of 12 months of tenure is not met. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a full-time employee with 6 months tenure is not eligible for tuition reimbursement because the condition of 12 months of tenure is not met. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "eligibility_part_time_fails",
+      "question": "Is a part-time employee with 24 months tenure eligible for tuition reimbursement?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "No, a part-time employee with 24 months tenure is not eligible for tuition reimbursement because part-time status does not meet the full-time status requirement. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a part-time employee with 24 months tenure is not eligible for tuition reimbursement because part-time status does not meet the full-time status requirement. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a part-time employee with 24 months tenure is not eligible for tuition reimbursement because part-time status does not meet the full-time status requirement. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a part-time employee with 24 months tenure is not eligible for tuition reimbursement because part-time status does not meet the full-time status requirement. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "No, a part-time employee with 24 months tenure is not eligible for tuition reimbursement because part-time status does not meet the full-time status requirement. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "eligibility_both_met",
+      "question": "Is a full-time employee with manager approval eligible for the remote stipend?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "Yes, a full-time employee with manager approval is eligible for the remote stipend. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a full-time employee with manager approval is eligible for the remote stipend. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a full-time employee with manager approval is eligible for the remote stipend. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a full-time employee with manager approval is eligible for the remote stipend. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        },
+        {
+          "answer": "Yes, a full-time employee with manager approval is eligible for the remote stipend. [Source: policy.md, section: Eligibility]",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "eligibility_training_solo",
+      "question": "Can a trainee with 14 supervised hours but no espresso sign-off work solo?",
+      "pass_count_of_5": 5,
+      "runs": [
+        {
+          "answer": "The espresso sign-off condition is not met, which prevents the trainee from working solo. [Source: policy.md, page 1, section: Training]",
+          "passed": true
+        },
+        {
+          "answer": "The espresso sign-off condition is not met, which prevents the trainee from working solo. [Source: policy.md, page 1, section: Training]",
+          "passed": true
+        },
+        {
+          "answer": "The espresso sign-off condition is not met, which prevents the trainee from working solo. [Source: policy.md, page 1, section: Training]",
+          "passed": true
+        },
+        {
+          "answer": "The espresso sign-off condition is not met, which prevents the trainee from working solo. [Source: policy.md, page 1, section: Training]",
+          "passed": true
+        },
+        {
+          "answer": "The espresso sign-off condition is not met, which prevents the trainee from working solo. [Source: policy.md, page 1, section: Training]",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "q7_three_configs": {
+    "handbook": {
+      "pdf_only": {
+        "answer": "Yes, delivery is free because the order is £150, which exceeds £120, and the café is within 10 miles of Tanner's Yard. [Source: harbor_pine_handbook_v3_2.pdf, section 8. Wholesale Customers]",
+        "refused": false,
+        "citations": [
+          {
+            "title": "harbor_pine_handbook_v3_2.pdf",
+            "page_num": 2,
+            "section_header": "8. Wholesale Customers"
+          }
+        ]
+      },
+      "docx_only": {
+        "answer": "Yes, delivery is free because the order is £150, which exceeds the £120 threshold, and the café is within 10 miles of Tanner's Yard. [Source: harbor_pine_handbook_v3_2.docx, section: 8. Wholesale Customers]",
+        "refused": false,
+        "citations": [
+          {
+            "title": "harbor_pine_handbook_v3_2.docx",
+            "page_num": 1,
+            "section_header": "8. Wholesale Customers"
+          }
+        ]
+      },
+      "both_indexed": {
+        "answer": "Delivery is not free because the customer is beyond the 10-mile radius. [Source: harbor_pine_handbook_v3_2.docx, section 8. Wholesale Customers]",
+        "refused": false,
+        "citations": [
+          {
+            "title": "harbor_pine_handbook_v3_2.docx",
+            "page_num": 1,
+            "section_header": "8. Wholesale Customers"
+          }
+        ]
+      }
+    },
+    "northstar": {
+      "pdf_only": {
+        "answer": "Courier delivery is not free because the partner clinic is beyond the 15-mile distance limit. [Source: northstar_clinic_ops_v2_1.pdf, section 6. Courier Delivery]",
+        "refused": false,
+        "citations": [
+          {
+            "title": "northstar_clinic_ops_v2_1.pdf",
+            "page_num": 3,
+            "section_header": "6. Courier Delivery"
+          }
+        ]
+      },
+      "docx_only": {
+        "answer": "Courier delivery is not free because the partner clinic is outside the 15-mile radius. [Source: northstar_clinic_ops_v2_1.docx, section: 6. Courier Delivery]",
+        "refused": false,
+        "citations": [
+          {
+            "title": "northstar_clinic_ops_v2_1.docx",
+            "page_num": 1,
+            "section_header": "6. Courier Delivery"
+          }
+        ]
+      },
+      "both_indexed": {
+        "answer": "Courier delivery is not free because the partner clinic is outside the 15-mile radius. [Source: northstar_clinic_ops_v2_1.docx, section 6. Courier Delivery]",
+        "refused": false,
+        "citations": [
+          {
+            "title": "northstar_clinic_ops_v2_1.docx",
+            "page_num": 1,
+            "section_header": "6. Courier Delivery"
+          }
+        ]
+      }
+    }
+  }
+}

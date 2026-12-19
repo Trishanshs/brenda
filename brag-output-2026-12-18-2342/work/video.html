@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Brenda v1.0.0 — Deadpan Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg-top: #fcfbf7;
+      --bg-bot: #f6f4ef;
+      --card: #ffffff;
+      --border: rgba(30, 32, 41, 0.10);
+      --border-strong: rgba(30, 32, 41, 0.16);
+      --ink: #1e2029;
+      --muted: #52576b;
+      --periwinkle: #677dd6;
+      --dark-slate: #11131a;
+      --mint: #94dec6;
+      --mint-deep: #1a6d55;
+      --coral-dark: #f2a2a1;
+      --mint-dark: #7dd8bc;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative; width: 1920px; height: 1080px;
+      overflow: hidden; perspective: 1800px;
+    }
+
+    /* Soft Watercolor Washes */
+    .wash {
+      position: absolute; border-radius: 9999px; filter: blur(110px); pointer-events: none;
+    }
+    .wash-mint { width: 920px; height: 680px; background: rgba(148, 222, 198, 0.22); top: -180px; left: -120px; }
+    .wash-peach { width: 980px; height: 700px; background: rgba(240, 196, 150, 0.28); bottom: -220px; right: -100px; }
+    .wash-peri { width: 840px; height: 620px; background: rgba(103, 125, 214, 0.20); top: 180px; right: 160px; }
+
+    .scene {
+      position: absolute; inset: 0; display: none;
+      flex-direction: column; justify-content: center; align-items: center;
+      padding: 64px 120px; transform-style: preserve-3d;
+    }
+    .scene.active { display: flex; }
+
+    .serif-hero {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      color: var(--ink);
+      text-align: center;
+    }
+    .serif-hero em {
+      font-style: italic;
+      color: var(--periwinkle);
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 20px; border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 17px; font-weight: 500;
+      color: var(--muted);
+      box-shadow: 0 4px 16px rgba(30, 32, 41, 0.04);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Frosted Tab Bar */
+    .frosted-tabs {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 8px; border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(30, 32, 41, 0.06);
+      backdrop-filter: blur(16px);
+    }
+    .ftab {
+      padding: 9px 22px; border-radius: 9999px;
+      font-family: var(--font-sans); font-size: 17px; font-weight: 600;
+      color: var(--muted);
+    }
+    .ftab.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Crisp 22px macOS Window */
+    .mac-win {
+      width: 1060px; background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(30, 32, 41, 0.09), 0 4px 16px rgba(30, 32, 41, 0.04);
+      overflow: hidden;
+    }
+    .mac-bar {
+      height: 52px; padding: 0 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(252, 251, 247, 0.8);
+    }
+    .mac-dots { display: flex; gap: 9px; }
+    .mac-dots span { width: 12px; height: 12px; border-radius: 999px; }
+    .mac-path { font-family: var(--font-mono); font-size: 15px; color: var(--muted); }
+    .mac-badge {
+      font-family: var(--font-mono); font-size: 14px; color: var(--periwinkle);
+      background: rgba(103, 125, 214, 0.10); padding: 5px 12px; border-radius: 999px;
+    }
+
+    /* ── SCENE 1: HOOK ─────────────────────────────────────────────── */
+    #scene-1 { gap: 32px; }
+    #scene-1 .serif-hero { font-size: 112px; max-width: 1320px; }
+
+    /* ── SCENE 2: REVEAL ───────────────────────────────────────────── */
+    #scene-2 { gap: 26px; }
+    #scene-2 .serif-hero { font-size: 76px; }
+    .confirm-body {
+      padding: 40px 44px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .confirm-head {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .confirm-title { font-size: 26px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+    .ttl-pill {
+      font-family: var(--font-mono); font-size: 15px; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
+      background: #fef6e7; color: #9a5b08; border: 1px solid #fde3b4;
+    }
+    .diff-box {
+      background: #f8f7f3; border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 24px;
+      font-family: var(--font-mono); font-size: 19px; line-height: 1.7;
+    }
+    .diff-del { color: #b84241; }
+    .diff-add { color: #176951; }
+    .approve-btn {
+      align-self: flex-end;
+      padding: 13px 28px; border-radius: 12px;
+      background: var(--periwinkle); color: #ffffff;
+      font-size: 18px; font-weight: 600;
+      box-shadow: 0 8px 22px rgba(103, 125, 214, 0.28);
+    }
+
+    /* ── SCENE 3: DARK SLATE CONTRAST ──────────────────────────────── */
+    #scene-3 {
+      background: var(--dark-slate);
+      color: #ffffff;
+      gap: 36px;
+    }
+    #scene-3 .serif-hero { font-size: 92px; color: #ffffff; }
+    #scene-3 .serif-hero em { color: var(--mint); }
+    .hero-stat-wrap { text-align: center; }
+    .hero-stat-num {
+      font-family: var(--font-mono); font-size: 144px; font-weight: 600;
+      letter-spacing: -0.04em; line-height: 1; color: #ffffff;
+    }
+    .hero-stat-lbl {
+      font-family: var(--font-sans); font-size: 28px; font-weight: 500;
+      color: rgba(255, 255, 255, 0.65); margin-top: 10px;
+    }
+    .dark-pills { display: flex; gap: 16px; margin-top: 8px; }
+    .dpill {
+      padding: 10px 20px; border-radius: 9999px;
+      font-family: var(--font-mono); font-size: 17px; font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d4d7e3;
+    }
+
+    /* ── SCENE 4: HYBRID RAG ───────────────────────────────────────── */
+    #scene-4 { gap: 26px; }
+    #scene-4 .serif-hero { font-size: 76px; }
+    .rag-body {
+      padding: 36px 44px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .rag-quote {
+      font-size: 26px; font-weight: 500; line-height: 1.45; color: var(--ink);
+      background: rgba(148, 222, 198, 0.22);
+      border-left: 4px solid #3ea889;
+      padding: 20px 26px; border-radius: 0 14px 14px 0;
+    }
+    .rag-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 16px; color: var(--muted);
+    }
+    .two-stats {
+      display: flex; gap: 84px; margin-top: 6px;
+    }
+    .stat-pair { text-align: center; }
+    .stat-pair .num {
+      font-family: var(--font-mono); font-size: 76px; font-weight: 600;
+      letter-spacing: -0.04em; color: var(--ink); line-height: 1;
+    }
+    .stat-pair .lbl {
+      font-family: var(--font-mono); font-size: 18px; color: var(--muted); margin-top: 8px;
+    }
+
+    /* ── SCENE 5: MODULES ──────────────────────────────────────────── */
+    #scene-5 { gap: 34px; }
+    .mod-stage-card {
+      width: 820px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 22px;
+      padding: 56px 60px; text-align: center;
+      box-shadow: 0 28px 80px rgba(30, 32, 41, 0.08);
+    }
+    .mod-word {
+      font-family: var(--font-serif); font-size: 108px; line-height: 1;
+      letter-spacing: -0.025em; color: var(--ink);
+    }
+    .mod-one-line {
+      font-size: 26px; font-weight: 500; color: var(--muted); margin-top: 18px;
+    }
+
+    /* ── SCENE 6: OUTRO (CLEAN EDITORIAL + RIGHT-EDGE FACE PEEK) ──── */
+    #scene-6 {
+      padding: 0 200px;
+      display: none;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      background: #fcfbf7;
+    }
+    #scene-6.active {
+      display: flex;
+    }
+    .outro-wash {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+    }
+    .outro-wash-mint {
+      width: 720px; height: 520px;
+      background: rgba(148, 222, 198, 0.34);
+      top: 8%; left: 10%;
+    }
+    .outro-wash-peri {
+      width: 680px; height: 520px;
+      background: rgba(103, 125, 214, 0.24);
+      bottom: 6%; right: 22%;
+    }
+    .outro-lockup {
+      position: relative; z-index: 2;
+      text-align: left;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 18px; padding: 20px 0;
+    }
+    .outro-brenda-peek {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      height: 1680px;
+      width: auto;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(-24px 12px 60px rgba(30, 32, 41, 0.14));
+    }
+    .outro-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400; font-size: 112px; line-height: 1;
+      letter-spacing: -0.025em; color: #1e2029;
+    }
+    .outro-title em { font-style: italic; color: #677dd6; }
+    .outro-sub {
+      margin: 0; font-size: 28px; font-weight: 500;
+      color: #52576b; letter-spacing: -0.01em;
+    }
+    .outro-cta {
+      position: relative; overflow: hidden;
+      margin-top: 14px; padding: 18px 42px;
+      border-radius: 999px; background: #1e2029; color: #ffffff;
+      font-family: var(--font-mono); font-size: 22px; font-weight: 500;
+      box-shadow: 0 18px 40px rgba(30, 32, 41, 0.16);
+    }
+    .cta-sweep {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+      transform: translateX(-120%);
+    }
+    .outro-meta {
+      margin: 8px 0 0;
+      font-family: var(--font-mono); font-size: 16px; color: #6c7288;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="wash wash-mint" id="w-mint"></div>
+    <div class="wash wash-peach" id="w-peach"></div>
+    <div class="wash wash-peri" id="w-peri"></div>
+
+    <!-- SCENE 1: HOOK (0.0s - 2.8s) -->
+    <section class="scene" id="scene-1">
+      <div class="pill" id="s1-pill">127.0.0.1 · Local-First</div>
+      <h1 class="serif-hero" id="s1-title">Your AI shouldn't <em>leave</em> your Mac.</h1>
+    </section>
+
+    <!-- SCENE 2: REVEAL (2.8s - 6.2s) -->
+    <section class="scene" id="scene-2">
+      <h1 class="serif-hero" id="s2-title">Your calm, <em>sovereign</em> AI workspace.</h1>
+      <div class="frosted-tabs" id="s2-tabs">
+        <span class="ftab active">Chat</span>
+        <span class="ftab">Brain</span>
+        <span class="ftab">Ledger</span>
+        <span class="ftab">DAG</span>
+        <span class="ftab">Studio</span>
+      </div>
+      <div class="mac-win" id="s2-win">
+        <div class="mac-bar">
+          <div class="mac-dots">
+            <span style="background:#f09695;"></span>
+            <span style="background:#edd082;"></span>
+            <span style="background:#94dec6;"></span>
+          </div>
+          <span class="mac-path">~/brenda/chat</span>
+          <span class="mac-badge">127.0.0.1:18765</span>
+        </div>
+        <div class="confirm-body">
+          <div class="confirm-head">
+            <span class="confirm-title">Confirm State Mutation</span>
+            <span class="ttl-pill">300s TTL</span>
+          </div>
+          <div class="diff-box">
+            <div class="diff-del">- status: "pending_review"</div>
+            <div class="diff-add">+ status: "approved_by_user"</div>
+          </div>
+          <div class="approve-btn">Approve write</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: SECURITY KERNEL — DARK SLATE (6.2s - 10.6s) -->
+    <section class="scene" id="scene-3">
+      <h1 class="serif-hero" id="s3-title">Zero <em>blind trust</em> on disk.</h1>
+      <div class="hero-stat-wrap" id="s3-stat">
+        <div class="hero-stat-num">50/50</div>
+        <div class="hero-stat-lbl">attacks blocked</div>
+      </div>
+      <div class="dark-pills">
+        <span class="dpill" id="s3-p1" style="color:#f2a2a1;border-color:rgba(242,162,161,0.35);">403 TAINT_VIOLATION</span>
+        <span class="dpill" id="s3-p2">SHA-256 TOCTOU</span>
+        <span class="dpill" id="s3-p3" style="color:#7dd8bc;border-color:rgba(125,216,188,0.35);">mode=ro SQL</span>
+      </div>
+    </section>
+
+    <!-- SCENE 4: HYBRID RAG (10.6s - 14.6s) -->
+    <section class="scene" id="scene-4">
+      <h1 class="serif-hero" id="s4-title">Grounded answers. <em>Honest</em> refusals.</h1>
+      <div class="mac-win" id="s4-win">
+        <div class="mac-bar">
+          <div class="mac-dots">
+            <span style="background:#f09695;"></span>
+            <span style="background:#edd082;"></span>
+            <span style="background:#94dec6;"></span>
+          </div>
+          <span class="mac-path">~/brenda/brain</span>
+          <span class="mac-badge" style="color:var(--mint-deep);background:rgba(148,222,198,0.22);">RRF 0.96</span>
+        </div>
+        <div class="rag-body">
+          <div class="rag-quote">"Delivery is not free beyond the 10-mile radius."</div>
+          <div class="rag-meta">
+            <span>Source: handbook_v3_2.pdf · Section 8</span>
+            <span>bge-reranker-v2-m3</span>
+          </div>
+        </div>
+      </div>
+      <div class="two-stats" id="s4-stats">
+        <div class="stat-pair">
+          <div class="num">95%</div>
+          <div class="lbl">recall@5</div>
+        </div>
+        <div class="stat-pair">
+          <div class="num">100%</div>
+          <div class="lbl">refusal accuracy</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: MODULES (14.6s - 18.4s) -->
+    <section class="scene" id="scene-5">
+      <div class="frosted-tabs" id="s5-tabs">
+        <span class="ftab" id="t-draft">Draft</span>
+        <span class="ftab" id="t-ledger">Ledger</span>
+        <span class="ftab" id="t-dag">DAG</span>
+        <span class="ftab" id="t-studio">Studio</span>
+      </div>
+      <div class="mod-stage-card" id="s5-card">
+        <div class="mod-word" id="s5-word">Draft</div>
+        <div class="mod-one-line" id="s5-line">TipTap rich documents with local AI actions.</div>
+      </div>
+      <div class="pill" id="s5-foot">M4 16GB · 30m soak · 0 errors</div>
+    </section>
+
+    <!-- SCENE 6: OUTRO (18.4s - 22.0s) -->
+    <section class="scene" id="scene-6">
+      <div class="outro-wash outro-wash-mint" id="s6-wm"></div>
+      <div class="outro-wash outro-wash-peri" id="s6-wp"></div>
+      <img class="outro-brenda-peek" id="s6-peek" src="assets/brenda-hi-res.png" alt="Brenda" />
+      <div class="outro-lockup">
+        <h1 class="outro-title" id="s6-title">Brenda <em>v1.0.0</em></h1>
+        <p class="outro-sub" id="s6-sub">Your files. Your models. Your rules.</p>
+        <div class="outro-cta" id="s6-cta">
+          <span class="cta-sweep" id="s6-sweep"></span>
+          <span>bytrish.me/brenda</span>
+        </div>
+        <p class="outro-meta" id="s6-meta">MIT License &middot; macOS, Linux &amp; Windows</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+    function anim(el, t, start, dur = 0.24, dy = 16, sc = 1) {
+      if (!el) return;
+      const p = easeOut((t - start) / dur);
+      el.style.opacity = clamp((t - start) / (dur * 0.7));
+      const s = sc + (1 - sc) * p;
+      el.style.transform = `translateY(${(1 - p) * dy}px) scale(${s})`;
+    }
+
+    function setActiveScene(id) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+    }
+
+    const modules = [
+      { id: 't-draft', word: 'Draft', line: 'TipTap rich documents with local AI actions.' },
+      { id: 't-ledger', word: 'Ledger', line: 'Structured tables with read-only NL-to-SQL.' },
+      { id: 't-dag', word: 'DAG', line: 'Checkpointed workflows with human approval gates.' },
+      { id: 't-studio', word: 'Studio', line: 'Visual React 19 and Tailwind v4 builder.' },
+    ];
+
+    window.setTime = function (t) {
+      // Gentle watercolor wash drift
+      document.getElementById('w-mint').style.transform = `translate(${t * 4}px, ${t * 2}px)`;
+      document.getElementById('w-peach').style.transform = `translate(${-t * 4}px, ${-t * 2}px)`;
+
+      if (t < 2.8) {
+        setActiveScene('scene-1');
+        anim(document.getElementById('s1-pill'), t, 0.05, 0.2, 10);
+        anim(document.getElementById('s1-title'), t, 0.14, 0.26, 16);
+      } else if (t < 6.2) {
+        setActiveScene('scene-2');
+        const lt = t - 2.8;
+        anim(document.getElementById('s2-title'), t, 2.82, 0.24, 14);
+        anim(document.getElementById('s2-tabs'), t, 2.94, 0.22, 12);
+        const win = document.getElementById('s2-win');
+        const wp = easeOut((t - 3.02) / 0.42);
+        win.style.opacity = clamp((t - 3.02) / 0.2);
+        win.style.transform = `rotateX(${(1 - wp) * 7}deg) translateY(${(1 - wp) * 20}px) scale(${0.96 + 0.04 * wp})`;
+      } else if (t < 10.6) {
+        setActiveScene('scene-3');
+        anim(document.getElementById('s3-title'), t, 6.22, 0.22, 14);
+        anim(document.getElementById('s3-stat'), t, 6.40, 0.24, 16, 0.96);
+        anim(document.getElementById('s3-p1'), t, 6.68, 0.18, 10);
+        anim(document.getElementById('s3-p2'), t, 6.84, 0.18, 10);
+        anim(document.getElementById('s3-p3'), t, 7.00, 0.18, 10);
+      } else if (t < 14.6) {
+        setActiveScene('scene-4');
+        anim(document.getElementById('s4-title'), t, 10.62, 0.22, 14);
+        anim(document.getElementById('s4-win'), t, 10.76, 0.24, 16, 0.98);
+        anim(document.getElementById('s4-stats'), t, 11.00, 0.22, 14);
+      } else if (t < 18.4) {
+        setActiveScene('scene-5');
+        anim(document.getElementById('s5-tabs'), t, 14.62, 0.18, 10);
+        anim(document.getElementById('s5-foot'), t, 14.78, 0.20, 10);
+        const idx = Math.min(3, Math.max(0, Math.floor((t - 14.6) / 0.95)));
+        const localBeat = (t - 14.6) - idx * 0.95;
+        modules.forEach((m, i) => document.getElementById(m.id).classList.toggle('active', i === idx));
+        document.getElementById('s5-word').textContent = modules[idx].word;
+        document.getElementById('s5-line').textContent = modules[idx].line;
+        const card = document.getElementById('s5-card');
+        const cp = easeOut(localBeat / 0.16);
+        card.style.opacity = clamp(localBeat / 0.12);
+        card.style.transform = `translateY(${(1 - cp) * 10}px)`;
+      } else {
+        setActiveScene('scene-6');
+        const lt = t - 18.4;
+        // Drifting watercolor glows
+        const dm = Math.sin((lt / 3.6) * Math.PI);
+        document.getElementById('s6-wm').style.transform = `translate3d(${-18 + 40 * dm}px, ${-10 + 24 * dm}px, 0) scale(${1 + 0.06 * dm})`;
+        document.getElementById('s6-wp').style.transform = `translate3d(${22 - 40 * dm}px, ${14 - 24 * dm}px, 0) scale(${1.06 - 0.06 * dm})`;
+
+        anim(document.getElementById('s6-title'), t, 18.42, 0.24, 16);
+        anim(document.getElementById('s6-sub'), t, 18.56, 0.22, 12);
+        anim(document.getElementById('s6-cta'), t, 18.70, 0.22, 12);
+        anim(document.getElementById('s6-meta'), t, 18.84, 0.20, 10);
+
+        // Specular sheen sweep across CTA pill once settled (19.0s -> 20.6s)
+        const sw = easeOut((t - 19.0) / 1.4);
+        document.getElementById('s6-sweep').style.transform = `translateX(${-120 + 240 * sw}%)`;
+
+        // Brenda face-focused peek sliding gently in from right edge, cut in half vertically
+        const peek = document.getElementById('s6-peek');
+        const pk = easeOut((t - 18.44) / 0.42);
+        peek.style.opacity = clamp((t - 18.44) / 0.20);
+        peek.style.transform = `translate(${50 + (1 - pk) * 14}%, -43%)`;
+      }
+    };
+    window.setTime(0);
+  </script>
+</body>
+</html>

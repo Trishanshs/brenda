@@ -1,0 +1,27 @@
+{
+  "name": "test-comp",
+  "created": "2026-07-13T02:39:02.960Z",
+  "section_type": "generic",
+  "fidelity_score": 95,
+  "analysis": {
+    "section_type": "generic",
+    "background_color": "#FFFFFF",
+    "columns": 1,
+    "component_count": 0,
+    "decorative_count": 0,
+    "color_tokens": {
+      "background": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "text_primary": "#0A0A0A",
+      "text_secondary": "#333333",
+      "accent": "#8B5CF6",
+      "border": "#0A0A0A"
+    }
+  },
+  "preprocessing": {
+    "was_cropped": false,
+    "section_count": 1
+  },
+  "warnings": [],
+  "unresolved_components": []
+}

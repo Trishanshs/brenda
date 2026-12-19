@@ -1,0 +1,127 @@
+{
+  "name": "Footer _ Mount Media",
+  "created": "2026-07-13T04:27:58.302Z",
+  "section_type": "generic",
+  "fidelity_score": 80,
+  "analysis": {
+    "spatial_map": {
+      "layout_type": "grid",
+      "background_layers": [
+        {
+          "type": "gradient",
+          "color_hex": "#000000",
+          "z_index": 0
+        },
+        {
+          "type": "solid",
+          "color_hex": "#FF6B6B",
+          "z_index": 1
+        }
+      ],
+      "dom_tree": {
+        "type": "Section",
+        "children": [
+          {
+            "type": "Row",
+            "bounding_box_hint": "top",
+            "children": [
+              {
+                "type": "Text",
+                "content": "Home"
+              },
+              {
+                "type": "Text",
+                "content": "About us"
+              },
+              {
+                "type": "Text",
+                "content": "Partnership"
+              }
+            ]
+          },
+          {
+            "type": "Column",
+            "bounding_box_hint": "middle",
+            "children": [
+              {
+                "type": "Text",
+                "content": "Address: Mount Media Limited 158, suite 3, Old Mint Street, Valetta, VLT 1616, Malta"
+              },
+              {
+                "type": "Image",
+                "content": "Logo"
+              },
+              {
+                "type": "Button",
+                "content": "Privacy Policy"
+              }
+            ]
+          },
+          {
+            "type": "Column",
+            "bounding_box_hint": "middle",
+            "children": [
+              {
+                "type": "Text",
+                "content": "©2024 Mount Media. All rights reserved."
+              },
+              {
+                "type": "Image",
+                "content": "Google Partner Logo"
+              },
+              {
+                "type": "Text",
+                "content": "Website by hx6n"
+              }
+            ]
+          }
+        ]
+      },
+      "z_index_analysis": "The gradient background layer is at the bottom (z-index: 0), followed by the solid color layer with a gradient effect on top of it. The text and logo elements are placed in columns within rows, ensuring they overlap appropriately without any floating issues."
+    },
+    "features": {
+      "typography": {
+        "fonts": [
+          {
+            "classification": "Geometric Sans",
+            "closest_google_font": "Inter, Playfair Display, Space Grotesk",
+            "weight": "400",
+            "letter_spacing_hint": "tight",
+            "line_height_hint": "normal",
+            "relative_size": "massive (use clamp)",
+            "extracted_text": "MOUNT Media"
+          }
+        ]
+      },
+      "gradient_texture": {
+        "has_complex_background": false,
+        "background_style": "solid",
+        "colors": [
+          "#202020",
+          "#FF6B6B"
+        ],
+        "css_strategy": ""
+      },
+      "assets": {
+        "standard_icons": [
+          "twitter_logo",
+          "arrow_right",
+          "hamburger_menu"
+        ],
+        "custom_graphics": [],
+        "brand_logos": [
+          "The brand logo is a large, bold text 'MOUNT Media' with a gradient background transitioning from dark to light orange. The font appears modern and clean."
+        ]
+      }
+    }
+  },
+  "preprocessing": {
+    "was_cropped": true,
+    "section_count": 2
+  },
+  "warnings": [
+    "Validation Fix Loop 1 ran for issues: Typography: Font size and weight appear inconsistent., Gradients/Backgrounds: Missing mesh blur or texture in the rendered output., Layout constraints: Items are misaligned, particularly with repeated navigation items.",
+    "Validation Fix Loop 2 ran for issues: Typography: Font size and weight appear inconsistent., Gradients/Backgrounds: No mesh blur or texture is present in the rendered output., Layout constraints: Items are misaligned, particularly with the repeated 'Home' text."
+  ],
+  "unresolved_components": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Website footer design of matre",
+  "created": "2026-07-01T08:43:38.438Z",
+  "section_type": "hero",
+  "fidelity_score": 95,
+  "analysis": {
+    "section_type": "hero",
+    "background_color": "#201F25",
+    "columns": 1,
+    "component_count": 2,
+    "decorative_count": 1,
+    "color_tokens": {
+      "background": "#201F25",
+      "surface": "#FFFFFF (card/floating element backgrounds)",
+      "text_primary": "#D63C34",
+      "text_secondary": "#7B7B7B",
+      "accent": "#D63C34",
+      "border": "#D63C34"
+    }
+  },
+  "preprocessing": {
+    "was_cropped": true,
+    "section_count": 2
+  },
+  "warnings": [
+    "Detected 2 sections in the image. Currently processing as a single combined section."
+  ],
+  "unresolved_components": []
+}

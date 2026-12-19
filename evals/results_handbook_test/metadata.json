@@ -1,0 +1,44 @@
+{
+  "app_build": {
+    "bundle_path": "/Applications/Brenda.app",
+    "CFBundleShortVersionString": "1.0.0",
+    "CFBundleVersion": "1.0.0",
+    "tauri_productName": "Brenda",
+    "tauri_version": "1.0.0"
+  },
+  "power_status": {
+    "on_mains_power": false,
+    "pmset_output": "Now drawing from 'Battery Power' - InternalBattery-0 100%; discharging; 8:04 remaining"
+  },
+  "models": {
+    "tier_1_router": {
+      "file": "brenda-operator-1.5b-4bit.gguf",
+      "symlink_target": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "quantization": "Q4_K_M (4-bit)",
+      "size_on_disk": "1.0G"
+    },
+    "tier_2_answerer_used": {
+      "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "size_on_disk": "2.3G"
+    },
+    "embedder": {
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "backend": "MPS/CPU"
+    },
+    "reranker": {
+      "configured": "BAAI/bge-reranker-v2-m3",
+      "runtime_note": "Cross-encoder rerank (bge) failed in backend.log due to missing TLS CA cert bundle path; fell back to lexical/RRF fallback"
+    }
+  },
+  "chunk_counts": {
+    "harbor_pine_handbook_v3_2.docx": {
+      "api_rag_docs_chunk_count": 18,
+      "parse_bytes_sections": 18
+    },
+    "harbor_pine_handbook_v3_2.pdf": {
+      "api_rag_docs_chunk_count": 7,
+      "parse_bytes_sections": 3
+    }
+  }
+}

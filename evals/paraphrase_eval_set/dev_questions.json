@@ -1,0 +1,242 @@
+[
+  {
+    "doc": "01_narrative.md",
+    "question": "How far can a fleet van travel between scheduled brake checks?",
+    "expected": "15,000 kilometers",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "How long must an overnight trucker sleep between shifts?",
+    "expected": "eight hours",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "What happens if a driver buys coffee with the company gas card?",
+    "expected": "automatic payroll deduction",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "How quickly must a roadside breakdown be reported to HQ?",
+    "expected": "within twenty minutes",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "During which months are tire chains required in alpine areas?",
+    "expected": "November and March",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "What eye gear is required in optical laser rooms?",
+    "expected": "polycarbonate safety goggles",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "When does an unused door pass stop working?",
+    "expected": "after 60 days without a swipe",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "Which lift must be used to move liquid nitrogen tanks?",
+    "expected": "freight elevator",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "How full can a needle disposal bin get before replacement?",
+    "expected": "three-quarters capacity",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "By what evening hour must outside guests depart?",
+    "expected": "6:30 pm",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "What is the monthly price of the Mumbai ultra-fast NVMe tier?",
+    "expected": "$410",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "How long are snapshots kept in the Frankfurt cold archive?",
+    "expected": "90 days",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "What uptime guarantee comes with the Oregon Standard-SSD plan?",
+    "expected": "99.9%",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "How many IOPS does the Canadian Burst-GP tier allow?",
+    "expected": "8,000",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "Which region retains backups for a full year?",
+    "expected": "eu-west-1 (Compliance-WORM)",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "Above what annual spend must buyers collect three competing bids?",
+    "expected": "£12,000",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "How many days does accounting have to pay an approved bill?",
+    "expected": "45 calendar days",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "Where must external SaaS providers store client telemetry?",
+    "expected": "United Kingdom or EEA",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "How early must we cancel an annual software subscription?",
+    "expected": "at least 60 days prior",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "How much warning must a vendor give before adding a sub-processor?",
+    "expected": "30 days",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "What is the reimbursement ceiling for a home desk or chair?",
+    "expected": "£350 every two years",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "How long must someone work here to qualify for paid parental leave?",
+    "expected": "9 months",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "What is the deadline to use rolled-over vacation days?",
+    "expected": "31 March",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "How much does the company pay toward an annual vision check?",
+    "expected": "up to £40",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "Over how many paychecks is a transit pass loan repaid?",
+    "expected": "12 monthly installments",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "What is the current per-minute API request quota in v4.2?",
+    "expected": "300 requests per minute",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "Which cryptographic algorithm replaced SHA-1 for webhooks?",
+    "expected": "HMAC-SHA256",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "What is the largest file size allowed on synchronous uploads now?",
+    "expected": "25 MB",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "How long did OAuth tokens last before version 4.1?",
+    "expected": "15 minutes",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "Which serialization format was dropped from billing routes in v4.1?",
+    "expected": "XML",
+    "answerable": true
+  },
+  {
+    "doc": null,
+    "question": "What is the maximum speed limit for Harbor Logistics delivery vans on motorways?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What brand of polycarbonate goggles does Meridian Lab issue?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What is the egress bandwidth fee per GB in Apex Cloud us-west-2?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What late-payment interest rate applies to overdue vendor invoices?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "Does the ergonomic allowance cover standing desk mats?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What is the rate limit for Borealis GraphQL endpoints in version 4.2?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "How many spare tires must each Harbor Logistics van carry?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "Who is the biosafety officer for Meridian Lab?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "Does Apex Cloud offer a dedicated GPU tier in ap-south-1?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What is the minimum order value for international SaaS vendors?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  }
+]

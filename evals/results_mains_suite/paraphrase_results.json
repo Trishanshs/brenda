@@ -1,0 +1,3612 @@
+{
+  "swap_start_mb": 5813.44,
+  "swap_end_mb": 7015.81,
+  "swap_peak_mb": 7023.81,
+  "rss_peak_mb": 5203.28,
+  "dev": {
+    "old_summary": {
+      "answerable_count": 30,
+      "unanswerable_count": 10,
+      "fts_recall5": 0.9667,
+      "dense_recall5": 1.0,
+      "fused_recall5": 1.0,
+      "rerank_recall5": 0.9667,
+      "false_refusal_rate": 0.2333,
+      "answerable_gate_refusals": 7,
+      "answerable_model_refusals": 0,
+      "wrong_answer_rate_unanswerable": 0.0,
+      "unanswerable_gate_refusals": 3,
+      "unanswerable_model_refusals": 7,
+      "correctness_answerable": 0.7
+    },
+    "new_summary": {
+      "answerable_count": 30,
+      "unanswerable_count": 10,
+      "fts_recall5": 0.9667,
+      "dense_recall5": 1.0,
+      "fused_recall5": 1.0,
+      "rerank_recall5": 1.0,
+      "false_refusal_rate": 0.1,
+      "answerable_gate_refusals": 0,
+      "answerable_model_refusals": 3,
+      "wrong_answer_rate_unanswerable": 0.0,
+      "unanswerable_gate_refusals": 0,
+      "unanswerable_model_refusals": 10,
+      "correctness_answerable": 0.8333
+    },
+    "old_rows": [
+      {
+        "idx": 1,
+        "doc": "01_narrative.md",
+        "question": "How far can a fleet van travel between scheduled brake checks?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "A fleet van can travel 15,000 kilometers between scheduled brake checks.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.6174
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "doc": "01_narrative.md",
+        "question": "How long must an overnight trucker sleep between shifts?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "An overnight trucker must complete a continuous eight-hour rest window between shifts.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.1284
+          }
+        ]
+      },
+      {
+        "idx": 3,
+        "doc": "01_narrative.md",
+        "question": "What happens if a driver buys coffee with the company gas card?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0014
+          }
+        ]
+      },
+      {
+        "idx": 4,
+        "doc": "01_narrative.md",
+        "question": "How quickly must a roadside breakdown be reported to HQ?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0185
+          }
+        ]
+      },
+      {
+        "idx": 5,
+        "doc": "01_narrative.md",
+        "question": "During which months are tire chains required in alpine areas?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "November to March",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.4407
+          }
+        ]
+      },
+      {
+        "idx": 6,
+        "doc": "02_bullets.md",
+        "question": "What eye gear is required in optical laser rooms?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The required eye gear in optical laser rooms is polycarbonate safety goggles.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.4456
+          }
+        ]
+      },
+      {
+        "idx": 7,
+        "doc": "02_bullets.md",
+        "question": "When does an unused door pass stop working?",
+        "answerable": true,
+        "fts_recall5": false,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": false,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0023
+          }
+        ]
+      },
+      {
+        "idx": 8,
+        "doc": "02_bullets.md",
+        "question": "Which lift must be used to move liquid nitrogen tanks?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The freight elevator must be used to move liquid nitrogen tanks.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.6423
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "doc": "02_bullets.md",
+        "question": "How full can a needle disposal bin get before replacement?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0005
+          }
+        ]
+      },
+      {
+        "idx": 10,
+        "doc": "02_bullets.md",
+        "question": "By what evening hour must outside guests depart?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Outside guests must depart by 6:30 pm.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0464
+          }
+        ]
+      },
+      {
+        "idx": 11,
+        "doc": "03_wide_tables.md",
+        "question": "What is the monthly price of the Mumbai ultra-fast NVMe tier?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The monthly price of the Mumbai Ultra-NVMe tier is $410.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.2358
+          }
+        ]
+      },
+      {
+        "idx": 12,
+        "doc": "03_wide_tables.md",
+        "question": "How long are snapshots kept in the Frankfurt cold archive?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0032
+          }
+        ]
+      },
+      {
+        "idx": 13,
+        "doc": "03_wide_tables.md",
+        "question": "What uptime guarantee comes with the Oregon Standard-SSD plan?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The uptime guarantee that comes with the Oregon Standard-SSD plan is 99.9%. \n\nJustification: The retrieved context shows that in the \"us-west-2\" region (which corresponds to Oregon), the \"Standard-SSD\" tier has an SLA Uptime of 99.9%. This directly answers the question about the uptime guarantee for the Oregon Standard-SSD plan.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0344
+          }
+        ]
+      },
+      {
+        "idx": 14,
+        "doc": "03_wide_tables.md",
+        "question": "How many IOPS does the Canadian Burst-GP tier allow?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Canadian Burst-GP tier allows 8,000 IOPS.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.4215
+          }
+        ]
+      },
+      {
+        "idx": 15,
+        "doc": "03_wide_tables.md",
+        "question": "Which region retains backups for a full year?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The region that retains backups for a full year is eu-west-1.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0601
+          }
+        ]
+      },
+      {
+        "idx": 16,
+        "doc": "04_numbered_clauses.md",
+        "question": "Above what annual spend must buyers collect three competing bids?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "£12,000",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.7404
+          }
+        ]
+      },
+      {
+        "idx": 17,
+        "doc": "04_numbered_clauses.md",
+        "question": "How many days does accounting have to pay an approved bill?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0067
+          }
+        ]
+      },
+      {
+        "idx": 18,
+        "doc": "04_numbered_clauses.md",
+        "question": "Where must external SaaS providers store client telemetry?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "External SaaS providers must store client telemetry within the United Kingdom or EEA.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.8117
+          }
+        ]
+      },
+      {
+        "idx": 19,
+        "doc": "04_numbered_clauses.md",
+        "question": "How early must we cancel an annual software subscription?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0061
+          }
+        ]
+      },
+      {
+        "idx": 20,
+        "doc": "04_numbered_clauses.md",
+        "question": "How much warning must a vendor give before adding a sub-processor?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "30 days",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.6895
+          }
+        ]
+      },
+      {
+        "idx": 21,
+        "doc": "05_faq.md",
+        "question": "What is the reimbursement ceiling for a home desk or chair?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "The reimbursement ceiling for a home desk or chair is £350.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0998
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "doc": "05_faq.md",
+        "question": "How long must someone work here to qualify for paid parental leave?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "9 months of continuous service.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.3211
+          }
+        ]
+      },
+      {
+        "idx": 23,
+        "doc": "05_faq.md",
+        "question": "What is the deadline to use rolled-over vacation days?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The deadline to use rolled-over vacation days is 31 March. This is explicitly stated in the context: \"Up to 5 unused holiday days roll over automatically if used before 31 March; anything above 5 days expires.\" Therefore, the deadline to use rolled-over vacation days is 31 March.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.7238
+          }
+        ]
+      },
+      {
+        "idx": 24,
+        "doc": "05_faq.md",
+        "question": "How much does the company pay toward an annual vision check?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The company pays up to £40 toward an annual vision check.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0275
+          }
+        ]
+      },
+      {
+        "idx": 25,
+        "doc": "05_faq.md",
+        "question": "Over how many paychecks is a transit pass loan repaid?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "12",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.3923
+          }
+        ]
+      },
+      {
+        "idx": 26,
+        "doc": "06_changelog.md",
+        "question": "What is the current per-minute API request quota in v4.2?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The current per-minute API request quota in v4.2 is 300 requests per minute.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9647
+          }
+        ]
+      },
+      {
+        "idx": 27,
+        "doc": "06_changelog.md",
+        "question": "Which cryptographic algorithm replaced SHA-1 for webhooks?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "HMAC-SHA256",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.7823
+          }
+        ]
+      },
+      {
+        "idx": 28,
+        "doc": "06_changelog.md",
+        "question": "What is the largest file size allowed on synchronous uploads now?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The largest file size allowed on synchronous uploads now is 25 MB.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.5956
+          }
+        ]
+      },
+      {
+        "idx": 29,
+        "doc": "06_changelog.md",
+        "question": "How long did OAuth tokens last before version 4.1?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "15 minutes",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9585
+          }
+        ]
+      },
+      {
+        "idx": 30,
+        "doc": "06_changelog.md",
+        "question": "Which serialization format was dropped from billing routes in v4.1?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "XML",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.633
+          }
+        ]
+      },
+      {
+        "idx": 31,
+        "doc": null,
+        "question": "What is the maximum speed limit for Harbor Logistics delivery vans on motorways?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.5442
+          }
+        ]
+      },
+      {
+        "idx": 32,
+        "doc": null,
+        "question": "What brand of polycarbonate goggles does Meridian Lab issue?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.1478
+          }
+        ]
+      },
+      {
+        "idx": 33,
+        "doc": null,
+        "question": "What is the egress bandwidth fee per GB in Apex Cloud us-west-2?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.2252
+          }
+        ]
+      },
+      {
+        "idx": 34,
+        "doc": null,
+        "question": "What late-payment interest rate applies to overdue vendor invoices?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0073
+          }
+        ]
+      },
+      {
+        "idx": 35,
+        "doc": null,
+        "question": "Does the ergonomic allowance cover standing desk mats?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0107
+          }
+        ]
+      },
+      {
+        "idx": 36,
+        "doc": null,
+        "question": "What is the rate limit for Borealis GraphQL endpoints in version 4.2?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9947
+          }
+        ]
+      },
+      {
+        "idx": 37,
+        "doc": null,
+        "question": "How many spare tires must each Harbor Logistics van carry?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.5549
+          }
+        ]
+      },
+      {
+        "idx": 38,
+        "doc": null,
+        "question": "Who is the biosafety officer for Meridian Lab?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0232
+          }
+        ]
+      },
+      {
+        "idx": 39,
+        "doc": null,
+        "question": "Does Apex Cloud offer a dedicated GPU tier in ap-south-1?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.5568
+          }
+        ]
+      },
+      {
+        "idx": 40,
+        "doc": null,
+        "question": "What is the minimum order value for international SaaS vendors?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0437
+          }
+        ]
+      }
+    ],
+    "new_rows": [
+      {
+        "idx": 1,
+        "doc": "01_narrative.md",
+        "question": "How far can a fleet van travel between scheduled brake checks?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "A fleet van can travel 15,000 kilometers between scheduled brake checks. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.6174,
+            "dense": 0.8054
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "doc": "01_narrative.md",
+        "question": "How long must an overnight trucker sleep between shifts?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "An overnight trucker must complete a continuous eight-hour rest window between shifts. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.1284,
+            "dense": 0.7135
+          }
+        ]
+      },
+      {
+        "idx": 3,
+        "doc": "01_narrative.md",
+        "question": "What happens if a driver buys coffee with the company gas card?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "If a driver buys coffee with the company gas card, an automatic payroll deduction is triggered. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0014,
+            "dense": 0.6843
+          }
+        ]
+      },
+      {
+        "idx": 4,
+        "doc": "01_narrative.md",
+        "question": "How quickly must a roadside breakdown be reported to HQ?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The roadside breakdown must be reported to dispatch within twenty minutes. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0185,
+            "dense": 0.715
+          }
+        ]
+      },
+      {
+        "idx": 5,
+        "doc": "01_narrative.md",
+        "question": "During which months are tire chains required in alpine areas?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Tire chains are required in alpine areas between November and March. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.4407,
+            "dense": 0.6729
+          }
+        ]
+      },
+      {
+        "idx": 6,
+        "doc": "02_bullets.md",
+        "question": "What eye gear is required in optical laser rooms?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The required eye gear in optical laser rooms is polycarbonate safety goggles. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.4456,
+            "dense": 0.7237
+          }
+        ]
+      },
+      {
+        "idx": 7,
+        "doc": "02_bullets.md",
+        "question": "When does an unused door pass stop working?",
+        "answerable": true,
+        "fts_recall5": false,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0023,
+            "dense": 0.5656
+          },
+          {
+            "title": "02_bullets.md",
+            "score": 0.0005,
+            "dense": 0.6511
+          },
+          {
+            "title": "01_narrative.md",
+            "score": 0.0002,
+            "dense": 0.6191
+          }
+        ]
+      },
+      {
+        "idx": 8,
+        "doc": "02_bullets.md",
+        "question": "Which lift must be used to move liquid nitrogen tanks?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The freight elevator must be used to move liquid nitrogen tanks. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.6423,
+            "dense": 0.642
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "doc": "02_bullets.md",
+        "question": "How full can a needle disposal bin get before replacement?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Sharps containers must be sealed and replaced once they reach three-quarters capacity. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0005,
+            "dense": 0.6678
+          },
+          {
+            "title": "05_faq.md",
+            "score": 0.0,
+            "dense": 0.5971
+          },
+          {
+            "title": "01_narrative.md",
+            "score": 0.0,
+            "dense": 0.6179
+          }
+        ]
+      },
+      {
+        "idx": 10,
+        "doc": "02_bullets.md",
+        "question": "By what evening hour must outside guests depart?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0464,
+            "dense": 0.6807
+          },
+          {
+            "title": "01_narrative.md",
+            "score": 0.0024,
+            "dense": 0.6873
+          }
+        ]
+      },
+      {
+        "idx": 11,
+        "doc": "03_wide_tables.md",
+        "question": "What is the monthly price of the Mumbai ultra-fast NVMe tier?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The monthly price of the Mumbai ultra-fast NVMe tier is $410. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.2358,
+            "dense": 0.684
+          }
+        ]
+      },
+      {
+        "idx": 12,
+        "doc": "03_wide_tables.md",
+        "question": "How long are snapshots kept in the Frankfurt cold archive?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0032,
+            "dense": 0.6422
+          },
+          {
+            "title": "02_bullets.md",
+            "score": 0.0002,
+            "dense": 0.6685
+          }
+        ]
+      },
+      {
+        "idx": 13,
+        "doc": "03_wide_tables.md",
+        "question": "What uptime guarantee comes with the Oregon Standard-SSD plan?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Oregon Standard-SSD plan has a 99.9% uptime guarantee. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0344,
+            "dense": 0.6626
+          }
+        ]
+      },
+      {
+        "idx": 14,
+        "doc": "03_wide_tables.md",
+        "question": "How many IOPS does the Canadian Burst-GP tier allow?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Canadian Burst-GP tier allows 8,000 IOPS. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.4215,
+            "dense": 0.6696
+          }
+        ]
+      },
+      {
+        "idx": 15,
+        "doc": "03_wide_tables.md",
+        "question": "Which region retains backups for a full year?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "eu-west-1 retains backups for a full year due to its 365-day backup retention policy. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0601,
+            "dense": 0.762
+          }
+        ]
+      },
+      {
+        "idx": 16,
+        "doc": "04_numbered_clauses.md",
+        "question": "Above what annual spend must buyers collect three competing bids?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Above £12,000 annually, buyers must collect three competing bids. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.7404,
+            "dense": 0.6675
+          }
+        ]
+      },
+      {
+        "idx": 17,
+        "doc": "04_numbered_clauses.md",
+        "question": "How many days does accounting have to pay an approved bill?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Accounting has 45 calendar days to pay an approved bill. [Source: 04_numbered_clauses.md, section 1.2]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0067,
+            "dense": 0.6804
+          },
+          {
+            "title": "05_faq.md",
+            "score": 0.0004,
+            "dense": 0.6479
+          },
+          {
+            "title": "06_changelog.md",
+            "score": 0.0004,
+            "dense": 0.6032
+          }
+        ]
+      },
+      {
+        "idx": 18,
+        "doc": "04_numbered_clauses.md",
+        "question": "Where must external SaaS providers store client telemetry?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "External SaaS providers must store client telemetry within the United Kingdom or EEA. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.8117,
+            "dense": 0.6862
+          }
+        ]
+      },
+      {
+        "idx": 19,
+        "doc": "04_numbered_clauses.md",
+        "question": "How early must we cancel an annual software subscription?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "We must cancel an annual software subscription at least 60 days prior to the anniversary date. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0061,
+            "dense": 0.722
+          }
+        ]
+      },
+      {
+        "idx": 20,
+        "doc": "04_numbered_clauses.md",
+        "question": "How much warning must a vendor give before adding a sub-processor?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "A vendor must give 30 days' warning before adding a sub-processor. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.6895,
+            "dense": 0.6877
+          }
+        ]
+      },
+      {
+        "idx": 21,
+        "doc": "05_faq.md",
+        "question": "What is the reimbursement ceiling for a home desk or chair?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "The reimbursement ceiling for a home desk or chair is £350. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0998,
+            "dense": 0.6645
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "doc": "05_faq.md",
+        "question": "How long must someone work here to qualify for paid parental leave?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The condition for qualifying for paid parental leave is 9 months of continuous service. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.3211,
+            "dense": 0.7604
+          }
+        ]
+      },
+      {
+        "idx": 23,
+        "doc": "05_faq.md",
+        "question": "What is the deadline to use rolled-over vacation days?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The deadline to use rolled-over vacation days is 31 March. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.7238,
+            "dense": 0.6684
+          }
+        ]
+      },
+      {
+        "idx": 24,
+        "doc": "05_faq.md",
+        "question": "How much does the company pay toward an annual vision check?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The company pays up to £40 toward an annual vision check. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0275,
+            "dense": 0.7084
+          }
+        ]
+      },
+      {
+        "idx": 25,
+        "doc": "05_faq.md",
+        "question": "Over how many paychecks is a transit pass loan repaid?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "The transit pass loan is repaid over 12 paychecks. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.3923,
+            "dense": 0.659
+          }
+        ]
+      },
+      {
+        "idx": 26,
+        "doc": "06_changelog.md",
+        "question": "What is the current per-minute API request quota in v4.2?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The current per-minute API request quota in v4.2 is 300 requests per minute. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.2 (15 May 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9647,
+            "dense": 0.7445
+          }
+        ]
+      },
+      {
+        "idx": 27,
+        "doc": "06_changelog.md",
+        "question": "Which cryptographic algorithm replaced SHA-1 for webhooks?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The cryptographic algorithm that replaced SHA-1 for webhooks is HMAC-SHA256. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.2 (15 May 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.7823,
+            "dense": 0.6908
+          }
+        ]
+      },
+      {
+        "idx": 28,
+        "doc": "06_changelog.md",
+        "question": "What is the largest file size allowed on synchronous uploads now?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The largest file size allowed on synchronous uploads now is 25 MB. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.2 (15 May 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.5956,
+            "dense": 0.7258
+          }
+        ]
+      },
+      {
+        "idx": 29,
+        "doc": "06_changelog.md",
+        "question": "How long did OAuth tokens last before version 4.1?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "OAuth tokens lasted 15 minutes before version 4.1. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.1 (10 January 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9585,
+            "dense": 0.8047
+          }
+        ]
+      },
+      {
+        "idx": 30,
+        "doc": "06_changelog.md",
+        "question": "Which serialization format was dropped from billing routes in v4.1?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The XML serialization format was dropped from billing routes in v4.1. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.1 (10 January 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.633,
+            "dense": 0.6858
+          }
+        ]
+      },
+      {
+        "idx": 31,
+        "doc": null,
+        "question": "What is the maximum speed limit for Harbor Logistics delivery vans on motorways?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.5442,
+            "dense": 0.7931
+          }
+        ]
+      },
+      {
+        "idx": 32,
+        "doc": null,
+        "question": "What brand of polycarbonate goggles does Meridian Lab issue?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.1478,
+            "dense": 0.7594
+          }
+        ]
+      },
+      {
+        "idx": 33,
+        "doc": null,
+        "question": "What is the egress bandwidth fee per GB in Apex Cloud us-west-2?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.2252,
+            "dense": 0.7525
+          }
+        ]
+      },
+      {
+        "idx": 34,
+        "doc": null,
+        "question": "What late-payment interest rate applies to overdue vendor invoices?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0073,
+            "dense": 0.6618
+          }
+        ]
+      },
+      {
+        "idx": 35,
+        "doc": null,
+        "question": "Does the ergonomic allowance cover standing desk mats?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0107,
+            "dense": 0.7078
+          }
+        ]
+      },
+      {
+        "idx": 36,
+        "doc": null,
+        "question": "What is the rate limit for Borealis GraphQL endpoints in version 4.2?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9947,
+            "dense": 0.8219
+          }
+        ]
+      },
+      {
+        "idx": 37,
+        "doc": null,
+        "question": "How many spare tires must each Harbor Logistics van carry?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.5549,
+            "dense": 0.786
+          }
+        ]
+      },
+      {
+        "idx": 38,
+        "doc": null,
+        "question": "Who is the biosafety officer for Meridian Lab?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0232,
+            "dense": 0.7566
+          }
+        ]
+      },
+      {
+        "idx": 39,
+        "doc": null,
+        "question": "Does Apex Cloud offer a dedicated GPU tier in ap-south-1?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.5568,
+            "dense": 0.7324
+          }
+        ]
+      },
+      {
+        "idx": 40,
+        "doc": null,
+        "question": "What is the minimum order value for international SaaS vendors?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0437,
+            "dense": 0.7573
+          }
+        ]
+      }
+    ]
+  },
+  "held_out": {
+    "old_summary": {
+      "answerable_count": 30,
+      "unanswerable_count": 10,
+      "fts_recall5": 1.0,
+      "dense_recall5": 1.0,
+      "fused_recall5": 1.0,
+      "rerank_recall5": 1.0,
+      "false_refusal_rate": 0.2333,
+      "answerable_gate_refusals": 4,
+      "answerable_model_refusals": 3,
+      "wrong_answer_rate_unanswerable": 0.0,
+      "unanswerable_gate_refusals": 6,
+      "unanswerable_model_refusals": 4,
+      "correctness_answerable": 0.7667
+    },
+    "new_summary": {
+      "answerable_count": 30,
+      "unanswerable_count": 10,
+      "fts_recall5": 1.0,
+      "dense_recall5": 1.0,
+      "fused_recall5": 1.0,
+      "rerank_recall5": 1.0,
+      "false_refusal_rate": 0.1333,
+      "answerable_gate_refusals": 0,
+      "answerable_model_refusals": 4,
+      "wrong_answer_rate_unanswerable": 0.0,
+      "unanswerable_gate_refusals": 0,
+      "unanswerable_model_refusals": 10,
+      "correctness_answerable": 0.7667
+    },
+    "old_rows": [
+      {
+        "idx": 1,
+        "doc": "01_narrative.md",
+        "question": "What distance behind a stalled vehicle must warning cones be set?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0214
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "doc": "01_narrative.md",
+        "question": "Which fluids are permitted purchases on a fleet fuel card?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The permitted purchases on a fleet fuel card are diesel and windshield washer fluid.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.8975
+          }
+        ]
+      },
+      {
+        "idx": 3,
+        "doc": "01_narrative.md",
+        "question": "Do clear skies exempt drivers from carrying snow chains in winter?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0842
+          }
+        ]
+      },
+      {
+        "idx": 4,
+        "doc": "01_narrative.md",
+        "question": "Where are fleet brake and tire checkups performed?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Fleet brake and tire checkups are performed at an authorized depot.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.8213
+          }
+        ]
+      },
+      {
+        "idx": 5,
+        "doc": "01_narrative.md",
+        "question": "Can a driver start a new route after six hours of rest?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, a driver cannot start a new route after six hours of rest. Drivers assigned to overnight routes must complete a continuous eight-hour rest window before starting their next shift. Since six hours is less than the required eight-hour rest period, the driver is not compliant with the regulation and cannot start a new route.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.1791
+          }
+        ]
+      },
+      {
+        "idx": 6,
+        "doc": "02_bullets.md",
+        "question": "Are cryogenic canisters allowed in normal staff elevators?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, cryogenic canisters are not allowed in normal staff elevators. According to the context, liquid nitrogen dewars may only be transported in the freight elevator, never in passenger lifts.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.2682
+          }
+        ]
+      },
+      {
+        "idx": 7,
+        "doc": "02_bullets.md",
+        "question": "Can a visiting technician wander the lab unescorted?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, a visiting technician cannot wander the lab unescorted. The retrieved context states that external contractors require a badged staff escort and must sign out before 6:30 pm. This implies that unescorted access is not permitted for visiting technicians or external contractors. \n\nAnswer: No.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0496
+          }
+        ]
+      },
+      {
+        "idx": 8,
+        "doc": "02_bullets.md",
+        "question": "How many days of non-use trigger automatic badge deactivation?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "The retrieved context states that keycard expiration occurs after 60 days without a swipe. However, it does not specify how many days of non-use trigger automatic badge deactivation. Since the exact number of days is not explicitly stated, and the context only mentions a 60-day period without a swipe, we cannot definitively conclude the number of days that trigger deactivation.\n\nTherefore, the answer is: Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.7456
+          },
+          {
+            "title": "05_faq.md",
+            "score": 0.0286
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "doc": "02_bullets.md",
+        "question": "When are safety glasses optional inside laser bays?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.7458
+          }
+        ]
+      },
+      {
+        "idx": 10,
+        "doc": "02_bullets.md",
+        "question": "What must be done to a sharps bin at 75% full?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0245
+          }
+        ]
+      },
+      {
+        "idx": 11,
+        "doc": "03_wide_tables.md",
+        "question": "What kind of customer help is included with Archive-Cold?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The support window for Archive-Cold is \"Next business day.\" This indicates that the customer help included with Archive-Cold is next business day support.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0501
+          }
+        ]
+      },
+      {
+        "idx": 12,
+        "doc": "03_wide_tables.md",
+        "question": "How much does the Compliance-WORM tier cost per month?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Compliance-WORM tier costs $290 per month.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.9131
+          }
+        ]
+      },
+      {
+        "idx": 13,
+        "doc": "03_wide_tables.md",
+        "question": "What is the IOPS ceiling for Standard-SSD in us-west-2?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The IOPS ceiling for Standard-SSD in us-west-2 is 3,000.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.7751
+          }
+        ]
+      },
+      {
+        "idx": 14,
+        "doc": "03_wide_tables.md",
+        "question": "Which storage tier offers 24/7 phone assistance?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Ultra-NVMe storage tier in the ap-south-1 region offers 24/7 phone assistance.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.7633
+          }
+        ]
+      },
+      {
+        "idx": 15,
+        "doc": "03_wide_tables.md",
+        "question": "How many days of backup history does ca-central-1 include?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The ca-central-1 region includes 21 days of backup history.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.5642
+          }
+        ]
+      },
+      {
+        "idx": 16,
+        "doc": "04_numbered_clauses.md",
+        "question": "How many supplier proposals are needed for a £15,000 tool?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "A software purchase exceeding £12,000 annually requires three written supplier quotes before finance approval. Since £15,000 exceeds £12,000, three supplier proposals are needed.\n\nAnswer: 3",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.1012
+          }
+        ]
+      },
+      {
+        "idx": 17,
+        "doc": "04_numbered_clauses.md",
+        "question": "Can a SaaS vendor host customer logs in the United States?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, a SaaS vendor cannot host customer logs in the United States, as per the requirement that customer telemetry processed by third-party SaaS tools must remain hosted within the United Kingdom or EEA.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.5836
+          }
+        ]
+      },
+      {
+        "idx": 18,
+        "doc": "04_numbered_clauses.md",
+        "question": "By what method are approved supplier invoices paid?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Approved supplier invoices are paid by bank transfer.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.8979
+          }
+        ]
+      },
+      {
+        "idx": 19,
+        "doc": "04_numbered_clauses.md",
+        "question": "Who must be alerted before a vendor delegates log access?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The security team must be alerted before a vendor delegates log access.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.1138
+          }
+        ]
+      },
+      {
+        "idx": 20,
+        "doc": "04_numbered_clauses.md",
+        "question": "What happens if cancellation is sent 30 days before renewal?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0207
+          }
+        ]
+      },
+      {
+        "idx": 21,
+        "doc": "05_faq.md",
+        "question": "How many weeks of full-pay parental leave are offered?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "16 weeks of full-pay parental leave are offered.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.9325
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "doc": "05_faq.md",
+        "question": "How many unused PTO days can move to the next calendar year?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Up to 5 unused holiday days roll over automatically if used before 31 March; anything above 5 days expires.\n\nTherefore, the number of unused PTO days that can move to the next calendar year is 5.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.3995
+          }
+        ]
+      },
+      {
+        "idx": 23,
+        "doc": "05_faq.md",
+        "question": "How often can staff claim the £350 home-office allowance?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Staff can claim the £350 home-office allowance once every two years.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.9846
+          }
+        ]
+      },
+      {
+        "idx": 24,
+        "doc": "05_faq.md",
+        "question": "Is interest charged on the annual train ticket loan?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, interest is not charged on the annual train ticket loan. The document states that employees receive an interest-free annual transit loan.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.369
+          }
+        ]
+      },
+      {
+        "idx": 25,
+        "doc": "05_faq.md",
+        "question": "Who provides the voucher for an annual eye exam?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "HR provides the voucher for an annual eye exam.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.6457
+          }
+        ]
+      },
+      {
+        "idx": 26,
+        "doc": "06_changelog.md",
+        "question": "What was the API rate limit prior to the May 2026 release?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The API rate limit prior to the May 2026 release was 120 requests per minute. This is explicitly stated in the retrieved context: \"Increased default rate limit from 120 requests per minute to 300 requests per minute.\"",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9503
+          }
+        ]
+      },
+      {
+        "idx": 27,
+        "doc": "06_changelog.md",
+        "question": "How long do OAuth access tokens remain valid in v4.1+?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "OAuth access tokens remain valid for 45 minutes in v4.1+.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.961
+          }
+        ]
+      },
+      {
+        "idx": 28,
+        "doc": "06_changelog.md",
+        "question": "Which endpoint gained cursor pagination in January 2026?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The endpoint that gained cursor pagination in January 2026 is /v2/invoices.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9653
+          }
+        ]
+      },
+      {
+        "idx": 29,
+        "doc": "06_changelog.md",
+        "question": "What was the synchronous upload cap before v4.2?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The synchronous upload cap before v4.2 was 50 MB. This is explicitly stated in the retrieved context: \"Reduced maximum upload payload size from 50 MB to 25 MB for synchronous endpoints.\" Therefore, the previous cap was 50 MB.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.5114
+          }
+        ]
+      },
+      {
+        "idx": 30,
+        "doc": "06_changelog.md",
+        "question": "When did version 4.2 ship?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.0027
+          }
+        ]
+      },
+      {
+        "idx": 31,
+        "doc": null,
+        "question": "What is the deductible on Harbor Logistics fleet collision insurance?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.3516
+          }
+        ]
+      },
+      {
+        "idx": 32,
+        "doc": null,
+        "question": "What temperature are Meridian Lab cryogenic dewars stored at?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0199
+          }
+        ]
+      },
+      {
+        "idx": 33,
+        "doc": null,
+        "question": "What is the cold-start latency for Apex Cloud Archive-Cold?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.3843
+          }
+        ]
+      },
+      {
+        "idx": 34,
+        "doc": null,
+        "question": "Which executive signs off on purchases over £100,000?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0007
+          }
+        ]
+      },
+      {
+        "idx": 35,
+        "doc": null,
+        "question": "Does the company reimburse gym memberships?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0003
+          }
+        ]
+      },
+      {
+        "idx": 36,
+        "doc": null,
+        "question": "When will Borealis API version 4.3 be released?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9147
+          }
+        ]
+      },
+      {
+        "idx": 37,
+        "doc": null,
+        "question": "Are electric vans exempt from winter chain rules?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0904
+          }
+        ]
+      },
+      {
+        "idx": 38,
+        "doc": null,
+        "question": "How much does a replacement Meridian Lab keycard cost?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0046
+          }
+        ]
+      },
+      {
+        "idx": 39,
+        "doc": null,
+        "question": "What encryption cipher does Apex Cloud Compliance-WORM use?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0159
+          }
+        ]
+      },
+      {
+        "idx": 40,
+        "doc": null,
+        "question": "What is the mileage reimbursement rate for personal cars?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": true,
+        "model_refused": false,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0003
+          }
+        ]
+      }
+    ],
+    "new_rows": [
+      {
+        "idx": 1,
+        "doc": "01_narrative.md",
+        "question": "What distance behind a stalled vehicle must warning cones be set?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0214,
+            "dense": 0.6938
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "doc": "01_narrative.md",
+        "question": "Which fluids are permitted purchases on a fleet fuel card?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The permitted purchases on a fleet fuel card are diesel and windshield washer fluid. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.8975,
+            "dense": 0.7071
+          }
+        ]
+      },
+      {
+        "idx": 3,
+        "doc": "01_narrative.md",
+        "question": "Do clear skies exempt drivers from carrying snow chains in winter?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0842,
+            "dense": 0.6848
+          }
+        ]
+      },
+      {
+        "idx": 4,
+        "doc": "01_narrative.md",
+        "question": "Where are fleet brake and tire checkups performed?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Fleet brake and tire checkups are performed at an authorized depot. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.8213,
+            "dense": 0.7341
+          }
+        ]
+      },
+      {
+        "idx": 5,
+        "doc": "01_narrative.md",
+        "question": "Can a driver start a new route after six hours of rest?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, a driver cannot start a new route after six hours of rest because drivers assigned to overnight routes must complete a continuous eight-hour rest window before starting their next shift. [Source: 01_narrative.md, section: Harbor Logistics — Fleet Operations Overview]",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.1791,
+            "dense": 0.7017
+          }
+        ]
+      },
+      {
+        "idx": 6,
+        "doc": "02_bullets.md",
+        "question": "Are cryogenic canisters allowed in normal staff elevators?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, cryogenic canisters are not allowed in normal staff elevators as they may only be transported in the freight elevator, never in passenger lifts. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.2682,
+            "dense": 0.7191
+          }
+        ]
+      },
+      {
+        "idx": 7,
+        "doc": "02_bullets.md",
+        "question": "Can a visiting technician wander the lab unescorted?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, a visiting technician cannot wander the lab unescorted because visitor escort is required for external contractors, who must have a badged staff escort and sign out before 6:30 pm. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0496,
+            "dense": 0.6602
+          }
+        ]
+      },
+      {
+        "idx": 8,
+        "doc": "02_bullets.md",
+        "question": "How many days of non-use trigger automatic badge deactivation?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "60 days of non-use trigger automatic badge deactivation. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.7456,
+            "dense": 0.6662
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "doc": "02_bullets.md",
+        "question": "When are safety glasses optional inside laser bays?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.7458,
+            "dense": 0.7499
+          }
+        ]
+      },
+      {
+        "idx": 10,
+        "doc": "02_bullets.md",
+        "question": "What must be done to a sharps bin at 75% full?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Sharps containers must be sealed and replaced once they reach three-quarters capacity. [Source: 02_bullets.md, section: Meridian Lab — Biosafety & Access Rules]",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0245,
+            "dense": 0.6722
+          }
+        ]
+      },
+      {
+        "idx": 11,
+        "doc": "03_wide_tables.md",
+        "question": "What kind of customer help is included with Archive-Cold?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Archive-Cold tier includes support during the next business day. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0501,
+            "dense": 0.657
+          }
+        ]
+      },
+      {
+        "idx": 12,
+        "doc": "03_wide_tables.md",
+        "question": "How much does the Compliance-WORM tier cost per month?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Compliance-WORM tier costs $290 per month. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.9131,
+            "dense": 0.6946
+          }
+        ]
+      },
+      {
+        "idx": 13,
+        "doc": "03_wide_tables.md",
+        "question": "What is the IOPS ceiling for Standard-SSD in us-west-2?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The IOPS ceiling for Standard-SSD in us-west-2 is 3,000 IOPS. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.7751,
+            "dense": 0.7498
+          }
+        ]
+      },
+      {
+        "idx": 14,
+        "doc": "03_wide_tables.md",
+        "question": "Which storage tier offers 24/7 phone assistance?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The Ultra-NVMe storage tier in ap-south-1 offers 24/7 phone assistance. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.7633,
+            "dense": 0.7125
+          }
+        ]
+      },
+      {
+        "idx": 15,
+        "doc": "03_wide_tables.md",
+        "question": "How many days of backup history does ca-central-1 include?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The ca-central-1 region includes 21 days of backup history. [Source: 03_wide_tables.md, section: Apex Cloud — Regional Storage & Compute Tiers]",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.5642,
+            "dense": 0.6734
+          }
+        ]
+      },
+      {
+        "idx": 16,
+        "doc": "04_numbered_clauses.md",
+        "question": "How many supplier proposals are needed for a £15,000 tool?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "Three supplier proposals are needed for a £15,000 tool. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.1012,
+            "dense": 0.7261
+          }
+        ]
+      },
+      {
+        "idx": 17,
+        "doc": "04_numbered_clauses.md",
+        "question": "Can a SaaS vendor host customer logs in the United States?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "No, a SaaS vendor cannot host customer logs in the United States because data residency requires that customer telemetry processed by third-party SaaS tools must remain hosted within the United Kingdom or EEA. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.5836,
+            "dense": 0.7159
+          }
+        ]
+      },
+      {
+        "idx": 18,
+        "doc": "04_numbered_clauses.md",
+        "question": "By what method are approved supplier invoices paid?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Approved supplier invoices are paid by bank transfer. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.8979,
+            "dense": 0.7352
+          }
+        ]
+      },
+      {
+        "idx": 19,
+        "doc": "04_numbered_clauses.md",
+        "question": "Who must be alerted before a vendor delegates log access?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The security team must be alerted before a vendor delegates log access. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.1138,
+            "dense": 0.6989
+          }
+        ]
+      },
+      {
+        "idx": 20,
+        "doc": "04_numbered_clauses.md",
+        "question": "What happens if cancellation is sent 30 days before renewal?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Cancellation sent 30 days before renewal is not compliant with the termination notice requirement, which mandates at least 60 days' notice. [Source: 04_numbered_clauses.md, section: Vendor Procurement Charter]",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0207,
+            "dense": 0.642
+          }
+        ]
+      },
+      {
+        "idx": 21,
+        "doc": "05_faq.md",
+        "question": "How many weeks of full-pay parental leave are offered?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The enhanced parental leave pay is 16 weeks at full salary. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.9325,
+            "dense": 0.7493
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "doc": "05_faq.md",
+        "question": "How many unused PTO days can move to the next calendar year?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Up to 5 unused vacation days can move to the next calendar year. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.3995,
+            "dense": 0.6904
+          }
+        ]
+      },
+      {
+        "idx": 23,
+        "doc": "05_faq.md",
+        "question": "How often can staff claim the £350 home-office allowance?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "Staff can claim the £350 home-office allowance once every two years. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.9846,
+            "dense": 0.7546
+          }
+        ]
+      },
+      {
+        "idx": 24,
+        "doc": "05_faq.md",
+        "question": "Is interest charged on the annual train ticket loan?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "No interest is charged on the annual train ticket loan. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.369,
+            "dense": 0.6325
+          }
+        ]
+      },
+      {
+        "idx": 25,
+        "doc": "05_faq.md",
+        "question": "Who provides the voucher for an annual eye exam?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": false,
+        "answer": "The company provides the voucher for an annual eye exam. [Source: 05_faq.md, section: Employee Benefits — Frequently Asked Questions]",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.6457,
+            "dense": 0.6463
+          }
+        ]
+      },
+      {
+        "idx": 26,
+        "doc": "06_changelog.md",
+        "question": "What was the API rate limit prior to the May 2026 release?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The API rate limit prior to the May 2026 release was 120 requests per minute. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.2 (15 May 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9503,
+            "dense": 0.8018
+          }
+        ]
+      },
+      {
+        "idx": 27,
+        "doc": "06_changelog.md",
+        "question": "How long do OAuth access tokens remain valid in v4.1+?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "OAuth access tokens remain valid for 45 minutes in v4.1+. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.1 (10 January 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.961,
+            "dense": 0.7644
+          }
+        ]
+      },
+      {
+        "idx": 28,
+        "doc": "06_changelog.md",
+        "question": "Which endpoint gained cursor pagination in January 2026?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The /v2/invoices endpoint gained cursor pagination in January 2026. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.1 (10 January 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9653,
+            "dense": 0.6906
+          }
+        ]
+      },
+      {
+        "idx": 29,
+        "doc": "06_changelog.md",
+        "question": "What was the synchronous upload cap before v4.2?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": false,
+        "refused": false,
+        "correct": true,
+        "answer": "The synchronous upload cap before v4.2 was 50 MB. [Source: 06_changelog.md, section: Borealis API — Release History > Version 4.2 (15 May 2026)]",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.5114,
+            "dense": 0.6972
+          }
+        ]
+      },
+      {
+        "idx": 30,
+        "doc": "06_changelog.md",
+        "question": "When did version 4.2 ship?",
+        "answerable": true,
+        "fts_recall5": true,
+        "dense_recall5": true,
+        "fused_recall5": true,
+        "rerank_recall5": true,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": false,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.0027,
+            "dense": 0.6939
+          }
+        ]
+      },
+      {
+        "idx": 31,
+        "doc": null,
+        "question": "What is the deductible on Harbor Logistics fleet collision insurance?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.3516,
+            "dense": 0.706
+          }
+        ]
+      },
+      {
+        "idx": 32,
+        "doc": null,
+        "question": "What temperature are Meridian Lab cryogenic dewars stored at?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0199,
+            "dense": 0.7617
+          }
+        ]
+      },
+      {
+        "idx": 33,
+        "doc": null,
+        "question": "What is the cold-start latency for Apex Cloud Archive-Cold?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.3843,
+            "dense": 0.6888
+          }
+        ]
+      },
+      {
+        "idx": 34,
+        "doc": null,
+        "question": "Which executive signs off on purchases over £100,000?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0007,
+            "dense": 0.6606
+          },
+          {
+            "title": "05_faq.md",
+            "score": 0.0001,
+            "dense": 0.6045
+          }
+        ]
+      },
+      {
+        "idx": 35,
+        "doc": null,
+        "question": "Does the company reimburse gym memberships?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "05_faq.md",
+            "score": 0.0003,
+            "dense": 0.6308
+          },
+          {
+            "title": "04_numbered_clauses.md",
+            "score": 0.0,
+            "dense": 0.5863
+          },
+          {
+            "title": "02_bullets.md",
+            "score": 0.0,
+            "dense": 0.5861
+          },
+          {
+            "title": "01_narrative.md",
+            "score": 0.0,
+            "dense": 0.5811
+          },
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0,
+            "dense": 0.5255
+          }
+        ]
+      },
+      {
+        "idx": 36,
+        "doc": null,
+        "question": "When will Borealis API version 4.3 be released?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "06_changelog.md",
+            "score": 0.9147,
+            "dense": 0.8128
+          }
+        ]
+      },
+      {
+        "idx": 37,
+        "doc": null,
+        "question": "Are electric vans exempt from winter chain rules?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0904,
+            "dense": 0.73
+          }
+        ]
+      },
+      {
+        "idx": 38,
+        "doc": null,
+        "question": "How much does a replacement Meridian Lab keycard cost?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "02_bullets.md",
+            "score": 0.0046,
+            "dense": 0.6737
+          }
+        ]
+      },
+      {
+        "idx": 39,
+        "doc": null,
+        "question": "What encryption cipher does Apex Cloud Compliance-WORM use?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0159,
+            "dense": 0.666
+          },
+          {
+            "title": "06_changelog.md",
+            "score": 0.0051,
+            "dense": 0.6109
+          }
+        ]
+      },
+      {
+        "idx": 40,
+        "doc": null,
+        "question": "What is the mileage reimbursement rate for personal cars?",
+        "answerable": false,
+        "fts_recall5": null,
+        "dense_recall5": null,
+        "fused_recall5": null,
+        "rerank_recall5": null,
+        "gate_refused": false,
+        "model_refused": true,
+        "refused": true,
+        "correct": true,
+        "answer": "Not found in the documents.",
+        "retrieved_chunks": [
+          {
+            "title": "01_narrative.md",
+            "score": 0.0003,
+            "dense": 0.6489
+          },
+          {
+            "title": "05_faq.md",
+            "score": 0.0001,
+            "dense": 0.632
+          },
+          {
+            "title": "06_changelog.md",
+            "score": 0.0,
+            "dense": 0.5688
+          },
+          {
+            "title": "03_wide_tables.md",
+            "score": 0.0,
+            "dense": 0.5899
+          },
+          {
+            "title": "02_bullets.md",
+            "score": 0.0,
+            "dense": 0.5724
+          }
+        ]
+      }
+    ]
+  }
+}

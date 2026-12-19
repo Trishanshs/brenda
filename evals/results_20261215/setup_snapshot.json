@@ -1,0 +1,327 @@
+{
+  "timestamp_utc": "2026-12-14T23:02:36Z",
+  "macos_version": "26.5.2",
+  "macos_build": "25F84",
+  "cpu_brand": "Apple M4",
+  "ram_bytes": 17179869184,
+  "power_source": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7143523)\t95%; discharging; 12:15 remaining present: true",
+  "file_snapshot_count": 79,
+  "file_snapshot": {
+    "backend/__init__.py": {
+      "sha256": "4705c3e67c0b7f93f8bee641984f9c86d6d161669b51cae12846e933d736ae9c",
+      "size_bytes": 42
+    },
+    "backend/api/__init__.py": {
+      "sha256": "64df157b5b2d2164cf7587371b4cd582bf36b46bd2070181d3798ae10507c0d8",
+      "size_bytes": 38
+    },
+    "backend/api/chat.py": {
+      "sha256": "348ce957a0e31c2c6260155fa929578c31c0e74a2a9b4b5e1a5b2cdf7a02e159",
+      "size_bytes": 21012
+    },
+    "backend/api/dag.py": {
+      "sha256": "3a041a9f94e575b5cf413694ceed1b057093d13e5c51e133fbdbd1a08615e638",
+      "size_bytes": 2388
+    },
+    "backend/api/draft.py": {
+      "sha256": "85c3ac284059b270db1a87e8ca074fd52b4bb9111486f74d5e2810296f65919b",
+      "size_bytes": 1506
+    },
+    "backend/api/keys.py": {
+      "sha256": "95c390078894c6d7407b654e3afa4b0d10c1e95b10618f065a19d4b0552ac4a2",
+      "size_bytes": 2518
+    },
+    "backend/api/ledger.py": {
+      "sha256": "5f53eb3e28cc18e3fc1ffef5ae931ebf1f274e8fa7e420e0321fb3c620286737",
+      "size_bytes": 6069
+    },
+    "backend/api/mcp.py": {
+      "sha256": "135f7e95601f79699ab8817216ada1fa585d07a838f741a926baadf38959e665",
+      "size_bytes": 1899
+    },
+    "backend/api/rag.py": {
+      "sha256": "e658fd663f2852b13cde1134f1fd407e7817fb9158f7426dc3985c17155955a6",
+      "size_bytes": 4747
+    },
+    "backend/api/schemas.py": {
+      "sha256": "72f632b77e979869f5ab00e85e997ef8cedf7c8f4fb288eaccd84b7790ce5356",
+      "size_bytes": 3763
+    },
+    "backend/api/security_routes.py": {
+      "sha256": "337621392bd6f49ee45deaa393d4cef5cd5603b29ad14e392566d574cb935f9b",
+      "size_bytes": 3887
+    },
+    "backend/api/settings.py": {
+      "sha256": "cf4922d5d4a11471ddf5236c9059d9ceb51569bbc69ba92926b753c3dc0352ce",
+      "size_bytes": 964
+    },
+    "backend/api/site_architect.py": {
+      "sha256": "a87b8b11554cdff8a5ff8b06260faa4a7f67bf04bfdbd29db5857c18864ce918",
+      "size_bytes": 16625
+    },
+    "backend/api/sovereign.py": {
+      "sha256": "99dd2577686dc4cb68f764f84e26ba752902869b30367b49b88af6c7afaaaeaf",
+      "size_bytes": 15692
+    },
+    "backend/api/sovereign_docs.py": {
+      "sha256": "26486049a35c978926ee2803acb13bb364b2d8d25ab6e9f3b8e33bbb51c3b505",
+      "size_bytes": 21460
+    },
+    "backend/api/system.py": {
+      "sha256": "fe0f878713624cce7e0beaac4dbc55f4b7586cf745a5e5e05dca5088a6bfafb2",
+      "size_bytes": 4945
+    },
+    "backend/api/tunnel.py": {
+      "sha256": "c9575a914d6bc494163a570186e09b9873137f80f2be37f33045199bdf3e3371",
+      "size_bytes": 953
+    },
+    "backend/core/__init__.py": {
+      "sha256": "46197b0fe40493acf5d532c85f82b1630aff78b11a7be742bf3d1a203db5aefb",
+      "size_bytes": 78
+    },
+    "backend/core/brain_rag_engine.py": {
+      "sha256": "9859c653610001a6270e13dbfde634b49ea938433d816aeaa31cd18af5a47121",
+      "size_bytes": 16415
+    },
+    "backend/core/chat_parser.py": {
+      "sha256": "4021723aa2f40aa201a3aaefbd76113e176d980d7587e5a32ddd14e0152d7acb",
+      "size_bytes": 8207
+    },
+    "backend/core/context_budget.py": {
+      "sha256": "2ae8c0b35502a1ef5deab4e331d3188f45a9738e2e5a18967dc30cb0482c3dd1",
+      "size_bytes": 3769
+    },
+    "backend/core/dag_executor.py": {
+      "sha256": "332db7d761bdd153088ec4c2a1228b49521fc40df4e0908feff431644d2ce68a",
+      "size_bytes": 13111
+    },
+    "backend/core/first_run_seed.py": {
+      "sha256": "3c1cc349b6d1bd2dc66e5f8197bce9039059e14fde949d3b010dad5736cd0c53",
+      "size_bytes": 3149
+    },
+    "backend/core/hardware_profiler.py": {
+      "sha256": "c32a1d8ab38bcfc886d988a572ca34922c2d1efc3bfa7e06d0c38f792ba759d9",
+      "size_bytes": 12900
+    },
+    "backend/core/interactive_builder.py": {
+      "sha256": "ee82dc479623da0f116bf39e377ac3237433cbf8dcce12498cf329963df2b7d0",
+      "size_bytes": 36139
+    },
+    "backend/core/ledger_architect.py": {
+      "sha256": "94b5b864ef7a411e8626c140a0931514533352cc81fb1446b996e5ee00f5235c",
+      "size_bytes": 15681
+    },
+    "backend/core/llm_client.py": {
+      "sha256": "c0ac899cd7e533baf4603dd5984bf492a7c26544bf4d77dd4ec5928eb659755c",
+      "size_bytes": 5120
+    },
+    "backend/core/mcp_bridge.py": {
+      "sha256": "57f0633aa741f487939ca10120ef1c86c13f7875a937fc24173eeb61c20e58f2",
+      "size_bytes": 4641
+    },
+    "backend/core/model_downloader.py": {
+      "sha256": "8e4c03dc8bd2b5eb4371e9c7a32373a9ce361a194b9aa424afdb6de31e96b7ef",
+      "size_bytes": 12348
+    },
+    "backend/core/model_manager.py": {
+      "sha256": "5f7f823db4980c5cab8b1cf2e9bf58a160390a10ae2bc776030958b9f1d189be",
+      "size_bytes": 3901
+    },
+    "backend/core/rag_service.py": {
+      "sha256": "9ca49b12782e6b7e1f8e19ebdceb8c0fdfaa89e0040744b1ae97fd2ce13480ae",
+      "size_bytes": 5322
+    },
+    "backend/core/site_architect/__init__.py": {
+      "sha256": "0f7a88481690076827fd72b8e7951f07e583e58b2b69798a13a3b6a9653c84a9",
+      "size_bytes": 307
+    },
+    "backend/core/site_architect/content_validator.py": {
+      "sha256": "5d6793cdcd61943be2d17b7f366dfa585cd9b25b436cbb929e0943f5c7e1792d",
+      "size_bytes": 27721
+    },
+    "backend/core/site_architect/icon_registry.py": {
+      "sha256": "be562ed255689b16f3f6e33bf6ed458274ecb4d41f75c651a20763ac66a046df",
+      "size_bytes": 9218
+    },
+    "backend/core/site_architect/image_sourcer.py": {
+      "sha256": "f820ef0f31bc6506f4acdaa3ef93adcd65ccc6e1e9fb4b9ff59a09dd02c13ae7",
+      "size_bytes": 24590
+    },
+    "backend/core/site_architect/llm_client.py": {
+      "sha256": "8071e6d59a8663d2ebf2b98e815741ebd6161c5b1b156da7a8a9d5373cffb105",
+      "size_bytes": 1794
+    },
+    "backend/core/site_architect/motion_presets.py": {
+      "sha256": "ba8121270079228cdf2f7693fe86ad68a65fe1ccf421bdc3b1631463c9f86d79",
+      "size_bytes": 10226
+    },
+    "backend/core/site_architect/prompter_layer.py": {
+      "sha256": "c0b8033c339f75d3b88289cae5cc7aecddc72e7c4fd81dd8098b690ae028166b",
+      "size_bytes": 170370
+    },
+    "backend/core/site_architect/site_theme_packs.py": {
+      "sha256": "ae6adfa8b9e6e90cbe017c625ec9eac61fb87a70e23258b2bb81ea2005afbfc0",
+      "size_bytes": 53443
+    },
+    "backend/core/tool_registry.py": {
+      "sha256": "a56ab090256bdfe45458c53b9a8ba8272dda225f511ac710363af7b2b1cec710",
+      "size_bytes": 4707
+    },
+    "backend/core/tunnel_manager.py": {
+      "sha256": "3de8673e7ced719a2ad83b9ba467e2f6d620995d2c4754436ed57d68dd2f0b29",
+      "size_bytes": 10631
+    },
+    "backend/core/web_fetch.py": {
+      "sha256": "3ae9175523a0e51ebb4a224f2abecc48587c4dfa3128b010364cc47911593696",
+      "size_bytes": 3078
+    },
+    "backend/image_service/__init__.py": {
+      "sha256": "e31ac23f2da73e32f4a063d10b26284718c966bd2a7b42b9aaf80f62977343f1",
+      "size_bytes": 79
+    },
+    "backend/image_service/api.py": {
+      "sha256": "1f01d7cf18dbd68bab99268ad017dd9ed791e96de9fdce6adc92ef6296cb4daf",
+      "size_bytes": 3561
+    },
+    "backend/image_service/chat_intent_router.py": {
+      "sha256": "309389dd3e30d1f4d9f3e953c91018879b3bdd408e38da2bae6c3a9a1e6cdf15",
+      "size_bytes": 3526
+    },
+    "backend/image_service/engine.py": {
+      "sha256": "47f99419da38c959243168fa87f0c58531d583249c4da725443f0a5e72d3c2f0",
+      "size_bytes": 13984
+    },
+    "backend/image_service/flux_prompter.py": {
+      "sha256": "53c21cb1102c83633a4eca7339f2ab907dc1cd125f873b29ae7e8afd0a6fd8a5",
+      "size_bytes": 3293
+    },
+    "backend/image_service/flux_runner.py": {
+      "sha256": "14c7b4356f6a9a3538213ef7839aac4e34efac6cdf8f815710c6c7a993c775c6",
+      "size_bytes": 4282
+    },
+    "backend/image_service/ram_manager.py": {
+      "sha256": "d7f0ad9169169e8e4d68904412e8e8dd8be87e963cb56b1136ca5fd2bfce3f00",
+      "size_bytes": 4591
+    },
+    "backend/image_service/registry.py": {
+      "sha256": "48446bdd266dc8ea9197e8df1d43c2f8884f3c08dc43799c2672f06da1f38d7b",
+      "size_bytes": 1537
+    },
+    "backend/image_service/schemas.py": {
+      "sha256": "06a48eae6f302d4d1327b786e9f862a33ab1e43a818a103fb55a793e9f6e647b",
+      "size_bytes": 1555
+    },
+    "backend/main.py": {
+      "sha256": "f75a2d86e3ca54480ac6133463df98dcc094b934466a9c33a748e220aba055ea",
+      "size_bytes": 2447
+    },
+    "backend/runtime.py": {
+      "sha256": "b44cd01418184f76510402398cbba19adf8d76e2b0b989c273070ae91ff9dbd7",
+      "size_bytes": 2975
+    },
+    "backend/security/__init__.py": {
+      "sha256": "92c95e542f35696d0e593d3d989c8fb95a82698a68ba4ac2b916236cd5190918",
+      "size_bytes": 102
+    },
+    "backend/security/confirm_store.py": {
+      "sha256": "c8b171521db3ac772d2e1293ffe11a89cc18229d157a646bd67663a30a0f07e0",
+      "size_bytes": 4702
+    },
+    "backend/security/sql_guard.py": {
+      "sha256": "fa61947c94f0d7da03828bea6663d662fffde4c74de4a86526817c539a0414ff",
+      "size_bytes": 4102
+    },
+    "backend/security/taint.py": {
+      "sha256": "090a53ae6b62205681c2a389ea40a8c21c8db3061abc8f9dbfd7268ec27dd184",
+      "size_bytes": 3980
+    },
+    "backend/security/toctou.py": {
+      "sha256": "970aba204314d962a55b6c28c13198a958f12c4f626d1120efa8d225cf927b33",
+      "size_bytes": 7692
+    },
+    "backend/security/tool_audit.py": {
+      "sha256": "ff6a795da55f54be7c18cf09f67e5b548f38c9c66dfbce6ebd22e2dd75c5d78b",
+      "size_bytes": 1713
+    },
+    "backend/storage/__init__.py": {
+      "sha256": "3e4569642f3783badfedfd648fc636ae3060c8e9e95f0ee294782278fdd19efe",
+      "size_bytes": 66
+    },
+    "backend/storage/audit_db.py": {
+      "sha256": "e3b12fb8863796448610adfb3a6455901b12e096e0306c3729d47317aeda22bf",
+      "size_bytes": 3937
+    },
+    "backend/storage/sd_docs_mixin.py": {
+      "sha256": "e339a9e7a8378e2160284d6cfffbf0e629f591d8c268032da0c1944bffaab42f",
+      "size_bytes": 33678
+    },
+    "backend/storage/sd_ledger_mixin.py": {
+      "sha256": "43f4b44a6e9bf04bfd0a3ed9e6c1a4fa0b7d9f950ac5d64aa4852ff0fb947d55",
+      "size_bytes": 76987
+    },
+    "backend/storage/sovereign_db.py": {
+      "sha256": "e31a642ca639e51e7dde5a432eb6b1a09819880fad45db00ee83c8bb3a2f2213",
+      "size_bytes": 37521
+    },
+    "backend/storage/vector_store.py": {
+      "sha256": "8cf8f52c8280186021be6d2a5d69b54023c6f35cd0d14267197bee99a804843a",
+      "size_bytes": 7649
+    },
+    "backend/tests/test_api_keys.py": {
+      "sha256": "5fa3aad2fa1316154ce4d0ddebb6f1d5468f8b91baf8661725171e55abf3b076",
+      "size_bytes": 2911
+    },
+    "backend/tests/test_api_regression.py": {
+      "sha256": "9fa84b12c71fbab991259f0682ec88e05ef6a1168196f8bffe7eae49eb892a3c",
+      "size_bytes": 6043
+    },
+    "backend/tests/test_brain_rag.py": {
+      "sha256": "f2bf7d39de8b6cd0fcfa081747b22ee1da7046dfccaae54591293a7e7abb7733",
+      "size_bytes": 2937
+    },
+    "backend/tests/test_chat_and_image.py": {
+      "sha256": "51d207b2f3801ed55bcfa46629badcf0cbc4bfd2d53d79663ea9990bef413b65",
+      "size_bytes": 6841
+    },
+    "backend/tests/test_onboarding_and_hardware.py": {
+      "sha256": "8e4abbe59ccb63d2fb1e3a3e0668da7f5800c53322ebcf1a808413875f901f9f",
+      "size_bytes": 8136
+    },
+    "backend/tests/test_security_kernel.py": {
+      "sha256": "6043407bb69c8b9327f8dda87a8ed87faaa0bc28aa0a6b4d12cd6a9a3a28455c",
+      "size_bytes": 5440
+    },
+    "backend/tests/test_sovereign_docs.py": {
+      "sha256": "894d7a77124e73e8561144d3b78352542dabbfe35a7791cf892e7621f4c833b5",
+      "size_bytes": 2479
+    },
+    "backend/tests/test_sovereign_ledger.py": {
+      "sha256": "093a1c6875338916763377132ae7f8c475251702c287827ddda01c0b0c5c2836",
+      "size_bytes": 2083
+    },
+    "desktop/src-tauri/src/lib.rs": {
+      "sha256": "c01e1a31566dfb263b45e27f7e75fa5f9c7949c2e1a5b99299eabbc778c09e0a",
+      "size_bytes": 12685
+    },
+    "desktop/src-tauri/src/main.rs": {
+      "sha256": "dde90dca412b26040b3db3bc2f20dd178b6fb233b39709ebc20bc3f6c3e6d2ae",
+      "size_bytes": 105
+    },
+    "models/coder.gguf": {
+      "size_bytes": 4683073504,
+      "mtime": 1796932451.5305343
+    },
+    "models/nomic-embed.gguf": {
+      "size_bytes": 84106624,
+      "mtime": 1796932372.2649565
+    },
+    "models/reasoner.gguf": {
+      "size_bytes": 4683073248,
+      "mtime": 1796932459.943633
+    },
+    "models/router.gguf": {
+      "size_bytes": 1646573312,
+      "mtime": 1796932372.1435637
+    }
+  }
+}

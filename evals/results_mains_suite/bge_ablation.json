@@ -1,0 +1,29 @@
+{
+  "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=7143523)\t91%; discharging; 9:30 remaining present: true",
+  "starting_swap": "vm.swapusage: total = 6144.00M  used = 4565.44M  free = 1578.56M  (encrypted)",
+  "device": "mps",
+  "cases": [
+    {
+      "doc": "02_bullets.md",
+      "query": "When does an unused door pass stop working?",
+      "exact_reranker_text": "02_bullets.md | Meridian Lab — Biosafety & Access Rules\n[Document: 02_bullets.md | Section: Meridian Lab — Biosafety & Access Rules | Page: 1]\n- Eye protection: polycarbonate safety goggles must be worn inside all laser bays at all times.\n- Keycard expiration: electronic building badges deactivate automatically after 60 days without a swipe.\n- Cryogenic storage: liquid nitrogen dewars may only be transported in the freight elevator, never in passenger lifts.\n- Waste disposal: sharps containers must be sealed and replaced once they reach three-quarters capacity.\n- Visitor escort: external contractors require a badged staff escort and must sign out before 6:30 pm.",
+      "scores": {
+        "with_meta_512_default_fp16": 0.000503,
+        "no_meta_512_default_fp16": 0.000411,
+        "with_meta_1024_default_fp16": 0.000503,
+        "with_meta_512_float32": 0.000503
+      }
+    },
+    {
+      "doc": "03_wide_tables.md",
+      "query": "What is the monthly price of the Mumbai ultra-fast NVMe tier?",
+      "exact_reranker_text": "03_wide_tables.md | Apex Cloud — Regional Storage & Compute Tiers\n[Document: 03_wide_tables.md | Section: Apex Cloud — Regional Storage & Compute Tiers | Page: 1]\n| Region | Tier Name | Monthly Cost (USD) | IOPS Cap | Backup Retention | SLA Uptime | Support Window |\n|---|---|---|---|---|---|---|\n| us-west-2 | Standard-SSD | $120 | 3,000 | 14 days | 99.9% | Business hours |\n| eu-central-1 | Archive-Cold | $35 | 500 | 90 days | 99.5% | Next business day |\n| ap-south-1 | Ultra-NVMe | $410 | 25,000 | 30 days | 99.99% | 24/7 phone |\n| ca-central-1 | Burst-GP | $185 | 8,000 | 21 days | 99.95% | 12/5 chat |\n| eu-west-1 | Compliance-WORM | $290 | 4,000 | 365 days | 99.99% | 24/7 dedicated |",
+      "scores": {
+        "with_meta_512_default_fp16": 0.235812,
+        "no_meta_512_default_fp16": 0.379896,
+        "with_meta_1024_default_fp16": 0.235812,
+        "with_meta_512_float32": 0.236483
+      }
+    }
+  ]
+}

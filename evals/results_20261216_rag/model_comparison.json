@@ -1,0 +1,56 @@
+[
+  {
+    "embed": "nomic",
+    "rerank": "bge",
+    "recall_at_5": 0.925,
+    "mrr_at_5": 0.925,
+    "reindex_ms": 137.78,
+    "median_search_ms": 960.77,
+    "python_rss_mb": 286.7
+  },
+  {
+    "embed": "nomic",
+    "rerank": "qwen3",
+    "recall_at_5": 0.35,
+    "mrr_at_5": 0.35,
+    "reindex_ms": 138.74,
+    "median_search_ms": 2734.41,
+    "python_rss_mb": 247.1
+  },
+  {
+    "embed": "qwen3",
+    "rerank": "bge",
+    "recall_at_5": 0.5,
+    "mrr_at_5": 0.5,
+    "reindex_ms": 9052.59,
+    "median_search_ms": 1166.56,
+    "python_rss_mb": 2083.8
+  },
+  {
+    "embed": "qwen3",
+    "rerank": "qwen3",
+    "recall_at_5": 0.2,
+    "mrr_at_5": 0.2,
+    "reindex_ms": 7956.02,
+    "median_search_ms": 3370.16,
+    "python_rss_mb": 131.9
+  },
+  {
+    "embed": "gemma2",
+    "rerank": "bge",
+    "recall_at_5": 0.925,
+    "mrr_at_5": 0.925,
+    "reindex_ms": 9159.13,
+    "median_search_ms": 1086.5,
+    "python_rss_mb": 3669.9
+  },
+  {
+    "embed": "gemma2",
+    "rerank": "qwen3",
+    "recall_at_5": 0.2,
+    "mrr_at_5": 0.2,
+    "reindex_ms": 8569.3,
+    "median_search_ms": 2829.6,
+    "python_rss_mb": 987.1
+  }
+]

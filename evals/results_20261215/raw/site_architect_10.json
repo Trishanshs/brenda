@@ -1,0 +1,3932 @@
+{
+  "summary": {
+    "n": 10,
+    "generated_ok": 10,
+    "injected_ok": 10,
+    "built_ok": 10,
+    "rendered_ok": 10,
+    "total_broken_imgs": 0
+  },
+  "sites": [
+    {
+      "id": "site_01",
+      "prompt": "Build a minimalist architectural studio portfolio called Studio Kanso with warm stone tones and a 3-project showcase.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 492,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.58,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "Studio Kanso"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Minimalist"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Architectural Studio"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Warm Stone Tones, 3 Projects"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "View Projects"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Contact Us"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Minimalist Studio",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Minimalist Studio"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Warm stone tones and a 3-project showcase."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Minimalist Studio"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Project 1"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Warm stone tones, minimalist design."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Project 2"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Warm stone tones, minimalist design."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Project 3"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Warm stone tones, minimalist design."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Minimalist Studio"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Warm Stone Tones"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Minimalist Studio"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 Studio Kanso"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_02",
+      "prompt": "Create a SaaS landing page for MetricPulse, a real-time observability platform for Kubernetes teams, dark slate theme.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 680,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.74,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "MetricPulse"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Real-time Observability"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Optimize Kubernetes Performance with MetricPulse"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Dark Slate Theme for Enhanced Visibility"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Get Started"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Learn More"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Kubernetes Observability",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Kubernetes Observability"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Monitor and analyze Kubernetes clusters for optimal performance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Why MetricPulse?"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Real-time Insights"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Receive instant updates on your Kubernetes cluster's performance."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Seamless Integration"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Integrate with your existing monitoring tools for a unified view."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Customizable Dashboards"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Create and customize dashboards to suit your team's needs."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Real-time Performance"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Scalability"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Future-Proofing"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 MetricPulse"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_03",
+      "prompt": "Design an artisan coffee roastery website for Ember & Bean with origin stories, roast profiles, and wholesale inquiry CTA.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 562,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.29,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "Ember & Bean"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Coffee"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Discover the Origin of Your Brew"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Explore Roast Profiles and Connect with Wholesale Buyers"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Explore Roasts"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Contact Us"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Ember & Bean Coffee",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Ember & Bean Coffee"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Crafted with Passion, Served Worldwide"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Roast Profiles"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Dark Roast"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Rich and\u9971\u6ee1, with a bold flavor profile."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Light Roast"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Smooth and balanced, ideal for everyday drinking."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Medium Roast"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "A balanced blend, perfect for a variety of tastes."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Coffee Quality"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Coffee Origin"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Coffee Sustainability"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 Ember & Bean"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_04",
+      "prompt": "Build a boutique cybersecurity consultancy site for Bastion Labs featuring SOC2, penetration testing, and incident response.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 631,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.59,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "Bastion Labs"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Cybersecurity"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Transform Your Cybersecurity Strategy"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Expert Services for SOC2, Penetration Testing, and Incident Response"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Learn More"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Contact Us"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Bastion Labs",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Bastion Labs"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Your Trusted Cybersecurity Partner"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Services"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "SOC2 Compliance"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Achieve SOC2 certification for enhanced security and trust."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Penetration Testing"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Identify vulnerabilities and protect your systems from cyber threats."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Incident Response"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Proactively manage and recover from cybersecurity incidents."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Certifications"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Years of Experience"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Latest Technology"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 Bastion Labs"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_05",
+      "prompt": "Create a modern dental clinic website for Harbor Dental Care with patient booking, services grid, and doctor bios.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 497,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 7.84,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "Harbor Dental Care"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Book an Appointment"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Experience the Future of Dentistry"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Book Your Appointment Today"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Book Now"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Learn More"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Our Services",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Our Services"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Discover the Best in Dental Care"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Our Team"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Dr. Emily Chen"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Expert in Restorative Dentistry"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Dr. Michael Lee"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Specialist in Implant Dentistry"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Dr. Sarah Johnson"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Crown and Bridge Specialist"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Patient Satisfaction"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "98%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Doctor Rating"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Years in Practice"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 Harbor Dental Care"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_06",
+      "prompt": "Design a personal portfolio for a Staff Product Designer named Maya Lin showcasing mobile design systems.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 767,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.7,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "Maya Lin Design"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Mobile Design Systems"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Empowering Designers with Modern Mobile Systems"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Transform your mobile design with Maya Lin\u2019s cutting-edge solutions."
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Download Now"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Get Started"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Mobile Design Systems",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Mobile Design Systems"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Unlock the future of mobile design with Maya Lin\u2019s innovative tools."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Explore Our Solutions"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "UX Design for Mobile"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Customize user experience for seamless interactions on mobile devices."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Responsive Design Framework"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Ensure your mobile app is accessible on all screen sizes with our responsive design."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Accessibility Tools"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Make your app accessible to all users with our comprehensive accessibility features."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Accessibility"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "User Experience"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Innovation"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 Maya Lin Design"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_07",
+      "prompt": "Build a clean fintech treasury dashboard marketing site for VaultFlow with compliance metrics and enterprise pricing.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 619,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.24,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "VaultFlow"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Compliance"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Secure Your Financial Future with VaultFlow"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Transparent Treasury Dashboards for Enterprise Compliance"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Get Started"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Learn More"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Secure Your Financial Future",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Secure Your Financial Future"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Transparent Treasury Dashboards for Enterprise Compliance"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Compliance and Security"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Form & Material"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Crafted with pure inputs and deliberate proportion."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Small-Batch Precision"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Measured execution with zero unnecessary ornament."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Lasting Utility"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Built for everyday clarity and enduring performance."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Compliance"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Enterprise"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Future-proof"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 VaultFlow"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_08",
+      "prompt": "Create an independent bookshop and cafe site for Paper & Pine in Portland with reading events and curated picks.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 534,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.25,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "Paper & Pine"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Read"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Discover Your Next Favorite Book"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Join Us for Reading Events and Curated Picks"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Shop Now"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Join Us"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Paper & Pine",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Paper & Pine"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Portland's Independent Bookshop and Cafe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Events & Picks"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Local Authors"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Meet and mingle with local authors at our monthly events."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Book Club"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Join our book club for discussions and book swaps."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "New Releases"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Browse our curated picks and new arrivals."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Bookshop and Cafe"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Portland"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Independent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 Paper & Pine"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_09",
+      "prompt": "Design a robotics hardware startup page for KineticWorks highlighting warehouse automation specs and safety metrics.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 831,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.94,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "KineticWorks"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Automation"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Revolutionizing Warehouse Operations with KineticWorks"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "Introducing the Future of Automation: High-Quality, Safe, and Efficient Warehouse Solutions"
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Learn More"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Contact Us"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Warehouse Automation",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Warehouse Automation"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "Transform your warehouse operations with KineticWorks' cutting-edge solutions."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Key Features"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Robust Automation"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Intelligent robotics and AI-driven systems optimize warehouse processes with precision and speed."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Safety First"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "KineticWorks prioritizes safety with advanced safety protocols and continuous training for all team members."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Scalable Solutions"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Flexible and scalable solutions cater to the unique needs of various warehouse sizes and operations."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "100%"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Automation Efficiency"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24+"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Team Safety"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Future Ready"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 KineticWorks"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "site_10",
+      "prompt": "Build a climate analytics platform site for TerraGrid tracking grid decarbonization and battery storage capacity.",
+      "gen_ok": true,
+      "inject_ok": true,
+      "build_ok": true,
+      "render_ok": true,
+      "text_len": 814,
+      "has_h1": true,
+      "broken_imgs": 0,
+      "page_errors": [],
+      "console_errors": [],
+      "elapsed_s": 8.76,
+      "error": null,
+      "payload": {
+        "type": "Div",
+        "props": {
+          "className": "min-h-screen bg-[#FAF8F5] text-[#141413] font-sans"
+        },
+        "children": [
+          {
+            "type": "Header",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-5 max-w-6xl mx-auto flex items-center justify-between gap-4"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "text-lg font-bold tracking-tight font-sans"
+                },
+                "content": "TerraGrid"
+              },
+              {
+                "type": "Nav",
+                "props": {
+                  "className": "flex items-center gap-6 px-4 py-2 border border-[#1F2937]/20 bg-white/60 backdrop-blur-md rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#work",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Work"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#practice",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Practice"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#journal",
+                      "className": "text-xs font-medium hover:text-[#1F2937] transition-colors"
+                    },
+                    "content": "Journal"
+                  },
+                  {
+                    "type": "A",
+                    "props": {
+                      "href": "#contact",
+                      "className": "bg-[#1F2937] text-[#FAF8F5] px-4 py-1.5 text-xs font-medium rounded-lg"
+                    },
+                    "content": "Contact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-7 flex flex-col items-start gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Span",
+                    "props": {
+                      "className": "text-xs uppercase tracking-widest text-[#1F2937] font-semibold"
+                    },
+                    "content": "Grid Decarbonization"
+                  },
+                  {
+                    "type": "H1",
+                    "props": {
+                      "className": "text-5xl md:text-7xl font-semibold tracking-tight leading-[1.04] font-sans"
+                    },
+                    "content": "Track Your Grid's Path to a Greener Future"
+                  },
+                  {
+                    "type": "P",
+                    "props": {
+                      "className": "text-base md:text-lg max-w-xl opacity-80 leading-relaxed"
+                    },
+                    "content": "With TerraGrid's Climate Analytics Platform, Monitor Decarbonization and Battery Storage Capacity."
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex flex-wrap items-center gap-4 pt-2"
+                    },
+                    "children": [
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#collection",
+                          "className": "bg-[#1F2937] text-[#FAF8F5] px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Get Started"
+                      },
+                      {
+                        "type": "A",
+                        "props": {
+                          "href": "#practice",
+                          "className": "border border-[#1F2937]/20 px-6 py-3 text-sm font-medium rounded-lg"
+                        },
+                        "content": "Learn More"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "lg:col-span-5 border border-[#1F2937]/20 bg-white/60 p-4 rounded-xl"
+                },
+                "children": [
+                  {
+                    "type": "Img",
+                    "props": {
+                      "src": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                      "alt": "Climate Analytics Platform",
+                      "className": "w-full h-80 object-cover rounded-xl mb-4"
+                    }
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "flex items-center justify-between px-1"
+                    },
+                    "children": [
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-lg font-semibold font-sans"
+                        },
+                        "content": "Climate Analytics Platform"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs text-[#1F2937] font-medium"
+                        },
+                        "content": "TerraGrid's platform helps you track and optimize your grid's decarbonization efforts and battery storage capacity."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "collection",
+              "className": "border-b border-[#1F2937]/20 px-8 py-20 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "H2",
+                "props": {
+                  "className": "text-3xl md:text-4xl font-semibold tracking-tight mb-10 font-sans"
+                },
+                "content": "Grid Decarbonization"
+              },
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "01"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Decarbonization Dashboard"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Visualize your grid's progress towards a cleaner energy future."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "02"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Battery Storage Optimization"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Maximize your battery storage capacity for renewable energy use."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border border-[#1F2937]/20 bg-white/60 p-7 rounded-xl flex flex-col justify-between gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "text-xs font-semibold tracking-widest text-[#1F2937]"
+                        },
+                        "content": "03"
+                      },
+                      {
+                        "type": "H3",
+                        "props": {
+                          "className": "text-xl font-semibold tracking-tight font-sans"
+                        },
+                        "content": "Carbon Footprint Analysis"
+                      },
+                      {
+                        "type": "P",
+                        "props": {
+                          "className": "text-sm opacity-75 leading-relaxed"
+                        },
+                        "content": "Understand your grid's carbon footprint and identify areas for improvement."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Section",
+            "props": {
+              "id": "practice",
+              "className": "border-b border-[#1F2937]/20 px-8 py-14 max-w-6xl mx-auto"
+            },
+            "children": [
+              {
+                "type": "Div",
+                "props": {
+                  "className": "grid grid-cols-1 md:grid-cols-3 gap-8"
+                },
+                "children": [
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "Real-time Data"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Technology"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "24/7 Monitoring"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Technology"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Div",
+                    "props": {
+                      "className": "border-l border-[#1F2937]/20 pl-6"
+                    },
+                    "children": [
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-3xl md:text-4xl font-semibold tracking-tight font-sans text-[#1F2937]"
+                        },
+                        "content": "2026"
+                      },
+                      {
+                        "type": "Span",
+                        "props": {
+                          "className": "block text-xs uppercase tracking-wider opacity-70 mt-1"
+                        },
+                        "content": "Vision"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "props": {
+              "id": "contact",
+              "className": "px-8 py-12 max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs opacity-75"
+            },
+            "children": [
+              {
+                "type": "Span",
+                "props": {
+                  "className": "font-semibold font-sans"
+                },
+                "content": "\u00a9 TerraGrid"
+              },
+              {
+                "type": "Span",
+                "props": {},
+                "content": "Built with Brenda Site Architect"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "doc": "01_alder_finance.md",
+    "question": "Within how many hours must Finance escalations at Alder be resolved?",
+    "expected": "6 hours"
+  },
+  {
+    "doc": "01_alder_finance.md",
+    "question": "What is the quarterly spending ceiling for Finance at the Alder campus?",
+    "expected": "£1250"
+  },
+  {
+    "doc": "02_alder_security.md",
+    "question": "Within how many hours must Security escalations at Alder be resolved?",
+    "expected": "8 hours"
+  },
+  {
+    "doc": "02_alder_security.md",
+    "question": "What is the quarterly spending ceiling for Security at the Alder campus?",
+    "expected": "£1500"
+  },
+  {
+    "doc": "03_alder_logistics.md",
+    "question": "Within how many hours must Logistics escalations at Alder be resolved?",
+    "expected": "10 hours"
+  },
+  {
+    "doc": "03_alder_logistics.md",
+    "question": "What is the quarterly spending ceiling for Logistics at the Alder campus?",
+    "expected": "£1750"
+  },
+  {
+    "doc": "04_alder_facilities.md",
+    "question": "Within how many hours must Facilities escalations at Alder be resolved?",
+    "expected": "12 hours"
+  },
+  {
+    "doc": "04_alder_facilities.md",
+    "question": "What is the quarterly spending ceiling for Facilities at the Alder campus?",
+    "expected": "£2000"
+  },
+  {
+    "doc": "05_birch_finance.md",
+    "question": "Within how many hours must Finance escalations at Birch be resolved?",
+    "expected": "14 hours"
+  },
+  {
+    "doc": "05_birch_finance.md",
+    "question": "What is the quarterly spending ceiling for Finance at the Birch campus?",
+    "expected": "£2250"
+  },
+  {
+    "doc": "06_birch_security.md",
+    "question": "Within how many hours must Security escalations at Birch be resolved?",
+    "expected": "16 hours"
+  },
+  {
+    "doc": "06_birch_security.md",
+    "question": "What is the quarterly spending ceiling for Security at the Birch campus?",
+    "expected": "£2500"
+  },
+  {
+    "doc": "07_birch_logistics.md",
+    "question": "Within how many hours must Logistics escalations at Birch be resolved?",
+    "expected": "4 hours"
+  },
+  {
+    "doc": "07_birch_logistics.md",
+    "question": "What is the quarterly spending ceiling for Logistics at the Birch campus?",
+    "expected": "£2750"
+  },
+  {
+    "doc": "08_birch_facilities.md",
+    "question": "Within how many hours must Facilities escalations at Birch be resolved?",
+    "expected": "6 hours"
+  },
+  {
+    "doc": "08_birch_facilities.md",
+    "question": "What is the quarterly spending ceiling for Facilities at the Birch campus?",
+    "expected": "£3000"
+  },
+  {
+    "doc": "09_cedar_finance.md",
+    "question": "Within how many hours must Finance escalations at Cedar be resolved?",
+    "expected": "8 hours"
+  },
+  {
+    "doc": "09_cedar_finance.md",
+    "question": "What is the quarterly spending ceiling for Finance at the Cedar campus?",
+    "expected": "£3250"
+  },
+  {
+    "doc": "10_cedar_security.md",
+    "question": "Within how many hours must Security escalations at Cedar be resolved?",
+    "expected": "10 hours"
+  },
+  {
+    "doc": "10_cedar_security.md",
+    "question": "What is the quarterly spending ceiling for Security at the Cedar campus?",
+    "expected": "£3500"
+  },
+  {
+    "doc": "11_cedar_logistics.md",
+    "question": "Within how many hours must Logistics escalations at Cedar be resolved?",
+    "expected": "12 hours"
+  },
+  {
+    "doc": "11_cedar_logistics.md",
+    "question": "What is the quarterly spending ceiling for Logistics at the Cedar campus?",
+    "expected": "£3750"
+  },
+  {
+    "doc": "12_cedar_facilities.md",
+    "question": "Within how many hours must Facilities escalations at Cedar be resolved?",
+    "expected": "14 hours"
+  },
+  {
+    "doc": "12_cedar_facilities.md",
+    "question": "What is the quarterly spending ceiling for Facilities at the Cedar campus?",
+    "expected": "£4000"
+  },
+  {
+    "doc": "13_delta_finance.md",
+    "question": "Within how many hours must Finance escalations at Delta be resolved?",
+    "expected": "16 hours"
+  },
+  {
+    "doc": "13_delta_finance.md",
+    "question": "What is the quarterly spending ceiling for Finance at the Delta campus?",
+    "expected": "£4250"
+  },
+  {
+    "doc": "14_delta_security.md",
+    "question": "Within how many hours must Security escalations at Delta be resolved?",
+    "expected": "4 hours"
+  },
+  {
+    "doc": "14_delta_security.md",
+    "question": "What is the quarterly spending ceiling for Security at the Delta campus?",
+    "expected": "£4500"
+  },
+  {
+    "doc": "15_delta_logistics.md",
+    "question": "Within how many hours must Logistics escalations at Delta be resolved?",
+    "expected": "6 hours"
+  },
+  {
+    "doc": "15_delta_logistics.md",
+    "question": "What is the quarterly spending ceiling for Logistics at the Delta campus?",
+    "expected": "£4750"
+  },
+  {
+    "doc": "16_delta_facilities.md",
+    "question": "Within how many hours must Facilities escalations at Delta be resolved?",
+    "expected": "8 hours"
+  },
+  {
+    "doc": "16_delta_facilities.md",
+    "question": "What is the quarterly spending ceiling for Facilities at the Delta campus?",
+    "expected": "£5000"
+  },
+  {
+    "doc": "17_elm_finance.md",
+    "question": "Within how many hours must Finance escalations at Elm be resolved?",
+    "expected": "10 hours"
+  },
+  {
+    "doc": "17_elm_finance.md",
+    "question": "What is the quarterly spending ceiling for Finance at the Elm campus?",
+    "expected": "£5250"
+  },
+  {
+    "doc": "18_elm_security.md",
+    "question": "Within how many hours must Security escalations at Elm be resolved?",
+    "expected": "12 hours"
+  },
+  {
+    "doc": "18_elm_security.md",
+    "question": "What is the quarterly spending ceiling for Security at the Elm campus?",
+    "expected": "£5500"
+  },
+  {
+    "doc": "19_elm_logistics.md",
+    "question": "Within how many hours must Logistics escalations at Elm be resolved?",
+    "expected": "14 hours"
+  },
+  {
+    "doc": "19_elm_logistics.md",
+    "question": "What is the quarterly spending ceiling for Logistics at the Elm campus?",
+    "expected": "£5750"
+  },
+  {
+    "doc": "20_elm_facilities.md",
+    "question": "Within how many hours must Facilities escalations at Elm be resolved?",
+    "expected": "16 hours"
+  },
+  {
+    "doc": "20_elm_facilities.md",
+    "question": "What is the quarterly spending ceiling for Facilities at the Elm campus?",
+    "expected": "£6000"
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "doc": "01_narrative.md",
+    "question": "What distance behind a stalled vehicle must warning cones be set?",
+    "expected": "fifty meters",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "Which fluids are permitted purchases on a fleet fuel card?",
+    "expected": "diesel and windshield washer fluid",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "Do clear skies exempt drivers from carrying snow chains in winter?",
+    "expected": "No, mandatory regardless of forecasts",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "Where are fleet brake and tire checkups performed?",
+    "expected": "at an authorized depot",
+    "answerable": true
+  },
+  {
+    "doc": "01_narrative.md",
+    "question": "Can a driver start a new route after six hours of rest?",
+    "expected": "No, continuous eight-hour rest required",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "Are cryogenic canisters allowed in normal staff elevators?",
+    "expected": "No, freight elevator only",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "Can a visiting technician wander the lab unescorted?",
+    "expected": "No, requires a badged staff escort",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "How many days of non-use trigger automatic badge deactivation?",
+    "expected": "60 days",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "When are safety glasses optional inside laser bays?",
+    "expected": "Never; at all times",
+    "answerable": true
+  },
+  {
+    "doc": "02_bullets.md",
+    "question": "What must be done to a sharps bin at 75% full?",
+    "expected": "sealed and replaced",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "What kind of customer help is included with Archive-Cold?",
+    "expected": "Next business day",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "How much does the Compliance-WORM tier cost per month?",
+    "expected": "$290",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "What is the IOPS ceiling for Standard-SSD in us-west-2?",
+    "expected": "3,000",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "Which storage tier offers 24/7 phone assistance?",
+    "expected": "Ultra-NVMe (ap-south-1)",
+    "answerable": true
+  },
+  {
+    "doc": "03_wide_tables.md",
+    "question": "How many days of backup history does ca-central-1 include?",
+    "expected": "21 days",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "How many supplier proposals are needed for a £15,000 tool?",
+    "expected": "three written quotes",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "Can a SaaS vendor host customer logs in the United States?",
+    "expected": "No, UK or EEA only",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "By what method are approved supplier invoices paid?",
+    "expected": "bank transfer",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "Who must be alerted before a vendor delegates log access?",
+    "expected": "the security team",
+    "answerable": true
+  },
+  {
+    "doc": "04_numbered_clauses.md",
+    "question": "What happens if cancellation is sent 30 days before renewal?",
+    "expected": "Fails 60-day notice requirement",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "How many weeks of full-pay parental leave are offered?",
+    "expected": "16 weeks",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "How many unused PTO days can move to the next calendar year?",
+    "expected": "Up to 5 days",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "How often can staff claim the £350 home-office allowance?",
+    "expected": "once every two years",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "Is interest charged on the annual train ticket loan?",
+    "expected": "No, interest-free",
+    "answerable": true
+  },
+  {
+    "doc": "05_faq.md",
+    "question": "Who provides the voucher for an annual eye exam?",
+    "expected": "HR",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "What was the API rate limit prior to the May 2026 release?",
+    "expected": "120 requests per minute",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "How long do OAuth access tokens remain valid in v4.1+?",
+    "expected": "45 minutes",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "Which endpoint gained cursor pagination in January 2026?",
+    "expected": "/v2/invoices",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "What was the synchronous upload cap before v4.2?",
+    "expected": "50 MB",
+    "answerable": true
+  },
+  {
+    "doc": "06_changelog.md",
+    "question": "When did version 4.2 ship?",
+    "expected": "15 May 2026",
+    "answerable": true
+  },
+  {
+    "doc": null,
+    "question": "What is the deductible on Harbor Logistics fleet collision insurance?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What temperature are Meridian Lab cryogenic dewars stored at?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What is the cold-start latency for Apex Cloud Archive-Cold?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "Which executive signs off on purchases over £100,000?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "Does the company reimburse gym memberships?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "When will Borealis API version 4.3 be released?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "Are electric vans exempt from winter chain rules?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "How much does a replacement Meridian Lab keycard cost?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What encryption cipher does Apex Cloud Compliance-WORM use?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  },
+  {
+    "doc": null,
+    "question": "What is the mileage reimbursement rate for personal cars?",
+    "expected": "Not found in the documents.",
+    "answerable": false
+  }
+]

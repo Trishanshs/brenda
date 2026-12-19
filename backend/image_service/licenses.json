@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "policy": {
+    "allowed_licenses": ["Apache-2.0", "MIT", "BSD-3-Clause", "OpenRAIL++"],
+    "prohibited_licenses": [
+      "CC-BY-NC",
+      "CC-BY-NC-4.0",
+      "Qwen-Research-License",
+      "Flux-1-Dev-Non-Commercial",
+      "Ideogram-Research",
+      "GPL-3.0"
+    ]
+  },
+  "models": {
+    "fast_generate": {
+      "model_id": "black-forest-labs/FLUX.1-schnell",
+      "name": "FLUX.1 [schnell]",
+      "family": "FLUX.1",
+      "weights_license": "Apache-2.0",
+      "code_license": "Apache-2.0",
+      "commercial_use_allowed": true,
+      "status": "active_primary",
+      "notes": "4-bit quantized MLX flow-matching transformer on Apple Silicon via mflux."
+    },
+    "quality_generate": {
+      "model_id": "black-forest-labs/FLUX.1-schnell",
+      "name": "FLUX.1 [schnell] (Quality)",
+      "family": "FLUX.1",
+      "weights_license": "Apache-2.0",
+      "code_license": "Apache-2.0",
+      "commercial_use_allowed": true,
+      "status": "active_primary",
+      "notes": "6-step FLUX.1-schnell on Apple Silicon via mflux."
+    },
+    "sdxl_lightning": {
+      "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "name": "SDXL-Lightning (4-step)",
+      "family": "SDXL",
+      "weights_license": "OpenRAIL++",
+      "code_license": "Apache-2.0",
+      "commercial_use_allowed": true,
+      "status": "secondary_fallback",
+      "notes": "StableDiffusionXLPipeline (CreativeML Open RAIL++-M) + ByteDance SDXL-Lightning 4-step LoRA (OpenRAIL++) + madebyollin/sdxl-vae-fp16-fix (MIT) via diffusers."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon: #BAFF00;
+  --color-obsidian: #0B0B0C;
+  --color-panel: #121214;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: #ffffff;
+}

@@ -1,0 +1,56 @@
+name: Brenda Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  release-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux Tauri dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Inject Tier 1 & Tier 4 GGUF weights from GitHub Releases
+        shell: bash
+        env:
+          TIER1_URL: https://github.com/${{ github.repository }}/releases/latest/download/brenda-operator-1.5b-4bit.gguf
+          TIER4_URL: https://github.com/${{ github.repository }}/releases/latest/download/nomic-embed-text-v1.5-Q4_K_M.gguf
+        run: |
+          mkdir -p desktop/src-tauri/resources/models
+          curl -fL "$TIER1_URL" -o desktop/src-tauri/resources/models/brenda-operator-1.5b-4bit.gguf || true
+          curl -fL "$TIER4_URL" -o desktop/src-tauri/resources/models/nomic-embed-text-v1.5-Q4_K_M.gguf || true
+
+      - name: Build Tauri Installer
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: desktop
+          tagName: v__VERSION__
+          releaseName: "Brenda v__VERSION__"
+          releaseBody: "Zero-friction local-first Brenda desktop installers (.dmg, .msi, .AppImage)."
+          releaseDraft: true
+          prerelease: false

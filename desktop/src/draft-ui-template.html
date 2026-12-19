@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finch Draft: UI template</title>
+<style>
+/* ===== Tokens (match PRD section 5) ===== */
+:root{
+  --bg-workspace:#f4f5f7; --bg-page:#ffffff; --bg-toolbar:#ffffff; --bg-hover:#eef0f3;
+  --border:#e1e4e8; --text:#24292e; --text-muted:#6a737d; --heading:#111111;
+  --accent:#ff5a1f; --accent-soft:#fff0ea; --shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);
+  --page-w:816px; --page-h:1056px; --page-gap:32px; --margin:72px;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg-workspace:#141414; --bg-page:#202020; --bg-toolbar:#1e1e1e; --bg-hover:#2a2a2a;
+  --border:#2f2f2f; --text:#e0e0e0; --text-muted:#9a9a9a; --heading:#ffffff;
+  --accent:#ff7a45; --accent-soft:#33241d; --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);background:var(--bg-workspace);color:var(--text);display:flex;flex-direction:column;overflow:hidden}
+
+/* ===== App header slot (global items live here, never over the toolbar) ===== */
+.app-head{height:48px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--bg-toolbar);border-bottom:1px solid var(--border)}
+.crumb{font-size:13px;color:var(--text-muted)} .crumb b{color:var(--text);font-weight:600}
+.spacer{flex:1}
+
+/* ===== Toolbar ===== */
+.toolbar{flex:none;background:var(--bg-toolbar);border-bottom:1px solid var(--border)}
+.tb-row{display:flex;align-items:center;gap:6px;padding:6px 16px;min-height:44px}
+.tb-row + .tb-row{border-top:1px solid var(--border)}
+.group{display:flex;align-items:center;gap:2px;padding-right:8px;margin-right:2px;border-right:1px solid var(--border)}
+.group:last-child{border-right:0}
+.btn{height:30px;min-width:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:6px;background:transparent;color:var(--text);font:500 13px var(--font);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--bg-hover)}
+.btn:focus-visible,.sel:focus-visible,.title:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.btn.icon{padding:0;width:30px}
+.sel{height:30px;border:1px solid var(--border);border-radius:6px;background:var(--bg-toolbar);color:var(--text);font:500 13px var(--font);padding:0 8px}
+.title{width:240px;height:32px;border:1px solid var(--border);border-radius:6px;padding:0 10px;background:var(--bg-toolbar);color:var(--heading);font:600 14px var(--font)}
+.right{margin-left:auto;display:flex;align-items:center;gap:2px}
+.saved{font-size:12px;color:var(--text-muted);padding:0 8px;display:inline-flex;align-items:center;gap:6px}
+.saved i{width:8px;height:8px;border-radius:50%;background:#2da44e;display:inline-block}
+.more-wrap{position:relative}
+.menu{position:absolute;right:0;top:34px;min-width:180px;background:var(--bg-toolbar);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:4px;display:none;z-index:20}
+.menu.open{display:block}
+.menu .btn{width:100%;justify-content:flex-start}
+.collapsible{display:inline-flex;gap:2px}
+@media (max-width:1280px){ .collapsible{display:none} }
+
+/* ===== Workspace + pages ===== */
+.stage{flex:1;display:flex;min-height:0;position:relative}
+.workspace{flex:1;overflow:auto;padding:32px 0 48px}
+.sheet{position:relative;width:var(--page-w);max-width:calc(100% - 32px);min-height:var(--page-h);margin:0 auto var(--page-gap);background:var(--bg-page);border:1px solid var(--border);box-shadow:var(--shadow);padding:var(--margin);border-radius:2px}
+/* Header and footer are reserved zones inside the margin: body text can never enter them */
+.zone{position:absolute;left:var(--margin);right:var(--margin);height:36px;display:flex;align-items:center;font-size:11px;color:var(--text-muted)}
+.zone.header{top:18px;border-bottom:1px solid transparent}
+.zone.footer{bottom:18px;justify-content:center}
+.body{padding:0}
+
+/* ===== Document typography (PRD 4.4) ===== */
+.doc{font-size:11pt;line-height:1.5;font-weight:400;color:var(--text);outline:none}
+.doc h1{font-size:26pt;line-height:1.25;font-weight:700;color:var(--heading);margin:0 0 12pt;letter-spacing:-.01em}
+.doc h2{font-size:18pt;line-height:1.3;font-weight:650;color:var(--heading);margin:20pt 0 8pt}
+.doc h3{font-size:14pt;line-height:1.35;font-weight:600;color:var(--heading);margin:16pt 0 6pt}
+.doc p{margin:0 0 8pt}
+.doc .byline{font-size:9.5pt;font-style:italic;color:var(--text-muted);margin-bottom:14pt}
+.doc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.doc ul,.doc ol{margin:0 0 8pt;padding-left:24px}
+.doc li{margin:0 0 4px}
+.doc li strong{font-weight:650}
+.doc blockquote{margin:0 0 8pt;padding-left:14px;border-left:3px solid var(--accent);font-style:italic;color:var(--text-muted)}
+.doc hr{border:0;border-top:1px solid var(--border);margin:14pt 0}
+.doc table{border-collapse:collapse;width:100%;margin:0 0 10pt;font-size:10.5pt}
+.doc th,.doc td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+.doc th{background:var(--bg-hover);font-weight:600}
+
+/* ===== Docked status bar (never overlays content) ===== */
+.status{flex:none;height:32px;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--bg-toolbar);border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)}
+.status b{color:var(--text);font-weight:600}
+.pager{display:inline-flex;align-items:center;gap:4px}
+.pager .btn{height:24px;min-width:24px}
+
+/* ===== Outline drawer (slides over the workspace, not the page) ===== */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:260px;background:var(--bg-toolbar);border-left:1px solid var(--border);box-shadow:var(--shadow);padding:16px;transform:translateX(100%);transition:transform .18s ease;z-index:10;overflow:auto}
+.drawer.open{transform:none}
+.drawer h4{margin:0 0 10px;font-size:13px;font-weight:600}
+.drawer a{display:block;padding:5px 8px;border-radius:6px;font-size:13px;color:var(--text);text-decoration:none}
+.drawer a:hover{background:var(--bg-hover)}
+.drawer a.l2{padding-left:20px;color:var(--text-muted)}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+@media print{.app-head,.toolbar,.status,.drawer{display:none}.workspace{padding:0;overflow:visible}.sheet{box-shadow:none;border:0;margin:0;page-break-after:always}}
+</style>
+</head>
+<body>
+
+<header class="app-head">
+  <span class="crumb">~ / finch / <b>draft</b></span>
+  <span class="spacer"></span>
+  <button class="btn" title="Open Sidekick">Sidekick</button>
+</header>
+
+<div class="toolbar" role="toolbar" aria-label="Draft formatting">
+  <!-- Row 1: formatting -->
+  <div class="tb-row">
+    <div class="group">
+      <input class="title" value="Y Combinator: Requests for Startups" aria-label="Document title">
+    </div>
+    <div class="group">
+      <button class="btn icon" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
+      <button class="btn icon" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">&#8631;</button>
+      <button class="btn icon" title="Format painter" aria-label="Format painter">&#9998;</button>
+    </div>
+    <div class="group">
+      <select class="sel" aria-label="Font family"><option>Inter</option><option>Georgia</option><option>Lora</option></select>
+      <select class="sel" aria-label="Font size"><option>11pt</option><option>12pt</option><option>14pt</option></select>
+      <select class="sel" aria-label="Paragraph style"><option>Normal text</option><option>Heading 1</option><option>Heading 2</option><option>Heading 3</option></select>
+    </div>
+    <div class="group">
+      <button class="btn icon" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+      <button class="btn icon" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+      <button class="btn icon" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+      <button class="btn icon" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+    </div>
+    <div class="group">
+      <button class="btn icon" title="Text colour" aria-label="Text colour">A</button>
+      <button class="btn icon" title="Highlight" aria-label="Highlight">&#9646;</button>
+      <button class="btn" title="Change case">Aa</button>
+    </div>
+    <div class="group">
+      <button class="btn icon" title="Align left" aria-label="Align left">&#8676;</button>
+      <button class="btn icon" title="Align centre" aria-label="Align centre">&#8801;</button>
+      <button class="btn icon" title="Align right" aria-label="Align right">&#8677;</button>
+      <select class="sel" aria-label="Line spacing"><option>1.5</option><option>1.15</option><option>1.0</option><option>2.0</option></select>
+    </div>
+  </div>
+
+  <!-- Row 2: insert and tools; right cluster is icon-only -->
+  <div class="tb-row">
+    <div class="group">
+      <button class="btn icon" title="Bulleted list" aria-label="Bulleted list">&#8226;</button>
+      <button class="btn icon" title="Numbered list" aria-label="Numbered list">1.</button>
+      <button class="btn icon" title="Checklist" aria-label="Checklist">&#9745;</button>
+    </div>
+    <div class="group">
+      <select class="sel" aria-label="Table tools"><option>Table</option><option>Insert 3x3</option><option>Add row</option><option>Add column</option><option>Merge cells</option><option>Delete table</option></select>
+      <button class="btn icon" title="Quote" aria-label="Quote">&#10077;</button>
+      <button class="btn icon" title="Code block" aria-label="Code block">&lt;/&gt;</button>
+      <button class="btn icon" title="Divider" aria-label="Divider">&#8212;</button>
+      <button class="btn icon" title="Page break" aria-label="Page break">&#9094;</button>
+      <button class="btn icon" title="Link (Ctrl+K)" aria-label="Link">&#128279;</button>
+      <button class="btn icon" title="Image" aria-label="Image">&#9633;</button>
+      <span class="collapsible">
+        <button class="btn icon" title="Special characters" aria-label="Special characters">&Omega;</button>
+        <button class="btn icon" title="Equation" aria-label="Equation">&fnof;</button>
+      </span>
+      <button class="btn icon" title="Table of contents" aria-label="Table of contents">&#9776;</button>
+    </div>
+    <div class="group">
+      <button class="btn icon" title="Find and replace (Ctrl+F)" aria-label="Find and replace">&#9906;</button>
+      <button class="btn icon" id="outlineBtn" title="Outline" aria-label="Outline" aria-pressed="false">&#8921;</button>
+      <button class="btn icon" title="Comments" aria-label="Comments">&#9993;</button>
+      <button class="btn icon" title="Page setup" aria-label="Page setup">&#9638;</button>
+    </div>
+
+    <div class="right">
+      <select class="sel" aria-label="Aura persona"><option>No Aura</option><option>Executive</option><option>Researcher</option></select>
+      <select class="sel" aria-label="Export"><option>Export</option><option>Word (.docx)</option><option>PDF</option><option>Markdown</option><option>HTML</option></select>
+      <button class="btn icon" title="Extract tasks to Ledger" aria-label="Tasks">&#9745;</button>
+      <button class="btn icon" title="Version history" aria-label="History">&#8635;</button>
+      <span class="collapsible">
+        <button class="btn icon" title="Sync to Brain" aria-label="Sync to Brain">&#10022;</button>
+        <button class="btn icon" title="Zen mode" aria-label="Zen mode">&#8689;</button>
+      </span>
+      <div class="more-wrap">
+        <button class="btn icon" id="moreBtn" title="More" aria-label="More" aria-expanded="false">&#8943;</button>
+        <div class="menu" id="moreMenu" role="menu">
+          <button class="btn" role="menuitem">Sync to Brain</button>
+          <button class="btn" role="menuitem">Zen mode</button>
+          <button class="btn" role="menuitem">Ruler</button>
+          <button class="btn" role="menuitem">Special characters</button>
+          <button class="btn" role="menuitem">Equation</button>
+        </div>
+      </div>
+      <span class="saved" aria-live="polite"><i></i>Saved</span>
+      <button class="btn icon" id="themeBtn" title="Toggle light or dark" aria-label="Toggle theme">&#9680;</button>
+    </div>
+  </div>
+</div>
+
+<div class="stage">
+  <main class="workspace" id="workspace">
+
+    <!-- PAGE 1: header, footer and gap are outside the body text area -->
+    <section class="sheet" data-page="1">
+      <div class="zone header"></div>
+      <div class="body doc" contenteditable="true" spellcheck="true" aria-label="Document body, page 1">
+        <h1 id="h-title">Y Combinator: Requests for Startups (RFS)</h1>
+        <p class="byline">Source: <a href="https://www.ycombinator.com/rfs">ycombinator.com/rfs</a> | Synthesized by Finch Autonomous Engine</p>
+        <p>Y Combinator publishes <strong>Requests for Startups</strong> to highlight high-potential, underserved frontiers where technology can build generational companies. Below is the structured breakdown of all <strong>11 active priority areas</strong> currently requested by YC partners.</p>
+        <hr>
+        <h2 id="h-1">1. Startups in a World of Abundant Space Access</h2>
+        <p><em>By Ankit Gupta</em></p>
+        <ul>
+          <li><strong>The opportunity.</strong> SpaceX is projecting a near future with 10,000 Starship launches per year.</li>
+          <li><strong>Key insight.</strong> An expendable Starship is already almost as cheap as a Falcon 9, with a much lower cost per kilogram.</li>
+          <li><strong>Thesis.</strong> As Starship scales and becomes reusable, launch costs per kg fall by several orders of magnitude.</li>
+        </ul>
+        <h2 id="h-2">2. The $15-an-Hour Expert</h2>
+        <p><em>By Brad Flora</em></p>
+        <ul>
+          <li><strong>The opportunity.</strong> AI can turn an ordinary worker into an expert. Companies are hiring smart people without credentials, backing them with AI, and having them do work that used to need specialists.</li>
+          <li><strong>Key insight.</strong> There are millions of such jobs in benefits, taxes, insurance claims and medical billing. Anywhere a credential is the bottleneck, this model works.</li>
+        </ul>
+      </div>
+      <div class="zone footer">Page 1 of 2</div>
+    </section>
+
+    <!-- PAGE 2: content starts below the margin, never under the gap -->
+    <section class="sheet" data-page="2">
+      <div class="zone header"></div>
+      <div class="body doc" contenteditable="true" spellcheck="true" aria-label="Document body, page 2">
+        <p><strong>Thesis.</strong> The last industrial revolution built a middle class out of factory jobs. This one could build it out of expert jobs. We want to fund the companies that do it.</p>
+        <h2 id="h-3">3. Robots Made in America</h2>
+        <p><em>By Diana Hu</em></p>
+        <blockquote>The best robot foundation models are starting to transfer skills from one robot to another, and the bottleneck is moving to the hardware.</blockquote>
+        <ul>
+          <li><strong>Key insight.</strong> Most robots installed in the U.S. are still imported, and even those assembled here can depend on Chinese magnets.</li>
+          <li><strong>Thesis.</strong> New FCC rules require a growing share of domestic component cost, so assembling imported parts will not be enough.</li>
+        </ul>
+        <h2 id="h-4">4. LLMs That Write Well</h2>
+        <p><em>By Jared Friedman</em></p>
+        <ul>
+          <li><strong>The opportunity.</strong> As models improved at coding and math, their writing has become more robotic.</li>
+          <li><strong>Thesis.</strong> Major labs will favour coding and agentic workflows over style, which leaves room for a startup that builds a model people enjoy talking to.</li>
+        </ul>
+        <table>
+          <thead><tr><th>RFS</th><th>Author</th><th>Bottleneck</th></tr></thead>
+          <tbody>
+            <tr><td>Abundant Space Access</td><td>Ankit Gupta</td><td>Launch cost per kg</td></tr>
+            <tr><td>The $15-an-Hour Expert</td><td>Brad Flora</td><td>Credentials</td></tr>
+            <tr><td>Robots Made in America</td><td>Diana Hu</td><td>Domestic hardware</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="zone footer">Page 2 of 2</div>
+    </section>
+
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Outline">
+    <h4>Outline</h4>
+    <a href="#h-title">Y Combinator: Requests for Startups</a>
+    <a class="l2" href="#h-1">1. Abundant Space Access</a>
+    <a class="l2" href="#h-2">2. The $15-an-Hour Expert</a>
+    <a class="l2" href="#h-3">3. Robots Made in America</a>
+    <a class="l2" href="#h-4">4. LLMs That Write Well</a>
+  </aside>
+</div>
+
+<!-- Docked status bar -->
+<footer class="status">
+  <span><b>1,521</b> words</span>
+  <span><b>9,409</b> characters</span>
+  <span>8 min read</span>
+  <span class="spacer"></span>
+  <span class="pager">
+    <button class="btn icon" id="prevPg" aria-label="Previous page">&#8249;</button>
+    <span id="pgLabel">Page 1 of 2</span>
+    <button class="btn icon" id="nextPg" aria-label="Next page">&#8250;</button>
+  </span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, ws=document.getElementById('workspace');
+  var sheets=[].slice.call(document.querySelectorAll('.sheet'));
+  // Theme toggle (persist with try/catch in case storage is unavailable)
+  try{var t=localStorage.getItem('draft-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('themeBtn').onclick=function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('draft-theme',n);}catch(e){}
+  };
+  // Overflow menu
+  var mb=document.getElementById('moreBtn'), mm=document.getElementById('moreMenu');
+  mb.onclick=function(e){e.stopPropagation();var o=mm.classList.toggle('open');mb.setAttribute('aria-expanded',o);};
+  document.addEventListener('click',function(){mm.classList.remove('open');mb.setAttribute('aria-expanded','false');});
+  // Outline drawer
+  var ob=document.getElementById('outlineBtn'), dr=document.getElementById('drawer');
+  ob.onclick=function(){var o=dr.classList.toggle('open');ob.setAttribute('aria-pressed',o);};
+  // Page indicator follows scroll; pager buttons jump between sheets
+  function current(){
+    var mid=ws.getBoundingClientRect().top+ws.clientHeight/2, idx=0;
+    sheets.forEach(function(s,i){var r=s.getBoundingClientRect(); if(r.top<=mid) idx=i;});
+    return idx;
+  }
+  function label(){document.getElementById('pgLabel').textContent='Page '+(current()+1)+' of '+sheets.length;}
+  ws.addEventListener('scroll',label,{passive:true});
+  function go(d){var i=Math.min(sheets.length-1,Math.max(0,current()+d)); sheets[i].scrollIntoView({behavior:'smooth',block:'start'});}
+  document.getElementById('prevPg').onclick=function(){go(-1);};
+  document.getElementById('nextPg').onclick=function(){go(1);};
+})();
+</script>
+</body>
+</html>
