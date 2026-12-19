@@ -187,7 +187,11 @@ def _classify_chat_taint(
 
 
 def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
-    from api.dag import _build_generate_system_prompt, _extract_json_object, _validate_and_layout_graph
+    from api.dag import (
+        _build_generate_system_prompt,
+        _extract_json_object,
+        _validate_and_layout_graph,
+    )
     from core.dag_executor import DAG_NODE_CATALOG, DAGExecutor, get_workflow_safety_tier
 
     messages = [

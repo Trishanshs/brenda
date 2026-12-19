@@ -1,15 +1,10 @@
 """Unit tests for core/dag_chat.py orchestration and safety paths."""
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
 
 from core.chat_parser import ParsedMention
 from core.dag_chat import (
@@ -116,9 +111,9 @@ def test_classify_chat_taint_all_origins() -> None:
 
 
 def test_followup_reuse_skips_http_and_updates_output(rt, monkeypatch) -> None:
-    from http.server import BaseHTTPRequestHandler, HTTPServer
     import threading
-    from core import web_fetch
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
 
     hits = {"n": 0}
 

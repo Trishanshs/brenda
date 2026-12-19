@@ -1027,8 +1027,10 @@ class DAGExecutor:
             return {"matched": matched, "branch": branch, "text": f"Condition ({op}) -> {branch}"}
 
         if ntype == "http_request":
-            import httpx
             from urllib.parse import urljoin
+
+            import httpx
+
             from core.web_fetch import _format_http_error, validate_public_url
 
             method = str(params.get("method") or "GET").strip().upper()

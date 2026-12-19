@@ -2,15 +2,10 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-
-BACKEND_DIR = Path(__file__).resolve().parent.parent
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
 
 from core.chat_parser import parse_leading_mention, validate_tool_args
 from core.dag_executor import DAGExecutor, cancel_dag_run
@@ -144,12 +139,14 @@ def test_captions_json_fails_after_retry_on_bad_output(db: SovereignDB) -> None:
 
 
 def test_captions_json_rejects_duplicates_and_wrong_count(db: SovereignDB) -> None:
-    dup_llm = lambda p, **kw: json.dumps({"captions": ["Same", "same", "Other"]})
+    def dup_llm(p, **kw):
+        return json.dumps({"captions": ["Same", "same", "Other"]})
     ex = DAGExecutor(db=db, llm_tiered_fn=dup_llm)
     with pytest.raises(ValueError, match="Duplicate item"):
         ex.execute({"nodes": [{"id": "1", "type": "llm_generate", "params": {"prompt": "x", "output_format": "captions_json", "require_hashtags": False}}], "edges": []})
 
-    one_llm = lambda p, **kw: json.dumps({"captions": ["Only one"]})
+    def one_llm(p, **kw):
+        return json.dumps({"captions": ["Only one"]})
     ex2 = DAGExecutor(db=db, llm_tiered_fn=one_llm)
     with pytest.raises(ValueError, match="exactly 3 items"):
         ex2.execute({"nodes": [{"id": "1", "type": "llm_generate", "params": {"prompt": "x", "output_format": "captions_json", "require_hashtags": False}}], "edges": []})
@@ -644,7 +641,12 @@ def test_mark_interrupted_runs_on_startup(db: SovereignDB) -> None:
 # ── Round 6: Secrets, provenance taint, REAL HTTP server, guardrails ────────
 
 def test_secret_migration_and_llm_prompt_block(db: SovereignDB) -> None:
-    from core.secret_store import delete_secret, get_secret, list_secret_names, migrate_plaintext_secrets
+    from core.secret_store import (
+        delete_secret,
+        get_secret,
+        list_secret_names,
+        migrate_plaintext_secrets,
+    )
 
     secret_val = "r6_top_secret_token_998877"
     db.set_setting("dag_secrets", {"R6_KEY": secret_val})
@@ -684,6 +686,7 @@ def test_provenance_taint_without_headers() -> None:
 def test_real_local_http_server_post_put_delete_allowlist_and_redaction(db: SovereignDB) -> None:
     import threading
     from http.server import BaseHTTPRequestHandler, HTTPServer
+
     from core.secret_store import delete_secret, set_secret
 
     received = []
@@ -809,8 +812,9 @@ def test_extract_input_schema_infers_double_brace_vars() -> None:
 
 
 def test_web_fetch_honors_allowed_hosts_and_blocks_others() -> None:
-    from http.server import BaseHTTPRequestHandler, HTTPServer
     import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
     from core.web_fetch import SSRFBlockedError
 
     class _Handler(BaseHTTPRequestHandler):
