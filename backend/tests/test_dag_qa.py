@@ -1284,5 +1284,42 @@ def test_validate_graph_rejects_unknown_node_field_with_suggestion() -> None:
     assert any("unknown field 'txt'" in e and "node.1.text" in e for e in res["errors"])
 
 
+def test_validate_graph_flags_empty_required_params_as_needs_configuration() -> None:
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "http_request", "params": {"method": "POST", "url": "   "}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    res = DAGExecutor.validate_graph(graph)
+    assert res["valid"] is False
+    assert res["needs_configuration"] == [{"node_id": "2", "node_type": "http_request", "field": "url"}]
+    assert any("Needs configuration" in e and "'url'" in e for e in res["errors"])
+
+    # Template placeholder satisfies validation
+    graph_tpl = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {}},
+            {"id": "2", "type": "http_request", "params": {"method": "POST", "url": "{{ url }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    assert DAGExecutor.validate_graph(graph_tpl)["valid"] is True
+
+    # Empty webhook_post / web_fetch / ledger_query / ledger_add_row also flagged
+    for ntype, field in [
+        ("webhook_post", "url"),
+        ("web_fetch", "url"),
+        ("multi_url_fetch", "urls"),
+        ("ledger_query", "sql"),
+        ("ledger_add_row", "table_name"),
+    ]:
+        g = {"nodes": [{"id": "1", "type": ntype, "params": {}}], "edges": []}
+        vr = DAGExecutor.validate_graph(g)
+        assert vr["valid"] is False, f"Expected {ntype} with missing {field} to fail validation"
+        assert any("Needs configuration" in e and f"'{field}'" in e for e in vr["errors"])
+
+
 
 

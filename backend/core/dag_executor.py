@@ -217,6 +217,17 @@ _NODE_OUTPUT_FIELDS: Dict[str, Set[str]] = {
     "human_gate": {"approved", "status"},
 }
 
+_REQUIRED_NODE_PARAMS: Dict[str, List[str]] = {
+    "http_request": ["url"],
+    "webhook_post": ["url"],
+    "web_fetch": ["url"],
+    "multi_url_fetch": ["urls"],
+    "brain_ingest_url": ["url"],
+    "llm_generate": ["prompt"],
+    "ledger_query": ["sql"],
+    "ledger_add_row": ["table_name"],
+}
+
 
 def get_workflow_safety_tier(graph: Dict[str, Any]) -> str:
     tier = "read-only"
@@ -696,16 +707,17 @@ class DAGExecutor:
     def validate_graph(cls, graph: Any, allowed_types: Optional[Set[str]] = None) -> Dict[str, Any]:
         errors: List[str] = []
         warnings: List[str] = []
+        needs_configuration: List[Dict[str, str]] = []
         if not isinstance(graph, dict):
-            return {"valid": False, "errors": ["Graph must be a JSON object."], "warnings": [], "order": []}
+            return {"valid": False, "errors": ["Graph must be a JSON object."], "warnings": [], "needs_configuration": [], "order": []}
         nodes = graph.get("nodes") or []
         edges = graph.get("edges") or []
         if not isinstance(nodes, list) or not nodes:
             errors.append("Graph must contain at least one node.")
-            return {"valid": False, "errors": errors, "warnings": warnings, "order": []}
+            return {"valid": False, "errors": errors, "warnings": warnings, "needs_configuration": [], "order": []}
         if not isinstance(edges, list):
             errors.append("Graph edges must be a list.")
-            return {"valid": False, "errors": errors, "warnings": warnings, "order": []}
+            return {"valid": False, "errors": errors, "warnings": warnings, "needs_configuration": [], "order": []}
 
         seen_ids: Set[str] = set()
         for idx, n in enumerate(nodes, start=1):
@@ -723,6 +735,20 @@ class DAGExecutor:
                 errors.append(f"Node '{nid or idx}' is missing a type.")
             elif allowed_types and ntype not in allowed_types:
                 errors.append(f"Unknown node type '{ntype}' on node '{nid}'.")
+            else:
+                nparams = n.get("params") if isinstance(n.get("params"), dict) else {}
+                for req_field in _REQUIRED_NODE_PARAMS.get(ntype, []):
+                    val = nparams.get(req_field)
+                    is_empty = (
+                        val is None
+                        or (isinstance(val, str) and not val.strip())
+                        or (isinstance(val, (list, dict)) and len(val) == 0)
+                    )
+                    if is_empty:
+                        needs_configuration.append({"node_id": nid, "node_type": ntype, "field": req_field})
+                        errors.append(
+                            f"Needs configuration: node '{nid}' ({ntype}) requires non-empty field '{req_field}'."
+                        )
 
         for e in edges:
             if not isinstance(e, dict):
@@ -815,6 +841,7 @@ class DAGExecutor:
             "valid": len(errors) == 0,
             "errors": errors,
             "warnings": warnings,
+            "needs_configuration": needs_configuration,
             "order": order,
             "safety_tier": safety_tier,
         }

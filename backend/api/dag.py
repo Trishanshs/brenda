@@ -207,6 +207,8 @@ def list_dag_nodes() -> dict:
 
 
 def _workflow_needs_configuration(graph: Dict[str, Any]) -> bool:
+    if DAGExecutor.validate_graph(graph).get("needs_configuration"):
+        return True
     cron_node = next((n for n in (graph.get("nodes") or []) if isinstance(n, dict) and n.get("type") == "trigger_cron"), None)
     if not cron_node:
         return False
