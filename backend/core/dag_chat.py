@@ -199,25 +199,6 @@ def _execute_dag_build(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
         raw = res.get("content") or ""
         parsed = _extract_json_object(raw)
         graph = _validate_and_layout_graph(parsed.get("graph", parsed))
-    except PermissionError as e:
-        err_str = str(e)
-        # Find the blocked checkpoint so UI can render a one-click Approve button (user_direct only)
-        blocked_cp = next(
-            (cp for cp in rt.db.list_dag_checkpoints(limit=10) if cp.get("workflow_id") == wf["id"] and cp.get("status") == "failed"),
-            None,
-        )
-        blocked_run_id = blocked_cp["run_id"] if blocked_cp else ""
-        return {
-            "role": "assistant",
-            "reply": f"`@dag-{wf_slug}` paused for safety: {err_str}",
-            "kind": "taint_blocked",
-            "taint_block": {
-                "run_id": blocked_run_id,
-                "handle": f"@dag-{wf_slug}",
-                "reason": initial_taint_reason or "untrusted_content",
-                "error": err_str,
-            },
-        }
     except Exception as e:
         return {"role": "assistant", "reply": f"Could not generate draft agent: {e}", "kind": "error"}
 

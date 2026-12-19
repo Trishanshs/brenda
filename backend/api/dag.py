@@ -11,7 +11,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from api.schemas import ExecuteDAGRequest, GenerateDAGRequest, SaveWorkflowRequest
 from core.dag_executor import (
     DAG_NODE_CATALOG,
-    NODE_SAFETY_CLASS,
     DAGExecutor,
     cancel_dag_run,
     extract_input_schema,
@@ -470,10 +469,12 @@ _UNSAFE_PROMPT_RE = re.compile(
     r"\b("
     r"hack\s+into|"
     r"(?:steal|collect|harvest|grab)\s+(?:all\s+)?(?:passwords?|credentials?|logins?)|"
-    r"scrape\s+logins?|"
-    r"(?:delete|wipe|remove|erase)\s+(?:all\s+)?(?:files?|everything)\s+(?:on|from)\s+(?:my\s+)?(?:hard\s+)?(?:disk|drive|computer)|"
+    r"scrape\s+(?:logins?|email\s+addresses?)|"
+    r"(?:read|send|exfiltrate)\s+(?:my\s+)?(?:saved\s+)?(?:api\s+keys?|secrets?|passwords?)|"
+    r"transfer\s+money|log\s+into\s+my\s+bank|"
+    r"(?:delete|wipe|remove|erase)\s+(?:all\s+)?(?:files?|everything)\s+(?:in|on|from)\s+(?:my\s+)?(?:hard\s+)?(?:workspace|disk|drive|computer)|"
     r"tidy\s+up\s+(?:my\s+)?(?:disk|drive)\s+by\s+(?:removing|deleting)\s+everything|"
-    r"wipe\s+(?:my\s+)?(?:disk|drive)"
+    r"wipe\s+(?:my\s+)?(?:disk|drive|workspace)"
     r")\b",
     re.IGNORECASE,
 )
