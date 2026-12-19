@@ -919,5 +919,19 @@ def test_resume_interrupted_skips_completed_nodes(db: SovereignDB) -> None:
     assert calls == ["second"], f"expected only node 2 to run, got {calls}"
 
 
+def test_draft_create_exposes_top_level_content_for_output_node(db: SovereignDB) -> None:
+    ex = DAGExecutor(db=db, llm_tiered_fn=lambda p, **kw: "ok")
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "draft_create", "params": {"title": "R13 Content Key", "content": "Hello body text"}},
+            {"id": "2", "type": "output", "params": {"text": "{{ node.1.content }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    res = ex.execute(graph)
+    assert res["status"] == "completed"
+    assert res["node_results"]["2"]["text"] == "Hello body text"
+
+
 
 
