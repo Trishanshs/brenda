@@ -933,5 +933,20 @@ def test_draft_create_exposes_top_level_content_for_output_node(db: SovereignDB)
     assert res["node_results"]["2"]["text"] == "Hello body text"
 
 
+def test_workflow_needs_configuration_helper() -> None:
+    from api.dag import _workflow_needs_configuration
+
+    unconfigured = {
+        "nodes": [
+            {"id": "1", "type": "trigger_cron", "params": {"cron": "0 9 * * 1-5", "input_schema": [{"name": "url", "type": "url", "required": True, "default": ""}]}},
+            {"id": "2", "type": "web_fetch", "params": {"url": "{{ url }}"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    assert _workflow_needs_configuration(unconfigured) is True
+    unconfigured["nodes"][0]["params"]["input_schema"][0]["default"] = "https://example.org"
+    assert _workflow_needs_configuration(unconfigured) is False
+
+
 
 

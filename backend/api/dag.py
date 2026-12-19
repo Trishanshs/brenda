@@ -198,6 +198,18 @@ def list_dag_nodes() -> dict:
     return {"nodes": DAG_NODE_CATALOG}
 
 
+def _workflow_needs_configuration(graph: Dict[str, Any]) -> bool:
+    cron_node = next((n for n in (graph.get("nodes") or []) if isinstance(n, dict) and n.get("type") == "trigger_cron"), None)
+    if not cron_node:
+        return False
+    cp = cron_node.get("params") or {}
+    payload_cfg = cp.get("payload") if isinstance(cp.get("payload"), dict) else {}
+    return any(
+        f.get("required") and not str(payload_cfg.get(f["name"]) or f.get("default") or "").strip()
+        for f in extract_input_schema(graph)
+    )
+
+
 @router.get("/registry")
 def list_dag_registry(rt: BrendaRuntime = Depends(get_runtime)) -> dict:
     visible = [wf for wf in rt.db.list_workflows(include_archived=False) if not is_hidden_workflow(wf)]
@@ -215,9 +227,7 @@ def list_dag_registry(rt: BrendaRuntime = Depends(get_runtime)) -> dict:
         if cron_node:
             cp = cron_node.get("params") or {}
             missed_policy = str(cp.get("missed_run_policy") or "skip")
-            payload_cfg = cp.get("payload") if isinstance(cp.get("payload"), dict) else {}
-            if any(f.get("required") and not (payload_cfg.get(f["name"]) or f.get("default")) for f in schema):
-                needs_config = True
+            needs_config = _workflow_needs_configuration(graph)
             if cp.get("cron") and not needs_config:
                 try:
                     from core.cron_utils import next_cron_run
@@ -307,6 +317,8 @@ def run_due_cron_workflows(rt: BrendaRuntime, *, force_workflow_id: str | None =
         graph = wf.get("graph") or {}
         cron_node = next((n for n in (graph.get("nodes") or []) if n.get("type") == "trigger_cron"), None)
         if not cron_node:
+            continue
+        if _workflow_needs_configuration(graph):
             continue
         params = cron_node.get("params") or {}
         last_ts = float(last_map.get(wf["id"]) or 0)

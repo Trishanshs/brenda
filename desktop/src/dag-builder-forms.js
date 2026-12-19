@@ -245,6 +245,24 @@
 
   function _renderOutputAndAgentSettings(host, node) {
     const dag = window.currentDag || {};
+    const needsCfgBadge = _el("div", {
+      id: "dag-needs-config-badge",
+      style: "padding:5px 8px;border-radius:6px;background:rgba(245,158,11,0.16);color:#b45309;font-size:0.72rem;font-weight:600;display:none;",
+    }, "Needs configuration: set default value for required scheduled input(s).");
+    const _updateNeedsCfgBadge = () => {
+      const nodes = (window.currentDag && window.currentDag.nodes) || [];
+      const cron = nodes.find((x) => x.type === "trigger_cron");
+      if (!cron) { needsCfgBadge.style.display = "none"; return; }
+      const schema = (cron.params && Array.isArray(cron.params.input_schema)) ? cron.params.input_schema : [];
+      const payload = (cron.params && cron.params.payload) || {};
+      const missing = schema.some((f) => f && f.required && !String(f.default || payload[f.name] || "").trim());
+      needsCfgBadge.style.display = missing ? "block" : "none";
+    };
+    host.appendChild(needsCfgBadge);
+    _updateNeedsCfgBadge();
+    host.addEventListener("input", _updateNeedsCfgBadge);
+    host.addEventListener("change", _updateNeedsCfgBadge);
+
     if (node.type === "output") {
       const tplIn = _el("textarea", { rows: "3", style: _inputStyle });
       tplIn.value = (dag.output && dag.output.template) || (node.params && node.params.text) || "";
