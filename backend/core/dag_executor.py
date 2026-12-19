@@ -540,6 +540,14 @@ class DAGExecutor:
                 }
                 if "true" not in conds or "false" not in conds:
                     warnings.append(f"if_branch node '{nid}' should define both 'true' and 'false' outgoing edges.")
+        # Warn on hardcoded sample URL literals
+        sample_re = re.compile(r"https?://(?:www\.)?(?:example\.com|httpbin\.org|news\.ycombinator\.com)", re.IGNORECASE)
+        for n in nodes:
+            if isinstance(n, dict):
+                ps = json.dumps(n.get("params") or {})
+                m = sample_re.search(ps)
+                if m:
+                    warnings.append(f"Node '{n.get('id')}' contains sample value '{m.group(0)}' — sample value, replace.")
 
         return {
             "valid": len(errors) == 0,

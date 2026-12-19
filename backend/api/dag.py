@@ -160,7 +160,8 @@ def _build_generate_system_prompt() -> str:
         "2. Node IDs must be string numbers starting at \"1\".\n"
         "3. Reference prior node outputs with {{ node.<id>.text }} inside params.\n"
         "4. Security rule: if rag_search, web_fetch, brain_ingest_url, or llm_generate appears before draft_create, ledger_add_row, create_table, web_fetch, or brain_ingest_url, place a human_gate node between them.\n"
-        "5. Never invent node types outside the list. Keep the graph minimal and complete."
+        "5. Never invent node types outside the list. Keep the graph minimal and complete.\n"
+        "6. Do NOT hardcode sample URLs (like httpbin.org or example.com). Declare an input_schema field (e.g. {\"name\": \"url\", \"type\": \"url\", \"required\": true, \"source\": \"last_url\"}) on the trigger node and reference it as {{ url }}."
     )
 
 
@@ -210,10 +211,14 @@ def list_dag_registry(rt: BrendaRuntime = Depends(get_runtime)) -> dict:
         cron_node = next((n for n in (graph.get("nodes") or []) if n.get("type") == "trigger_cron"), None)
         next_run = None
         missed_policy = None
+        needs_config = False
         if cron_node:
             cp = cron_node.get("params") or {}
             missed_policy = str(cp.get("missed_run_policy") or "skip")
-            if cp.get("cron"):
+            payload_cfg = cp.get("payload") if isinstance(cp.get("payload"), dict) else {}
+            if any(f.get("required") and not (payload_cfg.get(f["name"]) or f.get("default")) for f in schema):
+                needs_config = True
+            if cp.get("cron") and not needs_config:
                 try:
                     from core.cron_utils import next_cron_run
 
@@ -233,6 +238,7 @@ def list_dag_registry(rt: BrendaRuntime = Depends(get_runtime)) -> dict:
             "version": int(wf.get("version") or 1),
             "node_count": len(graph.get("nodes") or []),
             "has_cron": bool(cron_node),
+            "needs_configuration": needs_config,
             "next_run": next_run,
             "missed_run_policy": missed_policy,
         })
