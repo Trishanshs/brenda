@@ -97,6 +97,7 @@ class ExecuteDAGRequest(StrictModel):
     payload: Dict[str, Any] = Field(default_factory=dict)
     run_id: Optional[str] = None
     resume_from_node: Optional[str] = None
+    in_flight_resolution: Optional[str] = None
 
 
 class GenerateDAGRequest(StrictModel):

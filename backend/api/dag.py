@@ -271,6 +271,8 @@ def list_workflow_runs(workflow_id: str, limit: int = 20, rt: BrendaRuntime = De
             "output_text": st.get("output_text", ""),
             "links": st.get("links") or [],
             "trace": st.get("trace") or [],
+            "message": st.get("message", ""),
+            "in_flight_node": st.get("in_flight_node"),
             "updated_at": cp["updated_at"],
             "created_at": cp["created_at"],
         })
@@ -572,6 +574,7 @@ def execute_dag(req: ExecuteDAGRequest, rt: BrendaRuntime = Depends(get_runtime)
             payload=req.payload,
             run_id=req.run_id,
             resume_from_node=req.resume_from_node,
+            in_flight_resolution=req.in_flight_resolution,
         )
     except PermissionError as e:
         raise HTTPException(status_code=403, detail=str(e))

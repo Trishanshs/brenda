@@ -948,5 +948,44 @@ def test_workflow_needs_configuration_helper() -> None:
     assert _workflow_needs_configuration(unconfigured) is False
 
 
+def test_inflight_mutating_node_pauses_unknown_outcome_instead_of_repeating(db: SovereignDB) -> None:
+    calls = {"n": 0}
+
+    def fail_on_run(*a, **kw):
+        calls["n"] += 1
+        raise AssertionError("Should NOT re-execute in-flight mutating node without explicit retry")
+
+    ex = DAGExecutor(db=db, llm_tiered_fn=lambda p, **kw: "ok")
+    for ntype, params in [
+        ("http_request", {"method": "POST", "url": "https://example.org/hook", "body": "{}"}),
+        ("ledger_add_row", {"table_name": "T", "create_if_missing": True, "columns": ["Task"], "row": {"Task": "x"}}),
+        ("draft_create", {"title": "Once", "content": "Body"}),
+    ]:
+        rid = f"run_if_{ntype}"
+        graph = {"nodes": [{"id": "1", "type": ntype, "params": params}], "edges": []}
+        db.save_dag_checkpoint(
+            rid,
+            "interrupted",
+            {
+                "run_id": rid,
+                "status": "interrupted",
+                "in_flight_node": "1",
+                "in_flight_type": ntype,
+                "node_results": {},
+                "trace": [],
+            },
+            workflow_id="wf_if",
+        )
+        with patch.object(ex, "_run_node", side_effect=fail_on_run):
+            res = ex.execute(graph, workflow_id="wf_if", run_id=rid, resume_from_node="__resume__")
+        assert res["status"] == "unknown_outcome"
+        assert "Mark done or Retry" in res["message"]
+        # Explicit mark_done resolves without repeating the write
+        res_done = ex.execute(graph, workflow_id="wf_if", run_id=rid, resume_from_node="__resume__", in_flight_resolution="mark_done")
+        assert res_done["status"] == "completed"
+        assert res_done["node_results"]["1"]["marked_done"] is True
+    assert calls["n"] == 0
+
+
 
 

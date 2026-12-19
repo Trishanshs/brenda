@@ -634,6 +634,7 @@ class DAGExecutor:
         seed_results: Optional[Dict[str, Dict[str, Any]]] = None,
         initial_tainted: bool = False,
         initial_taint_reason: str = "",
+        in_flight_resolution: Optional[str] = None,
         on_event: Optional[Callable[[Dict[str, Any]], None]] = None,
     ) -> Dict[str, Any]:
         rid = run_id or f"run_{uuid.uuid4().hex[:10]}"
@@ -704,15 +705,17 @@ class DAGExecutor:
                 })
 
         skip_completed_on_resume = False
+        pending_in_flight: Optional[str] = None
         if resume_from_node and self.db:
             prev = self.db.get_dag_checkpoint(rid)
             if prev:
                 context = dict(prev["state"].get("node_results", {}))
                 trace = list(prev["state"].get("trace", []))
                 dag_tainted = False  # Human gate approved resumption
-                if prev.get("status") == "interrupted":
+                if prev.get("status") in ("interrupted", "unknown_outcome"):
                     skip_completed_on_resume = True
                     skip_until_found = False
+                    pending_in_flight = prev["state"].get("in_flight_node") or None
 
         try:
             for idx, node in enumerate(ordered):
@@ -721,6 +724,31 @@ class DAGExecutor:
 
                 if skip_completed_on_resume and nid in context:
                     continue
+
+                if pending_in_flight and nid == pending_in_flight:
+                    pending_in_flight = None
+                    if in_flight_resolution == "mark_done":
+                        context[nid] = {"text": f"Marked done by user after interrupted {ntype}.", "marked_done": True}
+                        trace.append({"node_id": nid, "type": ntype, "status": "completed", "duration_ms": 0, "output_preview": "Marked done by user"})
+                        continue
+                    if in_flight_resolution != "retry":
+                        msg = f"Step #{nid} ({ntype}) was already in progress when the backend stopped, so its outcome is unknown. Check the destination and choose Mark done or Retry."
+                        unk_state = {
+                            "run_id": rid,
+                            "status": "unknown_outcome",
+                            "workflow_version": pinned_version,
+                            "inputs": pl,
+                            "graph_snapshot": pinned_graph,
+                            "in_flight_node": nid,
+                            "in_flight_type": ntype,
+                            "message": msg,
+                            "node_results": context,
+                            "trace": trace,
+                        }
+                        if self.db:
+                            self.db.save_dag_checkpoint(rid, "unknown_outcome", unk_state, workflow_id=workflow_id)
+                        _emit({"event": "unknown_outcome", "run_id": rid, "node_id": nid, "type": ntype, "message": msg})
+                        return unk_state
 
                 if skip_until_found:
                     if nid == resume_from_node:
@@ -846,6 +874,26 @@ class DAGExecutor:
                     if ntype == "llm_generate":
                         llm_calls_made += 1
                     nodes_executed += 1
+                    is_mutating = ntype in ("ledger_add_row", "draft_create") or (
+                        ntype == "http_request" and str(params.get("method") or "GET").strip().upper() != "GET"
+                    )
+                    if is_mutating and self.db:
+                        self.db.save_dag_checkpoint(
+                            rid,
+                            "running",
+                            {
+                                "run_id": rid,
+                                "status": "running",
+                                "workflow_version": pinned_version,
+                                "inputs": pl,
+                                "graph_snapshot": pinned_graph,
+                                "in_flight_node": nid,
+                                "in_flight_type": ntype,
+                                "node_results": context,
+                                "trace": trace,
+                            },
+                            workflow_id=workflow_id,
+                        )
                     out = self._run_node(
                         ntype,
                         params,

@@ -465,7 +465,26 @@
               btn.click();
             },
           }, "Re-run"));
-          if (r.status === "interrupted" || r.status === "awaiting_approval") {
+          if (r.status === "unknown_outcome") {
+            item.appendChild(_el("div", { style: "color:#d97706;font-size:0.72rem;margin:4px 0;" }, r.message || "Outcome unknown — this write was started before the app stopped. Do not repeat blindly."));
+            act.appendChild(_el("button", {
+              type: "button",
+              className: "btn-outline-sm",
+              onclick: async () => {
+                await _jsonFetch("/api/dag/execute", { method: "POST", body: JSON.stringify({ workflow_id: wfId, run_id: r.run_id, resume_from_node: r.in_flight_node || "__resume__", in_flight_resolution: "mark_done" }) });
+                btn.click();
+              },
+            }, "Mark done"));
+            act.appendChild(_el("button", {
+              type: "button",
+              className: "btn-outline-sm",
+              style: "color:#ef4444;",
+              onclick: async () => {
+                await _jsonFetch("/api/dag/execute", { method: "POST", body: JSON.stringify({ workflow_id: wfId, run_id: r.run_id, resume_from_node: r.in_flight_node || "__resume__", in_flight_resolution: "retry" }) });
+                btn.click();
+              },
+            }, "Retry"));
+          } else if (r.status === "interrupted" || r.status === "awaiting_approval") {
             act.appendChild(_el("button", {
               type: "button",
               className: "btn-outline-sm",
