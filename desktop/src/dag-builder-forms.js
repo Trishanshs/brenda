@@ -452,7 +452,7 @@
               type: "button",
               className: "btn-outline-sm",
               onclick: async () => {
-                const paused = (r.trace || []).find((t) => t.status === "awaiting_approval" || t.status === "failed")?.node_id || "1";
+                const paused = (r.trace || []).find((t) => t.status === "awaiting_approval" || t.status === "failed")?.node_id || (r.status === "interrupted" ? "__resume__" : "1");
                 await _jsonFetch("/api/dag/execute", { method: "POST", body: JSON.stringify({ workflow_id: wfId, run_id: r.run_id, resume_from_node: paused }) });
                 btn.click();
               },

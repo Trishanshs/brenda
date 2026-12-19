@@ -888,5 +888,36 @@ def test_execute_dag_build_drops_parse_json_after_web_fetch() -> None:
     assert {"source": "2", "target": "4"} in out["draft_agent"]["graph"]["edges"]
 
 
+def test_resume_interrupted_skips_completed_nodes(db: SovereignDB) -> None:
+    calls = []
+
+    def tracking_llm(prompt: str, **kw) -> str:
+        calls.append(prompt)
+        return "ok"
+
+    ex = DAGExecutor(db=db, llm_tiered_fn=tracking_llm)
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "llm_generate", "params": {"prompt": "first"}},
+            {"id": "2", "type": "llm_generate", "params": {"prompt": "second"}},
+        ],
+        "edges": [{"source": "1", "target": "2"}],
+    }
+    db.save_dag_checkpoint(
+        "run_int_test",
+        "interrupted",
+        {
+            "run_id": "run_int_test",
+            "status": "interrupted",
+            "node_results": {"1": {"text": "done-1"}},
+            "trace": [{"node_id": "1", "type": "llm_generate", "status": "completed", "duration_ms": 1}],
+        },
+        workflow_id="wf_int",
+    )
+    res = ex.execute(graph, workflow_id="wf_int", run_id="run_int_test", resume_from_node="1")
+    assert res["status"] == "completed"
+    assert calls == ["second"], f"expected only node 2 to run, got {calls}"
+
+
 
 

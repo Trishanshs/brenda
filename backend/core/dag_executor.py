@@ -703,17 +703,24 @@ class DAGExecutor:
                     "output_preview": _summarize_value((sval or {}).get("text", ""), limit=120),
                 })
 
+        skip_completed_on_resume = False
         if resume_from_node and self.db:
             prev = self.db.get_dag_checkpoint(rid)
             if prev:
                 context = dict(prev["state"].get("node_results", {}))
                 trace = list(prev["state"].get("trace", []))
                 dag_tainted = False  # Human gate approved resumption
+                if prev.get("status") == "interrupted":
+                    skip_completed_on_resume = True
+                    skip_until_found = False
 
         try:
             for idx, node in enumerate(ordered):
                 nid = node["id"]
                 ntype = node.get("type", "transform")
+
+                if skip_completed_on_resume and nid in context:
+                    continue
 
                 if skip_until_found:
                     if nid == resume_from_node:
