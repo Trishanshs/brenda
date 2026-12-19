@@ -341,40 +341,6 @@ def _execute_dag_agent(
         except Exception as e:
             return {"role": "assistant", "reply": f"Failed to approve `{run_id}`: {e}", "kind": "error"}
 
-    # Approve a taint-blocked write run — strictly direct user + matching workflow_id!
-    taint_ok_m = re.match(r"^approve-tainted\s+(run_[a-z0-9]+)$", instruction.strip(), re.IGNORECASE)
-    if taint_ok_m:
-        if origin != "user_direct":
-            return {"role": "assistant", "reply": "Blocked approval: taint override requires a direct user action.", "kind": "error"}
-        run_id = taint_ok_m.group(1)
-        cp = rt.db.get_dag_checkpoint(run_id)
-        if not cp:
-            return {"role": "assistant", "reply": f"Run `{run_id}` not found.", "kind": "error"}
-        if cp.get("workflow_id") != wf["id"]:
-            return {"role": "assistant", "reply": f"Run `{run_id}` does not belong to `@dag-{wf_slug}`.", "kind": "error"}
-        # Double-click / repeat approve safety: if already completed, return cached result without re-executing!
-        if cp.get("status") == "completed":
-            cached_res = dict(cp.get("state") or {})
-            cached_res["handle"] = f"@dag-{wf_slug}"
-            cached_res["idempotent_skip"] = True
-            return {"role": "assistant", "reply": _format_dag_agent_reply(wf_with_slug, cached_res, []), "kind": "dag_result", "dag_result": cached_res}
-        failed_node = (cp.get("state") or {}).get("failed_at_node")
-        if not failed_node:
-            return {"role": "assistant", "reply": f"Run `{run_id}` has no blocked node to approve.", "kind": "hint"}
-        try:
-            res = rt.dag.execute(
-                wf["graph"],
-                workflow_id=wf["id"],
-                workflow_version=int(wf.get("version") or 1),
-                run_id=run_id,
-                resume_from_node=failed_node,
-                on_event=on_event,
-            )
-            res["handle"] = f"@dag-{wf_slug}"
-            return {"role": "assistant", "reply": _format_dag_agent_reply(wf_with_slug, res, []), "kind": "dag_result", "dag_result": res}
-        except Exception as e:
-            return {"role": "assistant", "reply": f"Failed to approve `{run_id}`: {e}", "kind": "error"}
-
     # Resume path: "@dag-<handle> confirm <run_id>" — strictly direct user + matching workflow_id!
     confirm_m = re.match(r"^confirm\s+(run_[a-z0-9]+)$", instruction.strip(), re.IGNORECASE)
     if confirm_m:
