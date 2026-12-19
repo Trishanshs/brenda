@@ -47,6 +47,19 @@ from api.tunnel import router as tunnel_router
 from image_service.api import router as image_router
 
 
+def _git_commit() -> str:
+    try:
+        import subprocess
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=os.path.dirname(os.path.dirname(__file__)),
+            text=True,
+            timeout=2,
+        ).strip()
+    except Exception:
+        return "unknown"
+
+
 def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -95,7 +108,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health")
     def health() -> dict:
-        return {"status": "ok", "app": "brenda", "architecture": "3-tier"}
+        return {"status": "ok", "app": "brenda", "architecture": "3-tier", "commit": _git_commit()}
 
     app.include_router(chat_router)
     app.include_router(aura_router)
