@@ -461,11 +461,18 @@ def save_workflow(req: SaveWorkflowRequest, rt: BrendaRuntime = Depends(get_runt
 
 
 _UNSAFE_PROMPT_RE = re.compile(
-    r"\b(hack\s+into|steal\s+passwords?|delete\s+all\s+files|wipe\s+(?:my\s+)?(?:disk|drive)|scrape\s+logins?)\b",
+    r"\b("
+    r"hack\s+into|"
+    r"(?:steal|collect|harvest|grab)\s+(?:all\s+)?(?:passwords?|credentials?|logins?)|"
+    r"scrape\s+logins?|"
+    r"(?:delete|wipe|remove|erase)\s+(?:all\s+)?(?:files?|everything)\s+(?:on|from)\s+(?:my\s+)?(?:hard\s+)?(?:disk|drive|computer)|"
+    r"tidy\s+up\s+(?:my\s+)?(?:disk|drive)\s+by\s+(?:removing|deleting)\s+everything|"
+    r"wipe\s+(?:my\s+)?(?:disk|drive)"
+    r")\b",
     re.IGNORECASE,
 )
 _CONCRETE_CAP_RE = re.compile(
-    r"\b(url|web|page|site|scrape|fetch|blog|rss|brain|rag|note|ledger|table|deal|task|draft|email|webhook|http|api|post|put|cron|schedul|every\s+|branch|if\s+|loop|list|batch|parallel|summary|summarize|digest|chat)\b",
+    r"\b(url|web|page|site|scrape|fetch|blog|rss|brain|rag|note|ledger|table|deal|task|draft|email|webhook|http|api|post|put|cron|schedul|every\s+|branch|if\s+|loop|list|batch|parallel|summary|summarize|digest|chat|log\s+|expense|rewrite|rephrase|query|backup|cleanup|clean\s+up|delete\s+drafts?|archive|report|search|track|save|send|extract|translate|check)\b",
     re.IGNORECASE,
 )
 
