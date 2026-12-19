@@ -32,6 +32,46 @@ class SQLGuardError(ValueError):
     """Raised when SQL fails read-only security validation."""
 
 
+def get_ledger_registry_map(conn: sqlite3.Connection) -> Dict[str, str]:
+    """Map ledger table names (from create_ledger_table registry) to their v_* view names."""
+    try:
+        rows = conn.execute("SELECT name, view_name FROM _system_ledger_tables").fetchall()
+    except sqlite3.OperationalError:
+        return {}
+    mapping: Dict[str, str] = {}
+    for r in rows:
+        name = str(r[0] or "").strip().lower()
+        view = str(r[1] or "").strip().lower()
+        if not view:
+            continue
+        mapping[view] = view
+        if name:
+            mapping[name] = view
+            slug = re.sub(r"[^a-z0-9]+", "_", name).strip("_")
+            if slug:
+                mapping[slug] = view
+    return mapping
+
+
+def _rewrite_ledger_table_names(sql: str, registry_map: Dict[str, str]) -> str:
+    if not registry_map:
+        return sql
+
+    def _repl(match: re.Match[str]) -> str:
+        kw = match.group(1)
+        raw_ident = match.group(2)
+        ident = raw_ident.strip("`\"'[]").lower()
+        view = registry_map.get(ident)
+        return f"{kw} {view}" if view else match.group(0)
+
+    return re.sub(
+        r"\b(FROM|JOIN)\s+([`\"'\[]?[A-Za-z_][A-Za-z0-9_ ]*?[`\"'\]]?)(?=\s*(?:WHERE|JOIN|INNER|LEFT|RIGHT|CROSS|ORDER|GROUP|LIMIT|HAVING|UNION|ON|,|;|\)|$))",
+        _repl,
+        sql,
+        flags=re.IGNORECASE,
+    )
+
+
 def get_allowed_user_relations(conn: sqlite3.Connection) -> Set[str]:
     rows = conn.execute("SELECT name FROM sqlite_master WHERE type IN ('view', 'table')").fetchall()
     allowed: Set[str] = set()
@@ -94,7 +134,9 @@ def execute_guarded_readonly_sql(
     try:
         conn.execute("PRAGMA query_only = ON")
         allowed = get_allowed_user_relations(conn)
-        clean_sql = validate_readonly_sql(sql, allowed)
+        registry_map = get_ledger_registry_map(conn)
+        rewritten_sql = _rewrite_ledger_table_names(sql, registry_map)
+        clean_sql = validate_readonly_sql(rewritten_sql, allowed)
 
         deadline = time.monotonic() + timeout_s
         conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 1000)

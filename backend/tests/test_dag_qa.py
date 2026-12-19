@@ -157,7 +157,7 @@ def test_mid_pipeline_failure_preserves_partial_work(db: SovereignDB) -> None:
     graph = {
         "nodes": [
             {"id": "1", "type": "set_variable", "params": {"key": "k", "value": "saved"}},
-            {"id": "2", "type": "ledger_add_row", "params": {"table_name": "MISSING_TBL", "values": {"A": "1"}}},
+            {"id": "2", "type": "ledger_add_row", "params": {"table_name": "MISSING_TBL", "create_if_missing": False, "values": {"A": "1"}}},
             {"id": "3", "type": "output", "params": {"text": "after"}},
         ],
         "edges": [{"source": "1", "target": "2"}, {"source": "2", "target": "3"}],
@@ -1176,6 +1176,79 @@ def test_http_request_sends_idempotency_key_header(db: SovereignDB) -> None:
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_ledger_add_row_auto_creates_table_by_default(db: SovereignDB) -> None:
+    ex = DAGExecutor(db=db)
+    res = ex.execute(
+        {
+            "nodes": [
+                {
+                    "id": "1",
+                    "type": "ledger_add_row",
+                    "params": {
+                        "table_name": "Contacts",
+                        "rows_json": json.dumps([{"Name": "Ada Lovelace"}, {"Name": "Grace Hopper"}]),
+                    },
+                }
+            ],
+            "edges": [],
+        }
+    )
+    assert res["status"] == "completed"
+    assert res["node_results"]["1"]["rows_added"] == 2
+    tbl = db.get_ledger_table("Contacts")
+    assert tbl is not None
+    data = db.get_ledger_data(tbl["id"])
+    assert [c["name"] for c in data["columns"]] == ["Name"]
+    assert [r["values"]["Name"] for r in data["rows"]] == ["Ada Lovelace", "Grace Hopper"]
+
+
+def test_ledger_query_reads_registry_table_name(db: SovereignDB) -> None:
+    tbl = db.create_ledger_table("Tasks", ["Title", "Email"])
+    db.add_ledger_row(tbl["id"], {"Title": "Call Alice", "Email": ""})
+    db.add_ledger_row(tbl["id"], {"Title": "Email Bob", "Email": "bob@acme.test"})
+    db.add_ledger_row(tbl["id"], {"Title": "Ping Carol"})
+
+    ex = DAGExecutor(db=db)
+    res = ex.execute(
+        {
+            "nodes": [
+                {
+                    "id": "1",
+                    "type": "ledger_query",
+                    "params": {"sql": "SELECT Title, Email FROM Tasks WHERE Email = '' OR Email IS NULL"},
+                }
+            ],
+            "edges": [],
+        }
+    )
+    assert res["status"] == "completed"
+    assert res["node_results"]["1"]["row_count"] == 2
+    titles = [r[0] for r in res["node_results"]["1"]["rows"]]
+    assert titles == ["Call Alice", "Ping Carol"]
+
+    # v_* view name continues to work
+    res_view = ex.execute(
+        {
+            "nodes": [
+                {"id": "1", "type": "ledger_query", "params": {"sql": "SELECT Title FROM v_tasks ORDER BY row_id"}}
+            ],
+            "edges": [],
+        }
+    )
+    assert res_view["node_results"]["1"]["row_count"] == 3
+
+    # System tables remain blocked
+    with pytest.raises(ValueError, match="blocked"):
+        ex.execute(
+            {
+                "nodes": [
+                    {"id": "1", "type": "ledger_query", "params": {"sql": "SELECT * FROM _system_ledger_tables"}}
+                ],
+                "edges": [],
+            }
+        )
 
 
 

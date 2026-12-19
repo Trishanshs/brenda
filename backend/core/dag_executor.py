@@ -1754,15 +1754,7 @@ class DAGExecutor:
                 if cached is not None:
                     cached["idempotent_skip"] = True
                     return cached
-            tbl = self.db.get_ledger_table(table_name) if self.db else None
-            if not tbl:
-                if params.get("create_if_missing"):
-                    cols = params.get("columns") or ["Task", "Status", "Owner"]
-                    if isinstance(cols, str):
-                        cols = [c.strip() for c in cols.split(",") if c.strip()]
-                    tbl = self.db.create_ledger_table(table_name, cols)
-                else:
-                    raise ValueError(f"Ledger table '{table_name}' not found")
+            parsed_rows: Optional[List[Any]] = None
             if params.get("rows_json") is not None:
                 raw_rows = params.get("rows_json")
                 if isinstance(raw_rows, str):
@@ -1783,6 +1775,24 @@ class DAGExecutor:
                     parsed_rows = raw_rows
                 if not isinstance(parsed_rows, list) or not parsed_rows:
                     raise ValueError("ledger_add_row rows_json must be a non-empty list.")
+            values = params.get("values") if isinstance(params.get("values"), dict) else {}
+            tbl = self.db.get_ledger_table(table_name) if self.db else None
+            if not tbl:
+                if params.get("create_if_missing", True):
+                    cols = params.get("columns")
+                    if not cols:
+                        if parsed_rows and isinstance(parsed_rows[0], dict) and parsed_rows[0]:
+                            cols = [str(k) for k in parsed_rows[0].keys()]
+                        elif values:
+                            cols = [str(k) for k in values.keys()]
+                        else:
+                            cols = ["Task", "Status", "Owner"]
+                    if isinstance(cols, str):
+                        cols = [c.strip() for c in cols.split(",") if c.strip()]
+                    tbl = self.db.create_ledger_table(table_name, cols)
+                else:
+                    raise ValueError(f"Ledger table '{table_name}' not found")
+            if parsed_rows is not None:
                 added = []
                 for rv in parsed_rows:
                     if isinstance(rv, dict):
@@ -1793,7 +1803,6 @@ class DAGExecutor:
                     "table_name": tbl["name"],
                     "text": f"Added {len(added)} row(s) to {tbl['name']}",
                 }
-            values = params.get("values") if isinstance(params.get("values"), dict) else {}
             row = self.db.add_ledger_row(tbl["id"], values)
             out_row = {"row": row, "table_name": tbl["name"], "text": f"Added row #{row['id']} to {tbl['name']}"}
             if self.db and idem_key:
