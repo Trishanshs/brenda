@@ -1,5 +1,8 @@
 <div align="center">
-
+<h1>
+  <img src="docs/assets/brenda-icon.png" alt="Brenda" width="44" height="44" align="absmiddle" />
+  Brenda
+</h1>
 # Brenda
 
 **A local-first AI workspace that asks before it writes.**
