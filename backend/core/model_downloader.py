@@ -20,7 +20,11 @@ from core.hardware_profiler import DEFAULT_BRENDA_DIR, has_sufficient_disk_space
 DEFAULT_MODEL_URLS: Dict[str, str] = {
     "brenda-operator-1.5b-4bit.gguf": os.environ.get(
         "BRENDA_TIER1_URL",
-        "https://github.com/brenda-ai/brenda/releases/latest/download/brenda-operator-1.5b-4bit.gguf",
+        "https://huggingface.co/trishansh/brenda-operator-1.5b-4bit/resolve/main/brenda-operator-1.5b-q4_k_m.gguf",
+    ),
+    "brenda-operator-1.5b-q4_k_m.gguf": os.environ.get(
+        "BRENDA_TIER1_URL",
+        "https://huggingface.co/trishansh/brenda-operator-1.5b-4bit/resolve/main/brenda-operator-1.5b-q4_k_m.gguf",
     ),
     "nomic-embed-text-v1.5-Q4_K_M.gguf": os.environ.get(
         "BRENDA_TIER4_URL",

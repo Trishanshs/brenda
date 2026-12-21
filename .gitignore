@@ -42,3 +42,25 @@ build/
 
 # OS
 .DS_Store
+
+# Local artifacts & secrets
+models/
+*.gguf
+*.dmg
+*.log
+*.db
+.env
+node_modules/
+__pycache__/
+.DS_Store
+
+# Local artifacts & secrets
+models/
+*.gguf
+*.dmg
+*.log
+*.db
+.env
+node_modules/
+__pycache__/
+.DS_Store

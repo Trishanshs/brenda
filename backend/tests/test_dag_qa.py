@@ -1321,5 +1321,26 @@ def test_validate_graph_flags_empty_required_params_as_needs_configuration() -> 
         assert any("Needs configuration" in e and f"'{field}'" in e for e in vr["errors"])
 
 
+def test_execute_seeds_input_schema_defaults() -> None:
+    ex = DAGExecutor(db=None)
+    graph = {
+        "nodes": [
+            {
+                "id": "1",
+                "type": "trigger_manual",
+                "params": {"input_schema": [{"name": "url", "type": "url", "default": "https://example.org"}]},
+            },
+                {"id": "2", "type": "output", "params": {"text": "{{ url }}"}},
+            ],
+            "edges": [{"source": "1", "target": "2"}],
+        }
+    res = ex.execute(graph)
+    assert res["status"] == "completed"
+    assert res["node_results"]["2"]["text"] == "https://example.org"
+
+    res_override = ex.execute(graph, payload={"url": "https://override.org"})
+    assert res_override["node_results"]["2"]["text"] == "https://override.org"
+
+
 
 

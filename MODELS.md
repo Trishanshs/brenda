@@ -6,7 +6,7 @@ All default text, embedding, reranking, and OCR models in Brenda use **Apache-2.
 
 | Role / Tier | Model | File / Package | Quantization | Size | License | Source | Usage Restrictions |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Tier 1 (Router)** | `Qwen2.5-1.5B-Instruct` | `brenda-operator-1.5b-4bit.gguf` (`qwen2.5-1.5b-instruct-q4_k_m.gguf`) | `Q4_K_M` | `1.12 GB` | `apache-2.0` | [Qwen/Qwen2.5-1.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) | None (Apache-2.0) |
+| **Tier 1 (Router)** | `brenda-operator-1.5b-4bit` | `brenda-operator-1.5b-4bit.gguf` (`brenda-operator-1.5b-q4_k_m.gguf`) | `Q4_K_M` | `1.65 GB` | `apache-2.0` | [trishansh/brenda-operator-1.5b-4bit](https://huggingface.co/trishansh/brenda-operator-1.5b-4bit) | None (Apache-2.0) |
 | **Tier 1 (Router fallback)** | `Qwen2.5-1.5B-Instruct` | `models/router.gguf` | `Q8_0` | `1.65 GB` | `apache-2.0` | [Qwen/Qwen2.5-1.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) | None (Apache-2.0) |
 | **Tier 2 (Answerer & Reasoner, 8–16 GB)** | `Qwen3-4B-Instruct-2507` | `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` | `Q4_K_M` | `2.50 GB` | `apache-2.0` | [unsloth/Qwen3-4B-Instruct-2507-GGUF](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) | None (Apache-2.0) |
 | **Tier 2 (24 GB)** | `Qwen2.5-14B-Instruct` | `Qwen2.5-14B-Instruct-Q4_K_M.gguf` | `Q4_K_M` | `9.0 GB` | `apache-2.0` | [Qwen/Qwen2.5-14B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-GGUF) | None (Apache-2.0) |

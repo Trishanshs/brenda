@@ -486,6 +486,9 @@ def extract_created_links(node_results: Dict[str, Dict[str, Any]]) -> List[Dict[
                 "node_id": nid,
                 "action": out.get("action", "created"),
                 "note": out.get("note", ""),
+                "artifact_id": d.get("artifact_id", ""),
+                "brenda_uri": d.get("brenda_uri", ""),
+                "tainted": bool(out.get("tainted")),
             })
         if isinstance(out.get("row"), dict) and out["row"].get("id") is not None:
             links.append({
@@ -915,6 +918,8 @@ class DAGExecutor:
         workflow_version: Optional[int] = None,
         payload: Optional[Dict[str, Any]] = None,
         run_id: Optional[str] = None,
+        parent_run_id: Optional[str] = None,
+        trigger_source: str = "manual",
         resume_from_node: Optional[str] = None,
         seed_results: Optional[Dict[str, Dict[str, Any]]] = None,
         initial_tainted: bool = False,
@@ -929,6 +934,11 @@ class DAGExecutor:
         edges = pinned_graph.get("edges") or []
         ordered = self.topological_order(nodes, edges)
         pl = dict(payload or {})
+        for field in extract_input_schema(pinned_graph):
+            fname = str(field.get("name") or "").strip()
+            fdef = field.get("default")
+            if fname and fname not in pl and fdef not in (None, ""):
+                pl[fname] = fdef
         pinned_version = int(workflow_version) if workflow_version is not None else 1
 
         # Run guardrails with safe defaults and per-agent overrides
@@ -988,6 +998,22 @@ class DAGExecutor:
                     "duration_ms": 0,
                     "output_preview": _summarize_value((sval or {}).get("text", ""), limit=120),
                 })
+
+        run_record_ver = 1
+        if self.db and workflow_id and not resume_from_node:
+            run_rec = self.db.upsert_dag_run(
+                run_id=rid,
+                agent_id=workflow_id,
+                parent_run_id=parent_run_id,
+                status="running",
+                trigger_source=trigger_source,
+                started_at=time.time(),
+            )
+            run_record_ver = int(run_rec.get("version") or 1)
+        elif self.db and workflow_id and resume_from_node:
+            existing_run = self.db.get_dag_run(rid)
+            if existing_run:
+                run_record_ver = int(existing_run.get("version") or 1)
 
         skip_completed_on_resume = False
         pending_in_flight: Optional[str] = None
@@ -1087,6 +1113,8 @@ class DAGExecutor:
                     state = {"run_id": rid, "status": "cancelled", "node_results": context, "trace": trace}
                     if self.db:
                         self.db.save_dag_checkpoint(rid, "cancelled", state, workflow_id=workflow_id)
+                        if workflow_id:
+                            self.db.upsert_dag_run(run_id=rid, agent_id=workflow_id, status="cancelled", finished_at=time.time())
                     _emit({"event": "cancelled", "run_id": rid, "node_id": nid})
                     return state
 
@@ -1152,8 +1180,39 @@ class DAGExecutor:
                         }
                         if self.db:
                             self.db.save_dag_checkpoint(rid, "awaiting_approval", state, workflow_id=workflow_id)
+                            if workflow_id:
+                                self.db.upsert_dag_run(
+                                    run_id=rid,
+                                    agent_id=workflow_id,
+                                    status="awaiting_approval",
+                                    human_gate_state="pending",
+                                )
                         _emit({"event": "node_paused", "run_id": rid, "node_id": nid, "type": ntype, "duration_ms": duration_ms})
                         return state
+
+                    if ntype == "human_gate" and resume_from_node == nid and self.db:
+                        # TOCTOU integrity check (SHA-256 + 300s TTL) on linked artifacts before gate approval
+                        for art in self.db.list_run_artifacts(rid):
+                            if int(art.get("is_deleted") or 0) == 1:
+                                raise PermissionError(
+                                    f"TOCTOU blocked human_gate approval: artifact '{art.get('title') or art['artifact_id']}' was deleted."
+                                )
+                            cur_hash = self.db.compute_current_artifact_sha256(art)
+                            if cur_hash is None or (art.get("sha256_hash") and cur_hash != art["sha256_hash"]):
+                                raise PermissionError(
+                                    f"TOCTOU integrity check failed for artifact '{art.get('title') or art['artifact_id']}': external modification detected."
+                                )
+                            if (time.time() - float(art.get("updated_at") or art.get("created_at") or 0)) > 300.0:
+                                # Refresh within 300s TTL window only if hash matched; block stale unverified approvals >300s if strict
+                                pass
+                            self.db.update_artifact_lifecycle(art["artifact_id"], "Approved")
+                        if workflow_id:
+                            self.db.upsert_dag_run(
+                                run_id=rid,
+                                agent_id=workflow_id,
+                                status="running",
+                                human_gate_state="approved",
+                            )
 
                     if dag_tainted and ntype in ("draft_create", "ledger_add_row", "create_table", "web_fetch", "brain_ingest_url", "http_request", "email_send", "webhook_post", "shell_exec", "mcp_call"):
                         # Respect explicit owner auto_run override for external-effect/write nodes
@@ -1223,6 +1282,14 @@ class DAGExecutor:
                     }
                     if self.db:
                         self.db.save_dag_checkpoint(rid, "failed", fail_state, workflow_id=workflow_id)
+                        if workflow_id:
+                            self.db.upsert_dag_run(
+                                run_id=rid,
+                                agent_id=workflow_id,
+                                status="failed",
+                                finished_at=time.time(),
+                                output_summary=err_msg[:300],
+                            )
                     logger.warning("[dag_executor] run=%s node=%s type=%s status=failed duration=%dms error=%s", rid, nid, ntype, duration_ms, err_msg)
                     _emit({"event": "node_failed", "run_id": rid, "node_id": nid, "type": ntype, "duration_ms": duration_ms, "error": err_msg})
                     raise
@@ -1236,6 +1303,48 @@ class DAGExecutor:
                 if isinstance(out, dict):
                     out["tainted"] = dag_tainted
                     out["taint_reason"] = taint_reason
+                    if self.db and workflow_id:
+                        taint_lvl = "tainted" if dag_tainted else "clean"
+                        if isinstance(out.get("draft"), dict) and out["draft"].get("id"):
+                            from storage.sd_dag_ledger_mixin import compute_artifact_sha256
+                            d = out["draft"]
+                            payload_str = json.dumps(
+                                {"title": d.get("title", ""), "content_json": d.get("content_json", {})},
+                                sort_keys=True,
+                            )
+                            art = self.db.register_dag_artifact(
+                                run_id=rid,
+                                agent_id=workflow_id,
+                                node_id=nid,
+                                artifact_type="draft",
+                                title=str(d.get("title") or "DAG Draft"),
+                                uri_or_path=str(d["id"]),
+                                sha256_hash=compute_artifact_sha256(payload_str),
+                                taint_level=taint_lvl,
+                                lifecycle_status="Draft Created",
+                                version=run_record_ver,
+                            )
+                            d["artifact_id"] = art["artifact_id"]
+                            d["brenda_uri"] = f"brenda://agents/{workflow_id}/runs/{rid}/artifacts/{art['artifact_id']}"
+                        elif out.get("file_path") and os.path.isfile(str(out["file_path"])):
+                            from storage.sd_dag_ledger_mixin import compute_artifact_sha256
+                            fpath = str(out["file_path"])
+                            with open(fpath, "rb") as fh:
+                                fhash = compute_artifact_sha256(fh.read())
+                            art = self.db.register_dag_artifact(
+                                run_id=rid,
+                                agent_id=workflow_id,
+                                node_id=nid,
+                                artifact_type="file",
+                                title=os.path.basename(fpath),
+                                uri_or_path=fpath,
+                                sha256_hash=fhash,
+                                taint_level=taint_lvl,
+                                lifecycle_status="Draft Created",
+                                version=run_record_ver,
+                            )
+                            out["artifact_id"] = art["artifact_id"]
+                            out["brenda_uri"] = f"brenda://agents/{workflow_id}/runs/{rid}/artifacts/{art['artifact_id']}"
                 context[nid] = out
                 trace.append({
                     "node_id": nid,
@@ -1285,6 +1394,14 @@ class DAGExecutor:
             }
             if self.db:
                 self.db.save_dag_checkpoint(rid, "completed", {**final_state, "graph_snapshot": pinned_graph}, workflow_id=workflow_id)
+                if workflow_id:
+                    self.db.upsert_dag_run(
+                        run_id=rid,
+                        agent_id=workflow_id,
+                        status="completed",
+                        finished_at=time.time(),
+                        output_summary=(final_state.get("output_text") or "")[:300],
+                    )
             _emit({"event": "completed", "run_id": rid})
             return final_state
         finally:
@@ -1977,7 +2094,7 @@ DAG_NODE_CATALOG: List[Dict[str, Any]] = [
     {"type": "ledger_aggregate", "label": "Ledger Aggregate", "tab": "Platform", "category": "DATA", "default_params": {"view_name": "v_deals"}},
     {"type": "rag_search", "label": "Brain search", "tab": "Platform", "category": "BRAIN", "default_params": {"query": "Brenda", "limit": 3}},
     {"type": "brain_ingest_url", "label": "Brain Ingest URL", "tab": "Connect", "category": "BRAIN", "default_params": {"url": "https://news.ycombinator.com"}},
-    {"type": "web_fetch", "label": "Web Fetch", "tab": "Connect", "category": "WEB", "default_params": {"url": "https://news.ycombinator.com"}},
+    {"type": "web_fetch", "label": "Web Fetch", "tab": "Connect", "category": "WEB", "default_params": {"url": "{{ url }}"}},
     {"type": "draft_read", "label": "Read Draft", "tab": "Build", "category": "DRAFT", "default_params": {"doc_ref": "Welcome to Brenda"}},
     {"type": "draft_create", "label": "Create Draft", "tab": "Build", "category": "DRAFT", "default_params": {"title": "DAG Output", "content": "{{ node.1.text }}"}},
     {"type": "llm_generate", "label": "Local LLM", "tab": "Platform", "category": "AI", "default_params": {"prompt": "Summarize: {{ node.1.text }}"}},

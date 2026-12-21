@@ -175,6 +175,22 @@ def draft_get_doc(doc_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict
     doc = rt.db.get_doc(doc_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
+    linked = rt.db.get_artifacts_by_doc_id(doc_id)
+    if linked:
+        from security.tool_audit import log_tool_call
+        for art in linked[:3]:
+            log_tool_call(
+                rt.audit_repo,
+                session_id=None,
+                actor="user",
+                route_type="draft_open",
+                tool_name="artifact_open",
+                access="read-only",
+                args={"doc_id": doc_id, "run_id": art["run_id"], "artifact_id": art["artifact_id"]},
+                status="ok",
+                duration_ms=0.0,
+                result_summary=f"Opened linked draft {doc_id}",
+            )
     return {"status": "success", "doc": doc}
 
 
@@ -195,11 +211,48 @@ def draft_update_doc(doc_id: str, request: DraftUpdateRequest, rt: BrendaRuntime
     )
     if not updated:
         raise HTTPException(status_code=400, detail="No fields to update")
-    return {"status": "success", "doc": rt.db.get_doc(doc_id)}
+    doc = rt.db.get_doc(doc_id)
+    linked = rt.db.get_artifacts_by_doc_id(doc_id)
+    if linked and doc:
+        from security.tool_audit import log_tool_call
+        from storage.sd_dag_ledger_mixin import compute_artifact_sha256
+        payload_str = json.dumps({"title": doc.get("title", ""), "content_json": doc.get("content_json", {})}, sort_keys=True)
+        rt.db.sync_artifacts_on_doc_edit(doc_id, compute_artifact_sha256(payload_str))
+        for art in linked[:3]:
+            log_tool_call(
+                rt.audit_repo,
+                session_id=None,
+                actor="user",
+                route_type="draft_edit",
+                tool_name="artifact_edit",
+                access="writes-local",
+                args={"doc_id": doc_id, "run_id": art["run_id"], "artifact_id": art["artifact_id"]},
+                status="ok",
+                duration_ms=0.0,
+                result_summary=f"Edited linked draft {doc_id}",
+            )
+    return {"status": "success", "doc": doc}
 
 
 @router.delete("/{doc_id}")
 def draft_delete_doc(doc_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    linked = rt.db.get_artifacts_by_doc_id(doc_id)
+    if linked:
+        from security.tool_audit import log_tool_call
+        rt.db.soft_delete_artifacts_for_doc(doc_id)
+        for art in linked[:3]:
+            log_tool_call(
+                rt.audit_repo,
+                session_id=None,
+                actor="user",
+                route_type="draft_delete",
+                tool_name="artifact_delete",
+                access="writes-local",
+                args={"doc_id": doc_id, "run_id": art["run_id"], "artifact_id": art["artifact_id"]},
+                status="ok",
+                duration_ms=0.0,
+                result_summary=f"Soft-deleted linked draft {doc_id}",
+            )
     rt.db.delete_doc(doc_id)
     return {"status": "success"}
 

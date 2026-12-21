@@ -178,6 +178,21 @@ def sd_delete_table(table_id: int, rt: BrendaRuntime = Depends(get_runtime)) -> 
     return {"status": "success"}
 
 
+class SDTableAppLayoutRequest(BaseModel):
+    app_layout: dict = {}
+
+
+@router.get("/api/sovereign/tables/{table_id}/app-layout")
+def sd_get_table_app_layout(table_id: int, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    return {"status": "success", "app_layout": rt.db.get_table_app_layout(table_id)}
+
+
+@router.put("/api/sovereign/tables/{table_id}/app-layout")
+def sd_put_table_app_layout(table_id: int, request: SDTableAppLayoutRequest, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    saved = rt.db.update_table_app_layout(table_id, request.app_layout)
+    return {"status": "success", "app_layout": saved}
+
+
 @router.get("/api/sovereign/tables/{table_id}/data")
 def sd_get_data(table_id: int, search: Optional[str] = None, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
     return {"status": "success", **rt.db.get_data(table_id, search=search)}

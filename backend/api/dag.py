@@ -306,6 +306,8 @@ def rerun_dag(run_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
         workflow_id=wf_id,
         workflow_version=int(wf.get("version", 1)) if wf else 1,
         payload=inputs,
+        parent_run_id=run_id,
+        trigger_source="rerun",
     )
 
 
@@ -627,3 +629,146 @@ def get_checkpoint(run_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dic
 @router.post("/runs/{run_id}/cancel")
 def cancel_run(run_id: str) -> dict:
     return {"run_id": run_id, "cancelled": cancel_dag_run(run_id)}
+
+
+@router.get("/agents/{agent_id}/ledger")
+def get_agent_ledger(agent_id: str, limit: int = 50, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    meta = rt.db.get_agent_ledger_meta(agent_id)
+    if not meta:
+        raise HTTPException(status_code=404, detail="Agent not found")
+    runs = rt.db.list_dag_runs(meta["agent_id"], limit=limit)
+    return {
+        "agent_id": meta["agent_id"],
+        "agent_name": meta.get("agent_name", ""),
+        "ledger_sheet_id": meta["ledger_sheet_id"],
+        "table_id": meta["table_id"],
+        "view_name": meta["view_name"],
+        "runs": runs,
+    }
+
+
+@router.get("/runs/{run_id}/artifacts")
+def list_run_artifacts(run_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    run = rt.db.get_dag_run(run_id)
+    artifacts = rt.db.list_run_artifacts(run_id)
+    return {"run_id": run_id, "run": run, "artifacts": artifacts}
+
+
+@router.get("/artifacts/{artifact_id}")
+def get_artifact_detail(artifact_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    art = rt.db.get_dag_artifact(artifact_id)
+    if not art:
+        raise HTTPException(status_code=404, detail="Artifact not found")
+    preview = ""
+    if not int(art.get("is_deleted") or 0):
+        if art["artifact_type"] == "draft":
+            doc = rt.db.get_doc(art["uri_or_path"])
+            if doc:
+                preview = rt.db.extract_text_from_tiptap(doc.get("content_json") or {}) if hasattr(rt.db, "extract_text_from_tiptap") else ""
+        elif art["artifact_type"] == "file" and art["uri_or_path"]:
+            import os
+            if os.path.isfile(art["uri_or_path"]):
+                with open(art["uri_or_path"], "r", encoding="utf-8", errors="replace") as fh:
+                    preview = fh.read(4000)
+    from security.tool_audit import log_tool_call
+    log_tool_call(
+        rt.audit_repo,
+        session_id=None,
+        actor="user",
+        route_type="artifact_open",
+        tool_name="artifact_open",
+        access="read-only",
+        args={"run_id": art["run_id"], "artifact_id": artifact_id, "uri_or_path": art["uri_or_path"]},
+        status="ok",
+        duration_ms=0.0,
+        result_summary=f"Viewed artifact {artifact_id}",
+    )
+    return {"artifact": art, "preview": preview}
+
+
+@router.post("/artifacts/{artifact_id}/decision")
+def decide_artifact(artifact_id: str, body: dict, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    decision = str(body.get("decision") or "").strip().lower()
+    if decision not in ("approve", "approved", "reject", "rejected"):
+        raise HTTPException(status_code=400, detail="decision must be 'approve' or 'reject'")
+    art = rt.db.get_dag_artifact(artifact_id)
+    if not art:
+        raise HTTPException(status_code=404, detail="Artifact not found")
+    if int(art.get("is_deleted") or 0) == 1:
+        raise HTTPException(status_code=409, detail="Cannot approve/reject a deleted artifact.")
+
+    from security.tool_audit import log_tool_call
+    is_approve = decision.startswith("approv")
+    if is_approve:
+        cur_hash = rt.db.compute_current_artifact_sha256(art)
+        if cur_hash is None or (art.get("sha256_hash") and cur_hash != art["sha256_hash"]):
+            log_tool_call(
+                rt.audit_repo,
+                session_id=None,
+                actor="user",
+                route_type="artifact_approve",
+                tool_name="artifact_approve",
+                access="writes-local",
+                args={"run_id": art["run_id"], "artifact_id": artifact_id},
+                status="blocked_toctou",
+                duration_ms=0.0,
+                result_summary="TOCTOU SHA-256 mismatch blocked approval",
+            )
+            raise HTTPException(
+                status_code=409,
+                detail="TOCTOU integrity check failed: linked file or draft was modified outside Brenda.",
+            )
+        new_status = "Approved"
+        gate_state = "approved"
+    else:
+        new_status = "Rejected"
+        gate_state = "rejected"
+
+    updated = rt.db.update_artifact_lifecycle(artifact_id, new_status)
+    rt.db.upsert_dag_run(run_id=art["run_id"], agent_id=art["agent_id"], status=rt.db.get_dag_run(art["run_id"])["status"], human_gate_state=gate_state)
+    log_tool_call(
+        rt.audit_repo,
+        session_id=None,
+        actor="user",
+        route_type=f"artifact_{'approve' if is_approve else 'reject'}",
+        tool_name=f"artifact_{'approve' if is_approve else 'reject'}",
+        access="writes-local",
+        args={"run_id": art["run_id"], "artifact_id": artifact_id},
+        status="ok",
+        duration_ms=0.0,
+        result_summary=f"Artifact {artifact_id} marked {new_status}",
+    )
+    return {"artifact": updated, "human_gate_state": gate_state}
+
+
+@router.get("/resolve-link")
+def resolve_brenda_link(uri: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    raw = uri.strip()
+    m_art = re.match(r"^brenda://agents/([^/]+)/runs/([^/]+)/artifacts/([^/\s]+)", raw)
+    if m_art:
+        agent_id, run_id, artifact_id = m_art.groups()
+        art = rt.db.get_dag_artifact(artifact_id)
+        if not art:
+            raise HTTPException(status_code=404, detail="Artifact not found")
+        return {
+            "kind": "artifact",
+            "agent_id": agent_id,
+            "run_id": run_id,
+            "artifact_id": artifact_id,
+            "artifact": art,
+        }
+    m_run = re.match(r"^brenda://agents/([^/]+)/runs/([^/\s]+)$", raw)
+    if m_run:
+        agent_id, run_id = m_run.groups()
+        run = rt.db.get_dag_run(run_id)
+        if not run:
+            raise HTTPException(status_code=404, detail="Run not found")
+        return {"kind": "run", "agent_id": agent_id, "run_id": run_id, "run": run}
+    m_ledger = re.match(r"^brenda://agents/([^/]+)/ledger$", raw)
+    if m_ledger:
+        agent_id = m_ledger.group(1)
+        meta = rt.db.get_agent_ledger_meta(agent_id)
+        if not meta:
+            raise HTTPException(status_code=404, detail="Agent not found")
+        return {"kind": "ledger", **meta}
+    raise HTTPException(status_code=400, detail="Unrecognized brenda:// URI")

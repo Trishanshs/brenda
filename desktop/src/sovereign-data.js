@@ -32,6 +32,86 @@
   let sdColModalTargetIdx = null;
   let sdFindMatches = [];
   let sdFindCursor = -1;
+  let sdAgentLedgerFilter = 'all';
+
+  function isAgentLedgerTable() {
+    const active = sdTables.find((t) => t.id === sdActiveTableId);
+    return !!(active && /^agent_ledger_/i.test(active.name || ''));
+  }
+
+  function renderAgentLedgerFilterPills() {
+    const sheet = $('#sd-sheet');
+    const stage = sheet?.closest('.sd-stage') || sheet?.parentElement;
+    if (!stage || !stage.parentElement) return;
+    let bar = $('#sd-agent-ledger-filters');
+    if (!isAgentLedgerTable()) {
+      if (bar) bar.style.display = 'none';
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'sd-agent-ledger-filters';
+      bar.className = 'sd-agent-ledger-filters';
+      stage.parentElement.insertBefore(bar, stage);
+    }
+    bar.style.display = 'flex';
+    const pills = [
+      { id: 'all', label: 'All' },
+      { id: 'has_draft', label: 'Has Draft' },
+      { id: 'needs_review', label: 'Needs Review' },
+      { id: 'failed', label: 'Failed' },
+    ];
+    bar.replaceChildren();
+    pills.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = p.label;
+      btn.style.cssText = `padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);cursor:pointer;font-size:11.5px;background:${sdAgentLedgerFilter === p.id ? 'rgba(99,102,241,0.28)' : 'transparent'};color:inherit;`;
+      btn.onclick = () => {
+        sdAgentLedgerFilter = p.id;
+        renderAgentLedgerFilterPills();
+        renderGrid();
+      };
+      bar.append(btn);
+    });
+  }
+
+  async function showMultiArtifactDrawer(runId) {
+    try {
+      const resp = await fetch(`${getApiBase()}/api/dag/runs/${encodeURIComponent(runId)}/artifacts`);
+      const data = await resp.json();
+      const arts = data.artifacts || [];
+      let dlg = $('#sd-multi-art-drawer');
+      if (dlg) dlg.remove();
+      dlg = document.createElement('dialog');
+      dlg.id = 'sd-multi-art-drawer';
+      dlg.style.cssText = 'padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:var(--surface,#1e1e26);color:var(--text,#f4f4f8);min-width:360px;max-width:520px;';
+      const listHtml = arts.map((a) => {
+        const uri = `brenda://agents/${a.agent_id}/runs/${a.run_id}/artifacts/${a.artifact_id}`;
+        const deleted = Number(a.is_deleted) === 1;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+          <div><strong>${a.title || a.artifact_id}</strong> <span style="opacity:0.7;font-size:11px;">(${a.lifecycle_status})</span></div>
+          ${deleted ? '<span style="opacity:0.6;font-size:11px;">Draft deleted</span>' : `<button type="button" class="sd-art-jump" data-uri="${uri}" style="padding:3px 8px;border-radius:6px;cursor:pointer;">Open</button>`}
+        </div>`;
+      }).join('');
+      dlg.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">
+        <strong>Artifacts for ${runId}</strong>
+        <div>${listHtml || 'No artifacts'}</div>
+        <div style="text-align:right;"><button type="button" id="sd-art-close">Close</button></div>
+      </div>`;
+      document.body.append(dlg);
+      dlg.querySelector('#sd-art-close').onclick = () => dlg.close();
+      dlg.querySelectorAll('.sd-art-jump').forEach((btn) => {
+        btn.onclick = () => {
+          dlg.close();
+          if (typeof window.openBrendaUri === 'function') window.openBrendaUri(btn.dataset.uri);
+        };
+      });
+      dlg.showModal();
+    } catch (e) {
+      toast('Failed to load run artifacts');
+    }
+  }
   let sdUndoStack = [];
   let sdRedoStack = [];
   const SD_MAX_UNDO = 50;
@@ -492,6 +572,9 @@
 
   async function openTableSheet(tableId) {
     sdActiveTableId = Number(tableId);
+    if (!sdTables.some((t) => Number(t.id) === sdActiveTableId)) {
+      await loadTableList();
+    }
     sdEditing = null;
     sdSel = { r: 0, c: 0 };
     sdSelectedRowIdx = null;
@@ -522,6 +605,7 @@
 
       populateFilterColumns();
       renderTablesRail();
+      renderAgentLedgerFilterPills();
       renderGrid();
       if (window.sdAppView) window.sdAppView.refresh();
       const findBar = $('#sd-findbar');
@@ -560,6 +644,68 @@
     if (st.fg) td.style.color = st.fg;
     if (st.bg) td.style.backgroundColor = st.bg;
     if (st.align) td.style.textAlign = st.align;
+
+    if (isAgentLedgerTable()) {
+      const cname = String(col?.name || '').toLowerCase();
+      const sVal = String(val || '');
+      if (cname === 'run_id' && sVal) {
+        const a = document.createElement('button');
+        a.type = 'button';
+        a.className = 'sd-st';
+        a.style.cssText = 'cursor:pointer;text-decoration:underline;background:transparent;border:none;color:inherit;padding:0;';
+        a.textContent = sVal;
+        a.onclick = (e) => {
+          e.stopPropagation();
+          if (typeof window.openDagRunTrace === 'function') window.openDagRunTrace(sVal);
+        };
+        td.append(a);
+        return td;
+      }
+      if (cname === 'draft_link' && sVal) {
+        if (sVal.startsWith('Draft deleted')) {
+          const muted = document.createElement('span');
+          muted.style.cssText = 'opacity:0.55;font-style:italic;font-size:11.5px;';
+          muted.textContent = 'Draft deleted';
+          td.append(muted);
+          return td;
+        }
+        const mMore = sVal.match(/^(brenda:\/\/\S+)\s+\(\+(\d+)\s+more\)$/);
+        const primaryUri = mMore ? mMore[1] : (sVal.startsWith('brenda://') ? sVal : '');
+        if (primaryUri) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.cssText = 'cursor:pointer;padding:2px 7px;border-radius:5px;border:1px solid rgba(99,102,241,0.4);background:rgba(99,102,241,0.14);color:inherit;font-size:11.5px;';
+          btn.textContent = 'Open Draft';
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            if (typeof window.openBrendaUri === 'function') window.openBrendaUri(primaryUri);
+          };
+          td.append(btn);
+          if (mMore) {
+            const runIdx = sdColumns.findIndex((c2) => String(c2.name || '').toLowerCase() === 'run_id');
+            const rowRunId = runIdx >= 0 ? String(sdRows[r][runIdx] || '') : '';
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.style.cssText = 'cursor:pointer;margin-left:6px;padding:2px 6px;border-radius:5px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:inherit;font-size:11px;';
+            moreBtn.textContent = `+${mMore[2]} more`;
+            moreBtn.onclick = (e) => {
+              e.stopPropagation();
+              if (rowRunId) showMultiArtifactDrawer(rowRunId);
+            };
+            td.append(moreBtn);
+          }
+          return td;
+        }
+      }
+      if (cname === 'taint_level' && (sVal === 'tainted' || sVal === 'high')) {
+        const badge = document.createElement('span');
+        badge.className = 'sd-st';
+        badge.style.cssText = 'background:rgba(245,158,11,0.2);color:#fbbf24;padding:1px 6px;border-radius:4px;font-size:11px;';
+        badge.textContent = 'Tainted';
+        td.append(badge);
+        return td;
+      }
+    }
 
     if (isStatusCol(col) && String(val).trim() !== '' && !String(val).startsWith('=')) {
       const span = document.createElement('span');
@@ -603,7 +749,20 @@
     });
 
     const tbody = tbl.createTBody();
-    sdRows.forEach((_, r) => {
+    const isAgentLedger = isAgentLedgerTable();
+    const colIdxMap = {};
+    if (isAgentLedger) {
+      sdColumns.forEach((c2, idx2) => { colIdxMap[String(c2.name || '').toLowerCase()] = idx2; });
+    }
+    sdRows.forEach((rowVals, r) => {
+      if (isAgentLedger && sdAgentLedgerFilter !== 'all') {
+        const statusVal = String(rowVals[colIdxMap['status']] || '').toLowerCase();
+        const gateVal = String(rowVals[colIdxMap['human_gate']] || '').toLowerCase();
+        const linkVal = String(rowVals[colIdxMap['draft_link']] || '');
+        if (sdAgentLedgerFilter === 'has_draft' && !linkVal.includes('brenda://')) return;
+        if (sdAgentLedgerFilter === 'needs_review' && gateVal !== 'pending' && statusVal !== 'awaiting_approval') return;
+        if (sdAgentLedgerFilter === 'failed' && statusVal !== 'failed') return;
+      }
       const tr = tbody.insertRow();
       if (sdSelectedRowIdx === r) tr.classList.add('row-sel');
       const rn = document.createElement('th');
@@ -779,6 +938,13 @@
   function startEdit(initial) {
     if (sdEditing || sdRows.length === 0 || sdColumns.length === 0) return;
     const { r, c } = sdSel;
+    if (isAgentLedgerTable()) {
+      const cname = String(sdColumns[c]?.name || '').toLowerCase();
+      if (cname !== 'notes' && cname !== 'owner') {
+        toast('System ledger columns are read-only (notes & owner are editable)');
+        return;
+      }
+    }
     const td = cellEl(r, c);
     if (!td) return;
     const inp = document.createElement('input');
@@ -1829,6 +1995,29 @@
   }
 
   function bindEvents() {
+    const importFileInput = $('#sd-import-sheet-file');
+    if (importFileInput) {
+      importFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file || !window.LedgerImport) return;
+        const btn = $('#sd-import-sheet-btn');
+        await window.LedgerImport.openSheetImportFlow(file, {
+          triggerBtn: btn,
+          onSuccess: async (res) => {
+            await loadTableList();
+            if (res.table_id) await openTableSheet(res.table_id);
+            const colCount = Array.isArray(res.columns) ? res.columns.length : 0;
+            if (res.row_count === 0) {
+              toast(`Imported header-only sheet (${colCount} cols, 0 rows)`);
+            } else {
+              toast(`Imported ${res.row_count} rows × ${colCount} cols`);
+            }
+          },
+          onError: (msg) => toast(msg),
+        });
+      });
+    }
     const root = $('#sovereign-data');
     if (!root) return;
     applySdTheme(root, localStorage.getItem('sd_theme'));
@@ -1882,6 +2071,10 @@
         else if (act === 'del-row') deleteSelectedRow();
         else if (act === 'del-table') deleteActiveTable();
         else if (act === 'sync') syncTableToBrain();
+        else if (act === 'import-sheet') {
+          const fileInput = $('#sd-import-sheet-file');
+          if (fileInput) fileInput.click();
+        }
         else if (act === 'toggle-export') toggleMenu('sd-export-menu');
         else if (act === 'toggle-menu') toggleMenu(actionEl.dataset.menu);
         else if (act === 'export-csv') exportCSV();
@@ -2341,6 +2534,15 @@
     }
     navigator.clipboard.writeText(msg).then(() => toast('Outreach message copied to clipboard'));
   };
+
+  // Refresh when switching to the Ledger tab
+  document.querySelectorAll('.nav-btn[data-tab="ledger"], .nav-btn[data-tab="sovereign"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      loadTableList().then(() => {
+        if (sdActiveTableId) loadTableData(sdActiveTableId);
+      });
+    });
+  });
 
   // Refresh on window focus
   window.addEventListener('focus', () => {

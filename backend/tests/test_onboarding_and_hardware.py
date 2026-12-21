@@ -223,3 +223,11 @@ def test_sequential_disk_guard_skips_tier3_on_low_disk(tmp_path: Path):
     assert plan["tiers"]["tier_2"]["status"] == "queued"
     assert plan["tiers"]["tier_3"]["status"] == "skipped_insufficient_disk"
     assert plan["tiers"]["tier_3"]["free_disk_gb"] < plan["tiers"]["tier_3"]["required_disk_gb"]
+
+
+def test_tier1_default_url_points_to_huggingface():
+    from core.model_downloader import DEFAULT_MODEL_URLS
+
+    expected = "https://huggingface.co/trishansh/brenda-operator-1.5b-4bit/resolve/main/brenda-operator-1.5b-q4_k_m.gguf"
+    assert DEFAULT_MODEL_URLS["brenda-operator-1.5b-4bit.gguf"] == expected
+    assert DEFAULT_MODEL_URLS["brenda-operator-1.5b-q4_k_m.gguf"] == expected

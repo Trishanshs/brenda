@@ -40,6 +40,7 @@ class SovereignLedgerMixin:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 project_id INTEGER DEFAULT NULL,
+                app_layout_json TEXT DEFAULT '{}',
                 created_at TEXT DEFAULT (datetime('now')),
                 updated_at TEXT DEFAULT (datetime('now'))
             );
@@ -84,8 +85,23 @@ class SovereignLedgerMixin:
                 created_at TEXT DEFAULT (datetime('now')),
                 FOREIGN KEY (table_id) REFERENCES sd_tables(id) ON DELETE CASCADE
             );
+
+            CREATE TABLE IF NOT EXISTS ledger_sheets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                table_name TEXT UNIQUE NOT NULL,
+                display_name TEXT NOT NULL,
+                source_filename TEXT NOT NULL,
+                sheet_name TEXT NOT NULL,
+                row_count INTEGER NOT NULL,
+                col_count INTEGER NOT NULL,
+                brain_doc_id TEXT,
+                imported_at TEXT NOT NULL DEFAULT (datetime('now'))
+            );
             """
         )
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(sd_tables)").fetchall()}
+        if "app_layout_json" not in cols:
+            conn.execute("ALTER TABLE sd_tables ADD COLUMN app_layout_json TEXT DEFAULT '{}'")
 
     def _dispatch_post_commit_events(self, table_id: int, event_type: str, **kwargs: Any) -> None:
         return None
@@ -230,6 +246,30 @@ class SovereignLedgerMixin:
             )
             conn.commit()
         return True
+
+    def get_table_app_layout(self, table_id: int) -> dict:
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT COALESCE(app_layout_json, '{}') AS app_layout_json FROM sd_tables WHERE id=?",
+                (table_id,),
+            ).fetchone()
+            if not row:
+                return {}
+            try:
+                val = json.loads(row["app_layout_json"] or "{}")
+                return val if isinstance(val, dict) else {}
+            except Exception:
+                return {}
+
+    def update_table_app_layout(self, table_id: int, app_layout: dict) -> dict:
+        clean = app_layout if isinstance(app_layout, dict) else {}
+        with self._conn() as conn:
+            conn.execute(
+                "UPDATE sd_tables SET app_layout_json=?, updated_at=datetime('now') WHERE id=?",
+                (json.dumps(clean), table_id),
+            )
+            conn.commit()
+        return clean
 
     def save_builder_run(self, run_id: str, kind: str, payload: dict) -> None:
         with self._conn() as conn:
@@ -396,6 +436,8 @@ class SovereignLedgerMixin:
         old_table = conn.execute("SELECT name FROM sd_tables WHERE id=?", (table_id,)).fetchone()
         old_slug = self._slugify(old_table["name"]) if old_table else None
         conn.execute("DELETE FROM sd_tables WHERE id=?", (table_id,))
+        if old_table:
+            conn.execute("DELETE FROM ledger_sheets WHERE table_name=?", (old_table["name"],))
         if old_slug:
             conn.execute(f"DROP VIEW IF EXISTS v_{old_slug}")
         conn.commit()
@@ -1264,7 +1306,7 @@ Please fix the query. Return ONLY the corrected SQLite SELECT statement without 
 
 
     def export_csv(self, table_id: int) -> str:
-        """Export table data as CSV string."""
+        """Export table data as CSV string with formula-injection neutralization."""
         import csv, io
         data = self.get_data(table_id)
         col_names = [c["name"] for c in data["columns"]]
@@ -1272,7 +1314,11 @@ Please fix the query. Return ONLY the corrected SQLite SELECT statement without 
         writer = csv.writer(output)
         writer.writerow(col_names)
         for row in data["data"]:
-            writer.writerow(row)
+            safe_row = [
+                f"'{v}" if isinstance(v, str) and v.startswith(("=", "+", "-", "@")) else v
+                for v in row
+            ]
+            writer.writerow(safe_row)
         return output.getvalue()
 
     def import_csv(self, table_id: int, csv_text: str, has_header: bool = True) -> dict:

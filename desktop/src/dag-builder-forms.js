@@ -80,26 +80,29 @@
 
     schema.forEach((f, idx) => {
       const card = _el("div", { style: "padding:6px;border:1px solid var(--border, rgba(128,128,128,0.28));border-radius:6px;display:flex;flex-direction:column;gap:4px;" });
-      const top = _el("div", { style: "display:flex;gap:4px;" });
-      const nameIn = _el("input", { value: f.name || "", placeholder: "field name", style: _inputStyle + "flex:1;" });
+      const top = _el("div", { style: "display:flex;gap:4px;align-items:center;" });
+      const nameIn = _el("input", { value: f.name || "", placeholder: "Field name (e.g. url)", style: _inputStyle + "flex:1;min-width:0;" });
       nameIn.oninput = () => { f.name = nameIn.value; _syncTextarea(node); };
-      const typeSel = _el("select", { style: _inputStyle });
+      const rmBtn = _el("button", { type: "button", className: "btn-outline-sm", style: "color:#ef4444;padding:2px 6px;flex-shrink:0;", onclick: () => { schema.splice(idx, 1); _syncTextarea(node); window.renderDagVisualInspector(node); } }, "×");
+      top.append(nameIn, rmBtn);
+
+      const metaRow = _el("div", { style: "display:flex;gap:4px;" });
+      const typeSel = _el("select", { style: _inputStyle + "flex:1;min-width:0;" });
       ["text", "url", "url_list", "number", "file", "draft_id", "select"].forEach((t) => {
         const o = _el("option", { value: t }, t);
         if (f.type === t) o.selected = true;
         typeSel.appendChild(o);
       });
       typeSel.onchange = () => { f.type = typeSel.value; _syncTextarea(node); };
-      const rmBtn = _el("button", { type: "button", className: "btn-outline-sm", style: "color:#ef4444;padding:2px 6px;", onclick: () => { schema.splice(idx, 1); _syncTextarea(node); window.renderDagVisualInspector(node); } }, "×");
-      top.append(nameIn, typeSel, rmBtn);
 
-      const srcSel = _el("select", { style: _inputStyle });
+      const srcSel = _el("select", { style: _inputStyle + "flex:1;min-width:0;" });
       ["instruction", "last_url", "last_message", "attachment", "selection"].forEach((s) => {
         const o = _el("option", { value: s }, `source: ${s}`);
         if (f.source === s) o.selected = true;
         srcSel.appendChild(o);
       });
       srcSel.onchange = () => { f.source = srcSel.value; _syncTextarea(node); };
+      metaRow.append(typeSel, srcSel);
 
       const descIn = _el("input", { value: f.description || "", placeholder: "Question asked if missing", style: _inputStyle });
       descIn.oninput = () => { f.description = descIn.value; _syncTextarea(node); };
@@ -107,13 +110,13 @@
       const defIn = _el("input", { value: f.default || "", placeholder: "Default (optional)", style: _inputStyle });
       defIn.oninput = () => { f.default = defIn.value; _syncTextarea(node); };
 
-      const reqChk = _el("input", { type: "checkbox" });
+      const reqChk = _el("input", { type: "checkbox", style: "width:auto;margin:0;" });
       reqChk.checked = Boolean(f.required);
       reqChk.onchange = () => { f.required = reqChk.checked; _syncTextarea(node); };
       const reqWrap = _el("label", { style: "display:flex;align-items:center;gap:5px;font-size:0.72rem;" });
       reqWrap.append(reqChk, document.createTextNode("Required"));
 
-      card.append(top, srcSel, descIn, defIn, reqWrap);
+      card.append(top, metaRow, descIn, defIn, reqWrap);
       box.appendChild(card);
     });
 
@@ -432,10 +435,20 @@
         });
         document.body.appendChild(drawer);
       }
+      if (drawer._hideTimer) {
+        clearTimeout(drawer._hideTimer);
+        drawer._hideTimer = null;
+      }
+      const closeBtn = () => _el("button", { type: "button", className: "btn-outline-sm", onclick: () => { drawer.style.display = "none"; } }, "Close");
       const wfId = window.currentWorkflowId;
       if (!wfId) {
-        drawer.innerHTML = "<strong>Run History</strong><p style='opacity:0.75;'>Save or open a workflow first.</p>";
+        drawer.innerHTML = "";
+        const hdr = _el("div", { style: "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;" }, "<strong>Run History</strong>");
+        hdr.appendChild(closeBtn());
+        drawer.appendChild(hdr);
+        drawer.appendChild(_el("p", { style: "opacity:0.75;margin:0;" }, "Save or open a workflow first."));
         drawer.style.display = "block";
+        drawer._hideTimer = setTimeout(() => { drawer.style.display = "none"; }, 5000);
         return;
       }
       drawer.style.display = "block";
@@ -444,7 +457,7 @@
         const { runs } = await _jsonFetch(`/api/dag/workflows/${wfId}/runs?limit=15`);
         drawer.innerHTML = "";
         const hdr = _el("div", { style: "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;" }, "<strong>Run History</strong>");
-        hdr.appendChild(_el("button", { type: "button", className: "btn-outline-sm", onclick: () => { drawer.style.display = "none"; } }, "Close"));
+        hdr.appendChild(closeBtn());
         drawer.appendChild(hdr);
         if (!runs || !runs.length) {
           drawer.appendChild(_el("div", { style: "opacity:0.7;" }, "No runs yet."));
@@ -508,7 +521,11 @@
           drawer.appendChild(item);
         });
       } catch (e) {
-        drawer.innerHTML = `<strong>Error:</strong> ${e.message}`;
+        drawer.innerHTML = "";
+        const hdr = _el("div", { style: "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;" }, "<strong>Run History</strong>");
+        hdr.appendChild(closeBtn());
+        drawer.appendChild(hdr);
+        drawer.appendChild(_el("div", { style: "color:#f87171;font-size:0.8rem;" }, `Error: ${e.message}`));
       }
     };
     bar.appendChild(btn);

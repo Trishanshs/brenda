@@ -446,12 +446,139 @@ async function loadBrainDocs() {
   renderBrainDocs();
 }
 
-async function uploadBrainFile(file) {
-  if (!file) return;
+async function navigateToLedgerTable(tableId) {
+  const tabBtn = document.querySelector('[data-tab="ledger"]');
+  if (tabBtn) tabBtn.click();
+  if (typeof window.initSovereignData === "function") await window.initSovereignData();
+  if (tableId && typeof window.openTableSheet === "function") await window.openTableSheet(tableId);
+}
+
+async function indexFileInBrain(file) {
   const form = new FormData();
   form.append("file", file);
-  await api("/api/rag/upload", { method: "POST", body: form });
+  const res = await api("/api/rag/upload", { method: "POST", body: form });
   await loadBrainDocs();
+  return res && res.document ? res.document : null;
+}
+
+function showBrainSpreadsheetBanner(file) {
+  const banner = document.getElementById("brain-sheet-banner");
+  if (!banner) return indexFileInBrain(file);
+  banner.classList.remove("hidden");
+  banner.innerHTML = "";
+
+  const info = document.createElement("div");
+  info.className = "brain-sheet-info";
+  const strong = document.createElement("strong");
+  strong.textContent = file.name;
+  const sub = document.createElement("span");
+  sub.textContent = "Spreadsheet detected — choose how to ingest:";
+  info.append(strong, sub);
+
+  const actions = document.createElement("div");
+  actions.className = "brain-sheet-actions";
+
+  const btnBrain = document.createElement("button");
+  btnBrain.type = "button";
+  btnBrain.className = "btn-secondary";
+  btnBrain.textContent = "Index in Brain";
+
+  const btnLedger = document.createElement("button");
+  btnLedger.type = "button";
+  btnLedger.className = "btn-secondary";
+  btnLedger.textContent = "Open in Ledger";
+
+  const btnBoth = document.createElement("button");
+  btnBoth.type = "button";
+  btnBoth.className = "btn-primary";
+  btnBoth.textContent = "Both";
+
+  const btnClose = document.createElement("button");
+  btnClose.type = "button";
+  btnClose.className = "brain-sheet-dismiss";
+  btnClose.textContent = "×";
+  btnClose.title = "Dismiss";
+  btnClose.onclick = () => banner.classList.add("hidden");
+
+  const setBusy = (busy) => {
+    btnBrain.disabled = busy;
+    btnLedger.disabled = busy;
+    btnBoth.disabled = busy;
+  };
+
+  btnBrain.onclick = async () => {
+    setBusy(true);
+    try {
+      await indexFileInBrain(file);
+      banner.classList.add("hidden");
+      window.LedgerImport?.showGlobalToast(`Indexed "${file.name}" in Brain`);
+    } catch (e) {
+      window.LedgerImport?.showGlobalToast(e.message || "Brain indexing failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  btnLedger.onclick = async () => {
+    setBusy(true);
+    try {
+      await window.LedgerImport.openSheetImportFlow(file, {
+        onSuccess: (res) => {
+          banner.classList.add("hidden");
+          window.LedgerImport.showGlobalToast(
+            `Imported ${res.row_count} rows into "${res.table_name}"`,
+            "Open in Ledger",
+            () => navigateToLedgerTable(res.table_id)
+          );
+        },
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  btnBoth.onclick = async () => {
+    setBusy(true);
+    let doc = null;
+    try {
+      doc = await indexFileInBrain(file);
+    } catch (e) {
+      window.LedgerImport?.showGlobalToast(`Brain indexing failed: ${e.message || e}`);
+      setBusy(false);
+      return;
+    }
+    try {
+      await window.LedgerImport.openSheetImportFlow(file, {
+        brainDocId: doc ? doc.id : null,
+        onSuccess: (res) => {
+          banner.classList.add("hidden");
+          window.LedgerImport.showGlobalToast(
+            `Indexed in Brain & imported ${res.row_count} rows`,
+            "Open in Ledger",
+            () => navigateToLedgerTable(res.table_id)
+          );
+        },
+        onError: (msg) => {
+          banner.classList.add("hidden");
+          window.LedgerImport.showGlobalToast(`Indexed in Brain, but Ledger import failed: ${msg}`);
+        },
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  actions.append(btnBrain, btnLedger, btnBoth, btnClose);
+  banner.append(info, actions);
+}
+
+async function uploadBrainFile(file) {
+  if (!file) return;
+  if (window.LedgerImport && window.LedgerImport.isSpreadsheetFile(file)) {
+    showBrainSpreadsheetBanner(file);
+    return;
+  }
+  await indexFileInBrain(file);
 }
 
 let pdfZoomPct = 82;
@@ -675,8 +802,69 @@ window.openBrendaObject = async function (kind, id) {
     if (typeof window.openDraftEditor === "function") await window.openDraftEditor(id);
     return;
   }
+  if (typeof window.initSovereignData === "function") await window.initSovereignData();
+  if (typeof window.loadTableList === "function") await window.loadTableList();
   if (kind === "ledger" || kind === "ledger_row" || kind === "ledger_rows") {
     document.querySelector('[data-tab="sovereign"], [data-tab="ledger"]')?.click();
+    if (id && typeof window.openTableSheet === "function") {
+      await window.openTableSheet(Number(id));
+    }
+  }
+};
+
+document.getElementById("btn-dag-ledger")?.addEventListener("click", async () => {
+  if (!currentWorkflowId) {
+    alert("Save this workflow first to provision its Execution Ledger.");
+    return;
+  }
+  try {
+    const res = await api(`/api/dag/agents/${encodeURIComponent(currentWorkflowId)}/ledger`);
+    if (res.ledger_sheet_id) {
+      await window.openBrendaObject("ledger", res.ledger_sheet_id);
+    }
+  } catch (e) {
+    alert("Failed to open agent ledger: " + (e.message || e));
+  }
+});
+
+window.openDagRunTrace = async function (runId) {
+  if (!runId) return;
+  document.querySelector('[data-tab="dag"]')?.click();
+  try {
+    const { checkpoint } = await api(`/api/dag/checkpoints/${encodeURIComponent(runId)}`);
+    if (!checkpoint) return;
+    if (checkpoint.workflow_id) {
+      const wf = cachedWorkflows.find((w) => w.id === checkpoint.workflow_id);
+      if (wf) openDagInEditor(wf.name, wf.graph, wf.id);
+    }
+    lastDagRunId = runId;
+    renderDagTrace(checkpoint.state || { run_id: runId, status: checkpoint.status, trace: [] });
+  } catch (e) {
+    console.warn("Failed to open DAG run trace:", e);
+  }
+};
+
+window.openBrendaUri = async function (uri) {
+  if (!uri || !String(uri).startsWith("brenda://")) return;
+  try {
+    const res = await api(`/api/dag/resolve-link?uri=${encodeURIComponent(uri)}`);
+    if (res.kind === "artifact" && res.artifact) {
+      if (res.artifact.is_deleted) {
+        alert("This draft was deleted. The ledger row is preserved for auditability.");
+        return;
+      }
+      if (res.artifact.artifact_type === "draft") {
+        await window.openBrendaObject("draft", res.artifact.uri_or_path);
+      } else {
+        await window.openDagRunTrace(res.run_id);
+      }
+    } else if (res.kind === "run") {
+      await window.openDagRunTrace(res.run_id);
+    } else if (res.kind === "ledger" && res.ledger_sheet_id) {
+      await window.openBrendaObject("ledger", res.ledger_sheet_id);
+    }
+  } catch (e) {
+    console.warn("Failed to resolve brenda:// URI:", e);
   }
 };
 
@@ -834,7 +1022,7 @@ const FALLBACK_DAG_NODES = [
   { type: "ledger_aggregate", label: "Ledger Aggregate", tab: "Platform", category: "DATA", default_params: { view_name: "v_deals" } },
   { type: "rag_search", label: "Brain search", tab: "Platform", category: "BRAIN", default_params: { query: "Brenda", limit: 3 } },
   { type: "brain_ingest_url", label: "Brain Ingest URL", tab: "Connect", category: "BRAIN", default_params: { url: "https://news.ycombinator.com" } },
-  { type: "web_fetch", label: "Web Fetch", tab: "Connect", category: "WEB", default_params: { url: "https://news.ycombinator.com" } },
+  { type: "web_fetch", label: "Web Fetch", tab: "Connect", category: "WEB", default_params: { url: "{{ url }}" } },
   { type: "draft_read", label: "Read Draft", tab: "Build", category: "DRAFT", default_params: { doc_ref: "Welcome to Brenda" } },
   { type: "draft_create", label: "Create Draft", tab: "Build", category: "DRAFT", default_params: { title: "DAG Output", content: "{{ node.1.text }}" } },
   { type: "llm_generate", label: "Local LLM", tab: "Platform", category: "AI", default_params: { prompt: "Summarize: {{ node.1.text }}" } },
@@ -1024,7 +1212,133 @@ function renderDagTrace(res) {
     })
     .join("");
   document.getElementById("dag-output").textContent = JSON.stringify(res, null, 2);
+  renderDagRunOutputsBar(res);
+  const resumeBtn = document.getElementById("btn-dag-resume");
+  if (resumeBtn) {
+    const paused = res.status === "awaiting_approval";
+    resumeBtn.textContent = paused ? "Approve & Resume" : "Resume Gate";
+    resumeBtn.classList.toggle("btn-primary", paused);
+    resumeBtn.style.boxShadow = paused ? "0 0 0 2px rgba(245, 158, 11, 0.55)" : "";
+  }
   renderDagCanvas();
+  if (res.status === "awaiting_approval") {
+    const pausedTrace = (res.trace || []).find((t) => t.status === "awaiting_approval");
+    showDagApprovalDialog(pausedTrace);
+  }
+}
+
+function showDagApprovalDialog(pausedTrace) {
+  let dlg = document.getElementById("dag-approval-dialog");
+  if (dlg) dlg.remove();
+  dlg = document.createElement("dialog");
+  dlg.id = "dag-approval-dialog";
+  dlg.style.cssText = "padding:16px;border-radius:10px;border:1px solid rgba(245,158,11,0.5);background:var(--surface,#1e1e26);color:var(--text,#f4f4f8);min-width:340px;max-width:460px;";
+
+  const box = document.createElement("div");
+  box.style.cssText = "display:flex;flex-direction:column;gap:10px;";
+  const title = document.createElement("strong");
+  title.textContent = `Approval Required (#${pausedTrace?.node_id || "?"})`;
+  const msg = document.createElement("div");
+  msg.style.cssText = "font-size:0.85rem;opacity:0.9;";
+  msg.textContent = pausedTrace?.input?.prompt || pausedTrace?.output_preview || "Approve this step to continue the workflow?";
+
+  const actions = document.createElement("div");
+  actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;margin-top:4px;";
+  const laterBtn = document.createElement("button");
+  laterBtn.type = "button";
+  laterBtn.className = "btn-outline-sm";
+  laterBtn.textContent = "Later";
+  laterBtn.onclick = () => dlg.close();
+
+  const approveBtn = document.createElement("button");
+  approveBtn.type = "button";
+  approveBtn.className = "btn-primary";
+  approveBtn.textContent = "Approve & Resume";
+  approveBtn.onclick = () => {
+    dlg.close();
+    document.getElementById("btn-dag-resume")?.click();
+  };
+
+  actions.append(laterBtn, approveBtn);
+  box.append(title, msg, actions);
+  dlg.appendChild(box);
+  document.body.appendChild(dlg);
+  dlg.showModal();
+}
+
+function renderDagRunOutputsBar(res) {
+  const cardsEl = document.getElementById("dag-node-cards");
+  if (!cardsEl || !cardsEl.parentElement) return;
+  let bar = document.getElementById("dag-run-outputs-bar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "dag-run-outputs-bar";
+    bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);";
+    cardsEl.parentElement.insertBefore(bar, cardsEl);
+  }
+  const links = Array.isArray(res?.links) ? res.links : [];
+  if (!links.length) {
+    bar.style.display = "none";
+    bar.innerHTML = "";
+    return;
+  }
+  bar.style.display = "flex";
+  bar.innerHTML = `<span style="font-size:0.75rem;font-weight:600;opacity:0.75;">Outputs / Drafts:</span>`;
+  links.forEach((lnk) => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "btn-outline-sm";
+    chip.style.cssText = "font-size:0.75rem;padding:3px 8px;display:inline-flex;align-items:center;gap:5px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+    const rawLabel = String(lnk.title || lnk.id || "Draft").replace(/\s+/g, " ").trim();
+    const shortLabel = rawLabel.length > 28 ? rawLabel.slice(0, 28) + "…" : rawLabel;
+    chip.textContent = `${shortLabel}${lnk.tainted ? " ⚠" : ""}`;
+    chip.title = rawLabel;
+    chip.onclick = () => showDagArtifactDrawer(lnk);
+    bar.appendChild(chip);
+  });
+}
+
+async function showDagArtifactDrawer(lnk) {
+  let dlg = document.getElementById("dag-artifact-drawer");
+  if (dlg) dlg.remove();
+  dlg = document.createElement("dialog");
+  dlg.id = "dag-artifact-drawer";
+  dlg.style.cssText = "padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:var(--surface,#1e1e26);color:var(--text,#f4f4f8);min-width:380px;max-width:560px;";
+  let preview = "";
+  let art = null;
+  if (lnk.artifact_id) {
+    try {
+      const data = await api(`/api/dag/artifacts/${encodeURIComponent(lnk.artifact_id)}`);
+      art = data.artifact;
+      preview = data.preview || "";
+    } catch (_) {}
+  }
+  const title = art?.title || lnk.title || "Artifact";
+  const status = art?.lifecycle_status || "Draft Created";
+  const taint = art?.taint_level || (lnk.tainted ? "tainted" : "clean");
+  dlg.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${title}</strong>
+        <span style="font-size:0.75rem;opacity:0.8;">${status} · ${taint}</span>
+      </div>
+      <pre style="max-height:220px;overflow:auto;font-size:0.78rem;padding:8px;border-radius:6px;background:rgba(0,0,0,0.25);white-space:pre-wrap;">${(preview || "(No preview available)").replace(/</g, "&lt;")}</pre>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn-outline-sm" id="dag-art-close">Close</button>
+        ${lnk.kind === "draft" ? '<button type="button" class="btn-primary" id="dag-art-open">Open in Draft</button>' : ""}
+      </div>
+    </div>
+  `;
+  document.body.appendChild(dlg);
+  dlg.querySelector("#dag-art-close").onclick = () => dlg.close();
+  const openBtn = dlg.querySelector("#dag-art-open");
+  if (openBtn) {
+    openBtn.onclick = async () => {
+      dlg.close();
+      await window.openBrendaObject("draft", art?.uri_or_path || lnk.id);
+    };
+  }
+  dlg.showModal();
 }
 
 const dagCanvasEl = document.getElementById("dag-canvas");
@@ -1160,6 +1474,18 @@ function renderWorkflowsTable() {
 
     const tdAction = document.createElement("td");
     tdAction.style.textAlign = "right";
+    if (wf.ledger_sheet_id) {
+      const ledgerBtn = document.createElement("button");
+      ledgerBtn.type = "button";
+      ledgerBtn.className = "dag-open-cue";
+      ledgerBtn.style.marginRight = "6px";
+      ledgerBtn.textContent = "Ledger →";
+      ledgerBtn.onclick = (e) => {
+        e.stopPropagation();
+        window.openBrendaObject("ledger", wf.ledger_sheet_id);
+      };
+      tdAction.appendChild(ledgerBtn);
+    }
     const openBtn = document.createElement("button");
     openBtn.type = "button";
     openBtn.className = "dag-open-cue";
@@ -1232,25 +1558,134 @@ document.getElementById("btn-dag-save").addEventListener("click", async () => {
   const res = await api("/api/dag/workflows", { method: "POST", body: JSON.stringify(payload) });
   if (res.workflow?.id) {
     currentWorkflowId = res.workflow.id;
+    window.currentWorkflowId = currentWorkflowId;
     updateDagIdPill();
   }
   await loadWorkflows();
 });
 
-document.getElementById("btn-dag-run").addEventListener("click", async () => {
-  const res = await api("/api/dag/execute", { method: "POST", body: JSON.stringify({ graph: currentDag }) });
-  lastDagRunId = res.run_id;
-  renderDagTrace(res);
+function collectDagRunPayload(graph) {
+  const trigger = (graph?.nodes || []).find((n) => ["trigger", "trigger_manual", "trigger_cron"].includes(n.type));
+  let schema = Array.isArray(trigger?.params?.input_schema) ? trigger.params.input_schema.filter((f) => String(f?.name || "").trim()) : [];
+  if (!schema.length) {
+    const seen = new Set();
+    const raw = JSON.stringify(graph || {});
+    for (const m of raw.matchAll(/\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\}\}/g)) {
+      const name = m[1];
+      if (name === "date" || name === "now" || seen.has(name)) continue;
+      seen.add(name);
+      schema.push({ name, type: name === "url" ? "url" : "text", required: true });
+    }
+  }
+  if (!schema.length) return Promise.resolve({});
+
+  return new Promise((resolve) => {
+    let dlg = document.getElementById("dag-run-input-dialog");
+    if (dlg) dlg.remove();
+    dlg = document.createElement("dialog");
+    dlg.id = "dag-run-input-dialog";
+    dlg.style.cssText = "padding:16px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.35));background:var(--surface,#1e1e26);color:var(--text,#f4f4f8);min-width:340px;max-width:460px;";
+
+    const form = document.createElement("form");
+    form.style.cssText = "display:flex;flex-direction:column;gap:10px;";
+    const title = document.createElement("strong");
+    title.textContent = "Workflow Inputs";
+    form.appendChild(title);
+
+    const inputs = [];
+    for (const f of schema) {
+      const name = String(f.name).trim();
+      const wrap = document.createElement("label");
+      wrap.style.cssText = "display:flex;flex-direction:column;gap:4px;font-size:0.8rem;";
+      wrap.textContent = f.description ? `${name} — ${f.description}` : name;
+      const inp = document.createElement("input");
+      inp.type = f.type === "number" ? "number" : "text";
+      inp.value = f.default ?? "";
+      inp.placeholder = f.type === "url" ? "https://..." : `Enter ${name}`;
+      inp.required = Boolean(f.required);
+      inp.style.cssText = "padding:6px 8px;border-radius:6px;border:1px solid var(--border,rgba(128,128,128,0.35));background:transparent;color:inherit;font-size:0.82rem;";
+      wrap.appendChild(inp);
+      form.appendChild(wrap);
+      inputs.push({ name, inp });
+    }
+
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;margin-top:4px;";
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "btn-outline-sm";
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.onclick = () => { dlg.close(); resolve(null); };
+    const runBtn = document.createElement("button");
+    runBtn.type = "submit";
+    runBtn.className = "btn-primary";
+    runBtn.textContent = "Run";
+    actions.append(cancelBtn, runBtn);
+    form.appendChild(actions);
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const payload = {};
+      for (const { name, inp } of inputs) {
+        if (inp.value !== "") payload[name] = inp.value;
+      }
+      dlg.close();
+      resolve(payload);
+    };
+    dlg.oncancel = () => resolve(null);
+    dlg.appendChild(form);
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    inputs[0]?.inp.focus();
+  });
+}
+
+document.getElementById("btn-dag-run").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  const payload = await collectDagRunPayload(currentDag);
+  if (payload === null) return;
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Running…";
+  document.getElementById("dag-status-pill").textContent = "running";
+  document.getElementById("dag-node-cards").innerHTML = '<div class="node-card running">Running workflow…</div>';
+  document.getElementById("dag-output").textContent = "Running workflow…";
+  try {
+    const body = { graph: currentDag, payload };
+    if (currentWorkflowId) body.workflow_id = currentWorkflowId;
+    const res = await api("/api/dag/execute", { method: "POST", body: JSON.stringify(body) });
+    lastDagRunId = res.run_id;
+    renderDagTrace(res);
+  } catch (err) {
+    document.getElementById("dag-status-pill").textContent = "error";
+    document.getElementById("dag-node-cards").innerHTML = "";
+    document.getElementById("dag-output").textContent = `Run failed: ${err?.message || err}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origLabel;
+  }
 });
 
-document.getElementById("btn-dag-resume").addEventListener("click", async () => {
+document.getElementById("btn-dag-resume").addEventListener("click", async (e) => {
   if (!lastDagRunId) return;
+  const btn = e.currentTarget;
   const pausedNode = Object.keys(lastNodeStatuses).find((k) => lastNodeStatuses[k] === "awaiting_approval") || "2";
-  const res = await api("/api/dag/execute", {
-    method: "POST",
-    body: JSON.stringify({ graph: currentDag, run_id: lastDagRunId, resume_from_node: pausedNode }),
-  });
-  renderDagTrace(res);
+  btn.disabled = true;
+  document.getElementById("dag-status-pill").textContent = "running";
+  try {
+    const body = { graph: currentDag, run_id: lastDagRunId, resume_from_node: pausedNode };
+    if (currentWorkflowId) body.workflow_id = currentWorkflowId;
+    const res = await api("/api/dag/execute", {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+    renderDagTrace(res);
+  } catch (err) {
+    document.getElementById("dag-status-pill").textContent = "error";
+    document.getElementById("dag-output").textContent = `Resume failed: ${err?.message || err}`;
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 renderDagCanvas();
@@ -3089,17 +3524,27 @@ function renderOnboardingUI(plan) {
   const t1Pct = Math.round((t1.progress || 0) * 100);
   const t2Pct = Math.round((t2.progress || 0) * 100);
 
-  if (t1Status === "downloading") {
+  if (t1Status === "downloading" || t1Status === "queued") {
     activeDownloadTier = "tier_1";
-    if (pill) pill.textContent = `Bootstrapping Tier 1 (${t1Pct}%)`;
+    if (pill) pill.textContent = t1Status === "queued" ? "Preparing Tier 1…" : `Bootstrapping Tier 1 (${t1Pct}%)`;
     if (chatInput) {
       chatInput.disabled = true;
       chatInput.placeholder = "Warming up local router (1.6 GB)...";
     }
-    if (dlEl) dlEl.textContent = `Downloading ${t1.model || "Tier 1"} (${t1Pct}%)`;
+    if (dlEl) dlEl.textContent = t1Status === "queued"
+      ? `Queued ${t1.model || "Tier 1"} download…`
+      : `Downloading ${t1.model || "Tier 1"} (${t1Pct}%)`;
     if (pauseBtn) {
       pauseBtn.classList.remove("hidden");
       pauseBtn.textContent = "Pause";
+    }
+  } else if (t1Status === "paused" || t1Status === "error") {
+    activeDownloadTier = "tier_1";
+    if (pill) pill.textContent = t1Status === "error" ? "Tier 1 Download Error" : "Tier 1 Paused";
+    if (dlEl) dlEl.textContent = t1.error || `Tier 1 paused at ${t1Pct}%.`;
+    if (pauseBtn) {
+      pauseBtn.classList.remove("hidden");
+      pauseBtn.textContent = "Resume";
     }
   } else if (t2Status === "downloading") {
     activeDownloadTier = "tier_2";
@@ -3197,6 +3642,12 @@ async function bootstrap(retries = 6) {
       if (plan) {
         renderOnboardingUI(plan);
         connectDownloadStream();
+        if (plan.tiers?.tier_1?.status === "queued") {
+          api("/api/system/download-control", {
+            method: "POST",
+            body: JSON.stringify({ tier: "tier_1", action: "start" }),
+          }).catch(() => null);
+        }
       } else {
         document.getElementById("health-pill").textContent = "Tier 2 Connected";
       }

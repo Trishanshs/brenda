@@ -1,7 +1,9 @@
 """Tier 2 API: Ledger Router."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Optional
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import Field
 
 from api.schemas import (
@@ -10,6 +12,12 @@ from api.schemas import (
     ReadOnlySQLRequest,
     StrictModel,
     UpdateRowRequest,
+)
+from core.ledger_importer import (
+    ConflictError,
+    get_max_import_bytes,
+    import_spreadsheet,
+    preview_spreadsheet,
 )
 from core.llm_client import extract_json_object
 from runtime import BrendaRuntime, get_runtime
@@ -150,4 +158,59 @@ def query_readonly_sql(req: ReadOnlySQLRequest, rt: BrendaRuntime = Depends(get_
     try:
         return execute_guarded_readonly_sql(rt.db.db_path, req.sql, row_cap=req.row_cap)
     except SQLGuardError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+async def _read_checked_upload(file: UploadFile) -> bytes:
+    max_bytes = get_max_import_bytes()
+    raw = await file.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail=f"File exceeds {max_bytes // (1024 * 1024)} MB upload limit.",
+        )
+    return raw
+
+
+@router.post("/import/preview")
+async def preview_ledger_import(
+    file: UploadFile = File(...),
+    sheet_name: Optional[str] = Form(None),
+    rt: BrendaRuntime = Depends(get_runtime),
+) -> dict:
+    raw = await _read_checked_upload(file)
+    try:
+        return preview_spreadsheet(
+            rt.db,
+            filename=file.filename or "upload",
+            raw_bytes=raw,
+            sheet_name=sheet_name,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.post("/import")
+async def import_ledger_sheet(
+    file: UploadFile = File(...),
+    sheet_name: Optional[str] = Form(None),
+    table_name: Optional[str] = Form(None),
+    conflict_mode: str = Form("error"),
+    brain_doc_id: Optional[str] = Form(None),
+    rt: BrendaRuntime = Depends(get_runtime),
+) -> dict:
+    raw = await _read_checked_upload(file)
+    try:
+        return import_spreadsheet(
+            rt.db,
+            filename=file.filename or "upload",
+            raw_bytes=raw,
+            sheet_name=sheet_name,
+            table_name=table_name,
+            conflict_mode=conflict_mode,
+            brain_doc_id=brain_doc_id,
+        )
+    except ConflictError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

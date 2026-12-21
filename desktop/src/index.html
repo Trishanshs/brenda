@@ -149,11 +149,12 @@
                 <div id="brain-dropzone" class="brain-dropzone">
                   <div>
                     <strong>Drop documents to index for RAG retrieval</strong>
-                    <div class="brand-sub">Supported formats: PDF, Markdown (.md), Plain Text (.txt), DOCX</div>
+                    <div class="brand-sub">Supported formats: PDF, Markdown (.md), Plain Text (.txt), DOCX, Excel (.xlsx), CSV</div>
                   </div>
-                  <input id="brain-file" type="file" accept=".pdf,.docx,.txt,.md" hidden />
+                  <input id="brain-file" type="file" accept=".pdf,.docx,.txt,.md,.xlsx,.csv,.xls" hidden />
                   <button id="btn-brain-browse" class="btn-secondary" style="width:auto;">Browse Files</button>
                 </div>
+                <div id="brain-sheet-banner" class="brain-sheet-banner hidden"></div>
 
                 <!-- Quick Paste Form (toggled via +) -->
                 <div id="brain-paste-card" class="card hidden">
@@ -982,6 +983,8 @@
                   <button class="sd-btn danger" data-action="del-row">Delete row</button>
                   <button class="sd-btn danger" data-action="del-table" title="Delete current table">Delete table</button>
                   <span class="sd-sep"></span>
+                  <button class="sd-btn sd-import-sheet-btn" id="sd-import-sheet-btn" data-action="import-sheet" title="Import .xlsx or .csv into Ledger"><i class="ph ph-upload-simple" aria-hidden="true"></i> Import Sheet</button>
+                  <input id="sd-import-sheet-file" type="file" accept=".xlsx,.csv,.xls" hidden />
                   <button class="sd-btn" id="sd-sync-brain-btn" data-action="sync">Sync to Brain</button>
                   <div class="sd-dropdown">
                     <button class="sd-btn" data-action="toggle-export">Export</button>
@@ -992,7 +995,6 @@
                       <button class="sd-dropdown-item" data-action="import-csv">Import CSV…</button>
                     </div>
                   </div>
-                  <button class="sd-btn ghost" id="sd-theme-toggle" data-action="toggle-sd-theme" title="Toggle Ledger theme (Light / Dark)">Theme</button>
                   <button class="sd-btn ghost" id="sd-ask-toggle" data-action="toggle-ask" aria-pressed="false">Ask Ledger</button>
                 </div>
               </header>
@@ -1476,6 +1478,7 @@
                   <button id="btn-dag-json-toggle" class="btn-outline-sm">JSON</button>
                   <button id="btn-dag-export" class="btn-outline-sm">Export</button>
                   <button id="btn-dag-save" class="btn-outline-sm">Save</button>
+                  <button id="btn-dag-ledger" class="btn-outline-sm" title="Open Execution Ledger Sheet">Ledger</button>
                   <button id="btn-dag-resume" class="btn-outline-sm">Resume Gate</button>
                   <button id="btn-dag-run" class="btn-primary">▶ Run workflow</button>
                 </div>
@@ -1857,7 +1860,9 @@
     </div>
   </dialog>
 
+  <script src="ledger-import.js"></script>
   <script src="sovereign-data.js"></script>
+  <script src="sd-app-query.js"></script>
   <script src="sd-app-view.js"></script>
   <script src="builder-drawer.js"></script>
   <script src="tiptap-bundle.js"></script>

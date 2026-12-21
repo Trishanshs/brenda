@@ -36,7 +36,7 @@ jobs:
       - name: Inject Tier 1 & Tier 4 GGUF weights from GitHub Releases
         shell: bash
         env:
-          TIER1_URL: https://github.com/${{ github.repository }}/releases/latest/download/brenda-operator-1.5b-4bit.gguf
+          TIER1_URL: https://huggingface.co/trishansh/brenda-operator-1.5b-4bit/resolve/main/brenda-operator-1.5b-q4_k_m.gguf
           TIER4_URL: https://github.com/${{ github.repository }}/releases/latest/download/nomic-embed-text-v1.5-Q4_K_M.gguf
         run: |
           mkdir -p desktop/src-tauri/resources/models

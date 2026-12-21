@@ -18,6 +18,7 @@ import uuid
 from contextlib import contextmanager
 from typing import Any, Dict, Iterator, List, Optional
 
+from storage.sd_dag_ledger_mixin import SovereignDagLedgerMixin
 from storage.sd_docs_mixin import SovereignDocsMixin
 from storage.sd_ledger_mixin import SovereignLedgerMixin
 
@@ -27,7 +28,7 @@ def _slugify(name: str) -> str:
     return slug or "table"
 
 
-class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
+class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin, SovereignDagLedgerMixin):
     """Thread-safe SQLite repository for all Brenda structured & FTS5 state."""
 
     def __init__(self, db_path: Optional[str] = None) -> None:
@@ -194,6 +195,17 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
             self._ensure_brain_chunk_columns(conn)
             self._init_sd_schema(conn)
             self._init_sd_docs_schema(conn)
+            self._init_dag_ledger_schema(conn)
+        self._backfill_agent_ledgers()
+
+    def _backfill_agent_ledgers(self) -> None:
+        """Ensure every existing DAG workflow has an Execution Ledger Sheet provisioned."""
+        try:
+            for wf in self.list_workflows(include_archived=True):
+                if not wf.get("ledger_sheet_id"):
+                    self.provision_agent_ledger(wf["id"], wf["name"], wf.get("graph"))
+        except Exception:
+            pass
 
     def _ensure_brain_chunk_columns(self, conn: sqlite3.Connection) -> None:
         existing = {row[1] for row in conn.execute("PRAGMA table_info(_system_brain_chunks)").fetchall()}
@@ -582,12 +594,24 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
                 """,
                 (wid, name, description, json.dumps(graph), next_ver, now, now),
             )
-        return {"id": wid, "name": name, "description": description, "graph": graph, "version": next_ver, "updated_at": now}
+        ledger_meta = self.provision_agent_ledger(wid, name, graph)
+        return {
+            "id": wid,
+            "name": name,
+            "description": description,
+            "graph": graph,
+            "version": next_ver,
+            "ledger_sheet_id": ledger_meta["ledger_sheet_id"],
+            "ledger_view_name": ledger_meta["view_name"],
+            "updated_at": now,
+        }
 
     def _ensure_wf_archived_col(self, conn: sqlite3.Connection) -> None:
         for stmt in (
             "ALTER TABLE _system_dag_workflows ADD COLUMN archived INTEGER NOT NULL DEFAULT 0",
             "ALTER TABLE _system_dag_workflows ADD COLUMN version INTEGER NOT NULL DEFAULT 1",
+            "ALTER TABLE _system_dag_workflows ADD COLUMN ledger_sheet_id TEXT DEFAULT ''",
+            "ALTER TABLE _system_dag_workflows ADD COLUMN ledger_view_name TEXT DEFAULT ''",
         ):
             try:
                 conn.execute(stmt)
@@ -606,7 +630,7 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
     def list_workflows(self, *, include_archived: bool = True) -> List[Dict[str, Any]]:
         with self._conn() as conn:
             self._ensure_wf_archived_col(conn)
-            sql = "SELECT id, name, description, graph_json, archived, version, updated_at, created_at FROM _system_dag_workflows"
+            sql = "SELECT id, name, description, graph_json, archived, version, ledger_sheet_id, ledger_view_name, updated_at, created_at FROM _system_dag_workflows"
             if not include_archived:
                 sql += " WHERE archived = 0"
             sql += " ORDER BY updated_at DESC"
@@ -619,6 +643,8 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
                     "graph": json.loads(r["graph_json"]),
                     "archived": bool(r["archived"]),
                     "version": int(r["version"] or 1),
+                    "ledger_sheet_id": r["ledger_sheet_id"] or "",
+                    "ledger_view_name": r["ledger_view_name"] or "",
                     "updated_at": r["updated_at"],
                     "created_at": r["created_at"],
                 }
@@ -629,7 +655,7 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
         with self._conn() as conn:
             self._ensure_wf_archived_col(conn)
             r = conn.execute(
-                "SELECT id, name, description, graph_json, archived, version, updated_at, created_at FROM _system_dag_workflows WHERE id = ? OR LOWER(name) = LOWER(?)",
+                "SELECT id, name, description, graph_json, archived, version, ledger_sheet_id, ledger_view_name, updated_at, created_at FROM _system_dag_workflows WHERE id = ? OR LOWER(name) = LOWER(?)",
                 (workflow_id, workflow_id),
             ).fetchone()
             if not r:
@@ -641,6 +667,8 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin):
                 "graph": json.loads(r["graph_json"]),
                 "archived": bool(r["archived"]),
                 "version": int(r["version"] or 1),
+                "ledger_sheet_id": r["ledger_sheet_id"] or "",
+                "ledger_view_name": r["ledger_view_name"] or "",
                 "updated_at": r["updated_at"],
                 "created_at": r["created_at"],
             }
