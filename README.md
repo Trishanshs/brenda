@@ -144,9 +144,14 @@ Download the latest `.dmg` from the link at the top of this page and drag **Bren
 
 ### Option B — Run from Source
 
+### Option B — Run from Source
+
 ```bash
-git clone [https://github.com/Trishanshs/brenda.git](https://github.com/Trishanshs/brenda.git)
-cd brenda
+# Clone (with GitHub CLI)
+gh repo clone Trishanshs/brenda && cd brenda
+
+# Or with standard Git
+# git clone --depth 1 [https://github.com/Trishanshs/brenda](https://github.com/Trishanshs/brenda) && cd brenda
 
 # 1. Setup environment and dependencies
 ./scripts/setup.sh
