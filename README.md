@@ -179,5 +179,5 @@ python3 evals/run_bench.py
 
 ## License
 
-Application code is released under the [MIT License](LICENSE) © 2026 [Trishansh Srivastava](https://bytrish.me).  
+Application code is released under the [MIT License](LICENSE) © 2026 [Trishansh Srivastava](https://www.linkedin.com/in/trishansh-srivastava/).  
 Bundled/linked model weights follow their respective upstream licenses (see [`MODELS.md`](MODELS.md)).
