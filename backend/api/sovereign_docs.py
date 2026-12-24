@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import base64
 import datetime
+import io
 import json
 import logging
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from xml.sax.saxutils import escape as _xml_escape
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response, StreamingResponse
@@ -20,6 +23,71 @@ from runtime import BrendaRuntime, get_runtime
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/sovereign/docs", tags=["sovereign-docs"])
+
+
+def _render_pdf_bytes(title: str, content: str) -> bytes:
+    """Render Draft HTML/text into a valid PDF using ReportLab."""
+    from reportlab.lib.pagesizes import LETTER
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, Preformatted, SimpleDocTemplate, Spacer
+
+    styles = getSampleStyleSheet()
+    tag_styles = {
+        "h1": styles["Heading1"],
+        "h2": styles["Heading2"],
+        "h3": styles["Heading3"],
+        "h4": styles["Heading4"],
+    }
+    blocks: List[tuple[str, str]] = []
+
+    class _BlockParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self._tag = "p"
+            self._buf: List[str] = []
+
+        def _flush(self) -> None:
+            text = "".join(self._buf).strip()
+            self._buf.clear()
+            if text:
+                blocks.append((self._tag, text))
+
+        def handle_starttag(self, tag: str, attrs: list) -> None:
+            t = tag.lower()
+            if t in ("h1", "h2", "h3", "h4", "p", "li", "blockquote", "pre"):
+                self._flush()
+                self._tag = t
+            elif t == "br":
+                self._buf.append("\n")
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag.lower() in ("h1", "h2", "h3", "h4", "p", "li", "blockquote", "pre"):
+                self._flush()
+                self._tag = "p"
+
+        def handle_data(self, data: str) -> None:
+            self._buf.append(data)
+
+    parser = _BlockParser()
+    parser.feed(content or "")
+    parser.close()
+    parser._flush()
+
+    story: List[Any] = [Paragraph(_xml_escape(title or "Document"), styles["Title"]), Spacer(1, 12)]
+    for tag, text in blocks:
+        if tag == "pre":
+            story.append(Preformatted(text, styles["Code"]))
+        else:
+            prefix = "• " if tag == "li" else ("“" if tag == "blockquote" else "")
+            suffix = "”" if tag == "blockquote" else ""
+            safe = _xml_escape(f"{prefix}{text}{suffix}").replace("\n", "<br/>")
+            story.append(Paragraph(safe, tag_styles.get(tag, styles["BodyText"])))
+        story.append(Spacer(1, 6))
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=LETTER, title=title or "Document")
+    doc.build(story)
+    return buf.getvalue()
 
 
 class DraftCreateRequest(BaseModel):
@@ -337,6 +405,13 @@ def draft_export_download(doc_id: str, request: DraftExportDownloadRequest, rt: 
         raw_text = request.content if request.content else rt.db.export_doc_text(doc_id)
         rtf_body = raw_text.replace("\n", "\\par\n")
         bytes_data = f"{{\\rtf1\\ansi\\deff0 {{\\fonttbl{{\\f0 Arial;}}}}\\f0\\fs22 {rtf_body}}}".encode("utf-8")
+    elif fmt == "pdf":
+        ext = ".pdf"
+        raw_content = request.content or (rt.db.export_doc_text(doc_id) if doc else "")
+        try:
+            bytes_data = _render_pdf_bytes(title, raw_content)
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"PDF generation failed: {e}")
     else:
         ext = f".{fmt}"
         bytes_data = (request.content or "").encode("utf-8")

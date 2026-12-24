@@ -58,3 +58,32 @@ def test_sovereign_docs_crud_versions_comments_and_sync(tmp_path) -> None:
     # Delete
     assert client.delete(f"/api/sovereign/docs/{doc_id}").json()["status"] == "success"
     assert client.get(f"/api/sovereign/docs/{doc_id}").status_code == 404
+
+
+def test_sovereign_docs_export_pdf(tmp_path, monkeypatch) -> None:
+    from pathlib import Path
+    from pypdf import PdfReader
+
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    (tmp_path / "Downloads").mkdir(parents=True, exist_ok=True)
+    client = _make_client(tmp_path)
+
+    resp = client.post(
+        "/api/sovereign/docs/temp/export-download",
+        json={
+            "format": "pdf",
+            "title": "PDF Check",
+            "content": "<h1>Overview</h1><p>Hello &amp; welcome.</p><ul><li>Item 1</li></ul>",
+            "reveal": False,
+        },
+    )
+    assert resp.status_code == 200
+    out_path = Path(resp.json()["path"])
+    assert out_path.exists()
+    raw = out_path.read_bytes()
+    assert raw.startswith(b"%PDF-")
+    reader = PdfReader(str(out_path))
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    assert "PDF Check" in text
+    assert "Overview" in text
+    assert "Item 1" in text

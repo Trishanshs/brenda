@@ -3149,6 +3149,17 @@ window.addEventListener("message", (event) => {
   if (event.data.type === "REQUEST_THEME") {
     const isDark = document.documentElement.classList.contains("dark");
     event.source.postMessage({ type: "SET_THEME", theme: isDark ? "dark" : "light" }, "*");
+  } else if (event.data.type === "OPEN_EXTERNAL_URL" && typeof event.data.url === "string") {
+    const url = event.data.url;
+    if (/^https?:\/\//i.test(url)) {
+      if (window.__TAURI__?.core?.invoke) {
+        window.__TAURI__.core.invoke("open_external_url", { url }).catch(() => {
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
   }
 });
 

@@ -6,11 +6,12 @@ import re
 from pathlib import Path
 from typing import Any, Dict
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from core.site_architect import PrompterLayer
 from core.site_architect.llm_client import extract_best_json, raw_chat_completion
+from runtime import BrendaRuntime, get_runtime
 
 router = APIRouter(prefix="/api", tags=["site-architect"])
 _SKILLS_DIR = Path(__file__).resolve().parent.parent / "skills" / "site"
@@ -29,6 +30,10 @@ class PrompterLayerRequest(BaseModel):
 class RestyleComponentRequest(BaseModel):
     jsx_content: str
     design_context: str = ""
+
+
+class GenerateToolRequest(BaseModel):
+    prompt: str
 
 
 def _extract_user_tokens(prompt: str) -> Dict[str, Any]:
@@ -324,3 +329,81 @@ async def restyle_component(req: RestyleComponentRequest) -> dict:
         return {"status": "success", "jsx_content": result}
     except Exception as exc:
         return {"status": "error", "message": str(exc)}
+
+
+def _create_tool_workflow(prompt: str, rt: BrendaRuntime) -> Dict[str, Any]:
+    """Generate and persist a DAG workflow for an Internal Tool build."""
+    graph: Optional[Dict[str, Any]] = None
+    try:
+        from api.dag import generate_dag
+        from api.schemas import GenerateDAGRequest
+
+        res = generate_dag(GenerateDAGRequest(prompt=prompt), rt)
+        if isinstance(res, dict) and isinstance(res.get("graph"), dict) and res["graph"].get("nodes"):
+            graph = res["graph"]
+    except Exception:
+        graph = None
+
+    if not graph:
+        graph = {
+            "nodes": [
+                {"id": "1", "type": "trigger_manual", "label": "Tool Trigger", "config": {}, "position": {"x": 80, "y": 140}},
+                {"id": "2", "type": "llm_generate", "label": "Process Request", "config": {"prompt": prompt[:300]}, "position": {"x": 360, "y": 140}},
+            ],
+            "edges": [{"id": "e1-2", "source": "1", "target": "2"}],
+        }
+
+    wf_name = re.sub(r"\s+", " ", (prompt or "Internal Tool").strip())[:48] or "Internal Tool"
+    return rt.db.save_workflow(name=wf_name, graph=graph, description=(prompt or "")[:200])
+
+
+@router.post("/generate-tool")
+async def generate_tool(req: GenerateToolRequest, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+    wf = await asyncio.to_thread(_create_tool_workflow, req.prompt, rt)
+    wf_id = wf["id"]
+
+    system_prompt = (
+        "You are an expert React + Tailwind CSS internal tool UI builder.\n"
+        "Return ONLY a single root JSX <div>...</div> element that implements the requested internal tool.\n"
+        "Rules:\n"
+        "- NO import or export statements, NO function wrapper, NO markdown code fences.\n"
+        "- NO React hooks (useState, useEffect, etc.); use standard uncontrolled HTML form inputs and inline onSubmit/onClick handlers with fetch().\n"
+        f"- Put data-workflow-id=\"{wf_id}\" on the primary action <button> (and/or <form>), and use workflow_id: \"{wf_id}\" when calling POST http://127.0.0.1:18765/api/dag/execute.\n"
+        "- For JSON APIs, ALWAYS send headers: {'Content-Type': 'application/json'} and body: JSON.stringify(...), NEVER FormData.\n"
+        "- Every element looked up by document.getElementById('foo') MUST have id=\"foo\".\n"
+        "- For default values containing JSON or quotes on <input>/<textarea>, ALWAYS use defaultValue={'...'} (single-quoted JS string inside braces), NEVER value=\"{...}\" with unescaped double quotes.\n"
+        "- Use clean dark-mode Tailwind classes (bg-zinc-950, bg-zinc-900, border-zinc-800, text-zinc-100)."
+    )
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": req.prompt},
+    ]
+    jsx_code = ""
+    try:
+        raw = await asyncio.to_thread(raw_chat_completion, messages, "tier3", False, 0.3, 2048)
+        cleaned = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", (raw or "").strip(), flags=re.MULTILINE).strip()
+        if cleaned.startswith("<") and "import " not in cleaned[:80]:
+            # Fix LLM-generated JSON inside double-quoted JSX attributes like value="{"a": "b"}"
+            cleaned = re.sub(
+                r'\b(value|defaultValue|placeholder)="(\{[^>\n]*\})"',
+                lambda m: f"{'defaultValue' if m.group(1) == 'value' else m.group(1)}={{{repr(m.group(2))}}}",
+                cleaned,
+            )
+            jsx_code = cleaned
+    except Exception:
+        jsx_code = ""
+
+    if not jsx_code:
+        safe_title = re.sub(r"[<>&\"']", "", (req.prompt or "Internal Tool").strip())[:80]
+        jsx_code = (
+            '<div className="min-h-screen bg-zinc-950 text-zinc-100 p-8">\n'
+            '  <div className="max-w-2xl mx-auto rounded-2xl border border-zinc-800 bg-zinc-900 p-6 space-y-4">\n'
+            f'    <h1 className="text-xl font-semibold">{safe_title}</h1>\n'
+            '    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); }}>\n'
+            '      <textarea id="payload-input" name="payload" rows={3} defaultValue={\'{"url": "https://example.com"}\'} className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm" />\n'
+            f'      <button type="submit" data-workflow-id="{wf_id}" className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-400">Run Workflow</button>\n'
+            '    </form>\n'
+            '  </div>\n'
+            '</div>'
+        )
+    return {"status": "success", "jsx_code": jsx_code, "dag_graph": {"id": wf_id, "name": wf["name"], "graph": wf["graph"]}}
