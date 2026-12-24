@@ -294,6 +294,15 @@ def is_tier1_healthy(port: int = 8180) -> bool:
         return False
 
 
+def _is_port_listening(port: int) -> bool:
+    import socket
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+            return True
+    except OSError:
+        return False
+
+
 def ensure_tier1_running(port: int = 8180, startup_timeout_s: float = 30.0) -> None:
     """Start Tier 1 router llama-server on `port` if not already healthy."""
     global _TIER1_PROC, _TIER1_LOG
@@ -303,27 +312,27 @@ def ensure_tier1_running(port: int = 8180, startup_timeout_s: float = 30.0) -> N
     with _TIER1_LOCK:
         if is_tier1_healthy(port):
             return
-        repo_root = Path(__file__).resolve().parents[2]
-        llama_bin = Path(
-            os.environ.get("BRENDA_LLAMA_BIN")
-            or repo_root / "desktop/src-tauri/resources/brenda_llm/llama-server"
-        )
-        if not llama_bin.exists():
-            raise FileNotFoundError(f"llama-server binary not found at {llama_bin}")
+        if not _is_port_listening(port) and (_TIER1_PROC is None or _TIER1_PROC.poll() is not None):
+            repo_root = Path(__file__).resolve().parents[2]
+            llama_bin = Path(
+                os.environ.get("BRENDA_LLAMA_BIN")
+                or repo_root / "desktop/src-tauri/resources/brenda_llm/llama-server"
+            )
+            if not llama_bin.exists():
+                raise FileNotFoundError(f"llama-server binary not found at {llama_bin}")
 
-        base_dir = Path(os.environ.get("BRENDA_HOME", str(Path.home() / ".brenda")))
-        models_dir = Path(os.environ.get("BRENDA_MODELS_DIR", str(base_dir / "models")))
-        candidates = [
-            models_dir / "brenda-operator-1.5b-4bit.gguf",
-            models_dir / "brenda-operator-1.5b-q4_k_m.gguf",
-        ]
-        if os.environ.get("BRENDA_ALLOW_DEV_MODELS") == "1":
-            candidates.append(repo_root / "models/router.gguf")
-        model_path = next((p for p in candidates if p.exists()), None)
-        if model_path is None:
-            raise FileNotFoundError(f"Tier 1 model not found in {models_dir}")
+            base_dir = Path(os.environ.get("BRENDA_HOME", str(Path.home() / ".brenda")))
+            models_dir = Path(os.environ.get("BRENDA_MODELS_DIR", str(base_dir / "models")))
+            candidates = [
+                models_dir / "brenda-operator-1.5b-4bit.gguf",
+                models_dir / "brenda-operator-1.5b-q4_k_m.gguf",
+            ]
+            if os.environ.get("BRENDA_ALLOW_DEV_MODELS") == "1":
+                candidates.append(repo_root / "models/router.gguf")
+            model_path = next((p for p in candidates if p.exists()), None)
+            if model_path is None:
+                raise FileNotFoundError(f"Tier 1 model not found in {models_dir}")
 
-        if _TIER1_PROC is None or _TIER1_PROC.poll() is not None:
             try:
                 _TIER1_LOG = open("/tmp/brenda_llm.log", "a")
                 out_stream: Any = _TIER1_LOG

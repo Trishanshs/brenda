@@ -8,7 +8,6 @@ use tauri_plugin_opener::OpenerExt;
 
 static SESSION_TOKEN: OnceLock<String> = OnceLock::new();
 static BACKEND_CHILD: Mutex<Option<Child>> = Mutex::new(None);
-static LLM_CHILD: Mutex<Option<Child>> = Mutex::new(None);
 static EMBED_CHILD: Mutex<Option<Child>> = Mutex::new(None);
 static REASONER_CHILD: Mutex<Option<Child>> = Mutex::new(None);
 static SITE_BUILDER_CHILDREN: Mutex<Vec<Child>> = Mutex::new(Vec::new());
@@ -214,58 +213,6 @@ fn bootstrap_bundled_models(app: &AppHandle) {
                     }
                 }
             }
-        }
-    }
-}
-
-fn start_llm_sidecar(app: &AppHandle) {
-    if is_backend_listening(8180) {
-        return;
-    }
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let Some(llama_bin) = resolve_llama_bin(Some(app)) else {
-        return;
-    };
-    let llm_dir = llama_bin.parent().unwrap_or(&manifest_dir).to_path_buf();
-    let allow_dev_models = std::env::var("BRENDA_ALLOW_DEV_MODELS").as_deref() == Ok("1");
-    let model_path = dirs::home_dir()
-        .map(|h| h.join(".brenda/models/brenda-operator-1.5b-4bit.gguf"))
-        .filter(|p| p.exists())
-        .or_else(|| {
-            allow_dev_models.then(|| manifest_dir.join("../../models/router.gguf"))
-        });
-    let Some(model_path) = model_path.filter(|p| p.exists()) else {
-        return;
-    };
-
-    let log_file = std::fs::File::create("/tmp/brenda_llm.log").ok();
-    let mut cmd = Command::new(&llama_bin);
-    cmd.args([
-        "-m",
-        &model_path.to_string_lossy(),
-        "--host",
-        "127.0.0.1",
-        "--port",
-        "8180",
-        "-ngl",
-        "99",
-        "-c",
-        "4096",
-        "--cache-ram",
-        "0",
-        "--metrics",
-    ])
-    .current_dir(&llm_dir);
-
-    if let Some(f) = log_file {
-        if let Ok(f_err) = f.try_clone() {
-            cmd.stdout(f).stderr(f_err);
-        }
-    }
-
-    if let Ok(proc_child) = cmd.spawn() {
-        if let Ok(mut guard) = LLM_CHILD.lock() {
-            *guard = Some(proc_child);
         }
     }
 }
@@ -508,35 +455,41 @@ fn start_site_builder_sidecars() {
     }
 }
 
-fn stop_backend_sidecar() {
-    if let Ok(mut guard) = BACKEND_CHILD.lock() {
-        if let Some(mut child) = guard.take() {
-            let _ = child.kill();
-            let _ = child.wait();
+fn terminate_child_gracefully(mut child: Child) {
+    #[cfg(unix)]
+    {
+        let pid = child.id().to_string();
+        let _ = Command::new("kill").args(["-TERM", &pid]).status();
+        for _ in 0..20 {
+            if let Ok(Some(_)) = child.try_wait() {
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(100));
         }
     }
-    if let Ok(mut guard) = LLM_CHILD.lock() {
-        if let Some(mut child) = guard.take() {
-            let _ = child.kill();
-            let _ = child.wait();
+    let _ = child.kill();
+    let _ = child.wait();
+}
+
+fn stop_backend_sidecar() {
+    if let Ok(mut guard) = BACKEND_CHILD.lock() {
+        if let Some(child) = guard.take() {
+            terminate_child_gracefully(child);
         }
     }
     if let Ok(mut guard) = EMBED_CHILD.lock() {
-        if let Some(mut child) = guard.take() {
-            let _ = child.kill();
-            let _ = child.wait();
+        if let Some(child) = guard.take() {
+            terminate_child_gracefully(child);
         }
     }
     if let Ok(mut guard) = REASONER_CHILD.lock() {
-        if let Some(mut child) = guard.take() {
-            let _ = child.kill();
-            let _ = child.wait();
+        if let Some(child) = guard.take() {
+            terminate_child_gracefully(child);
         }
     }
     if let Ok(mut guard) = SITE_BUILDER_CHILDREN.lock() {
-        for mut child in guard.drain(..) {
-            let _ = child.kill();
-            let _ = child.wait();
+        for child in guard.drain(..) {
+            terminate_child_gracefully(child);
         }
     }
 }
@@ -568,7 +521,6 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .setup(|app| {
             bootstrap_bundled_models(app.handle());
-            start_llm_sidecar(app.handle());
             start_embed_sidecar(app.handle());
             start_backend_sidecar(app.handle());
             start_site_builder_sidecars();
