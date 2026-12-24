@@ -33,6 +33,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build standalone backend sidecar
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          bash scripts/build_backend_sidecar.sh
+
       - name: Inject Tier 1 & Tier 4 GGUF weights from GitHub Releases
         shell: bash
         env:
@@ -54,3 +66,13 @@ jobs:
           releaseBody: "Zero-friction local-first Brenda desktop installers (.dmg, .msi, .AppImage)."
           releaseDraft: true
           prerelease: false
+
+      - name: Ad-hoc sign macOS bundle & print SHA-256 checksums
+        if: matrix.os == 'macos-latest'
+        shell: bash
+        run: |
+          APP_PATH="desktop/src-tauri/target/release/bundle/macos/Brenda.app"
+          if [ -d "$APP_PATH" ] && [ -z "${APPLE_SIGNING_IDENTITY:-}" ]; then
+            codesign --deep --force --sign - "$APP_PATH"
+          fi
+          find desktop/src-tauri/target -maxdepth 5 -name "*.dmg" -exec shasum -a 256 {} + | tee SHA256SUMS.txt

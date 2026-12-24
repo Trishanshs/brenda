@@ -78,26 +78,97 @@ fn resolve_backend_dir() -> PathBuf {
     manifest_backend
 }
 
-fn start_backend_sidecar() {
+fn resolve_resource_path(app: Option<&AppHandle>, rel: &str) -> Option<PathBuf> {
+    if let Some(handle) = app {
+        if let Ok(res_dir) = handle.path().resource_dir() {
+            let p = res_dir.join("resources").join(rel);
+            if p.exists() {
+                return Some(p);
+            }
+            let direct = res_dir.join(rel);
+            if direct.exists() {
+                return Some(direct);
+            }
+        }
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(exe_dir) = exe.parent() {
+            let p = exe_dir.join("../Resources/resources").join(rel);
+            if p.exists() {
+                return Some(p);
+            }
+        }
+    }
+    let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources").join(rel);
+    if manifest.exists() {
+        return Some(manifest);
+    }
+    None
+}
+
+fn resolve_llama_bin(app: Option<&AppHandle>) -> Option<PathBuf> {
+    let bin_name = if cfg!(windows) {
+        "brenda_llm/llama-server.exe"
+    } else {
+        "brenda_llm/llama-server"
+    };
+    resolve_resource_path(app, bin_name)
+}
+
+fn start_backend_sidecar(app: &AppHandle) {
     if is_backend_listening(18765) {
         return;
     }
     let token = get_or_create_session_token();
-    let backend_dir = resolve_backend_dir();
-    let venv_python = backend_dir.join(".venv/bin/python3");
-    let python_bin = if venv_python.exists() {
-        venv_python.to_string_lossy().to_string()
+    let backend_bin_rel = if cfg!(windows) {
+        "brenda-backend/brenda-backend.exe"
     } else {
-        "python3".to_string()
+        "brenda-backend/brenda-backend"
     };
+    let bundled_bin = resolve_resource_path(Some(app), backend_bin_rel);
+    let llama_bin = resolve_llama_bin(Some(app));
 
     let log_file = std::fs::File::create("/tmp/brenda_backend.log").ok();
-    let mut cmd = Command::new(python_bin);
-    cmd.args(["-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "18765"])
-        .current_dir(&backend_dir)
-        .env("BRENDA_SESSION_TOKEN", token)
+    let mut cmd = if let Some(bin_path) = bundled_bin {
+        let mut c = Command::new(&bin_path);
+        if let Some(parent) = bin_path.parent() {
+            c.current_dir(parent);
+        }
+        c
+    } else {
+        let backend_dir = resolve_backend_dir();
+        if !backend_dir.exists() {
+            return;
+        }
+        let venv_python = backend_dir.join(".venv/bin/python3");
+        let python_bin = if venv_python.exists() {
+            venv_python.to_string_lossy().to_string()
+        } else {
+            "python3".to_string()
+        };
+        let mut c = Command::new(python_bin);
+        c.args(["-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "18765"])
+            .current_dir(&backend_dir);
+        c
+    };
+
+    cmd.env("BRENDA_SESSION_TOKEN", token)
         .env("BRENDA_EMBED_BACKEND", "nomic")
         .env("BRENDA_RERANK_BACKEND", "bge");
+
+    if let Some(home) = dirs::home_dir() {
+        let brenda_home = home.join(".brenda");
+        let data_dir = brenda_home.join("data");
+        let _ = std::fs::create_dir_all(&data_dir);
+        cmd.env("BRENDA_HOME", &brenda_home)
+            .env("BRENDA_DB_PATH", data_dir.join("sovereign.db"))
+            .env("BRENDA_CHROMA_DIR", data_dir.join("chroma"))
+            .env("BRENDA_AUDIT_DB_PATH", data_dir.join("tool_audit.db"));
+    }
+    if let Some(llama) = llama_bin {
+        cmd.env("BRENDA_LLAMA_BIN", llama);
+    }
+
     if let Some(f) = log_file {
         if let Ok(f_err) = f.try_clone() {
             cmd.stdout(f).stderr(f_err);
@@ -147,13 +218,15 @@ fn bootstrap_bundled_models(app: &AppHandle) {
     }
 }
 
-fn start_llm_sidecar() {
+fn start_llm_sidecar(app: &AppHandle) {
     if is_backend_listening(8180) {
         return;
     }
     let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let llm_dir = manifest_dir.join("resources/brenda_llm");
-    let llama_bin = llm_dir.join("llama-server");
+    let Some(llama_bin) = resolve_llama_bin(Some(app)) else {
+        return;
+    };
+    let llm_dir = llama_bin.parent().unwrap_or(&manifest_dir).to_path_buf();
     let allow_dev_models = std::env::var("BRENDA_ALLOW_DEV_MODELS").as_deref() == Ok("1");
     let model_path = dirs::home_dir()
         .map(|h| h.join(".brenda/models/brenda-operator-1.5b-4bit.gguf"))
@@ -164,9 +237,6 @@ fn start_llm_sidecar() {
     let Some(model_path) = model_path.filter(|p| p.exists()) else {
         return;
     };
-    if !llama_bin.exists() {
-        return;
-    }
 
     let log_file = std::fs::File::create("/tmp/brenda_llm.log").ok();
     let mut cmd = Command::new(&llama_bin);
@@ -263,7 +333,7 @@ fn start_reasoner_sidecar() {
     }
 }
 
-fn start_embed_sidecar() {
+fn start_embed_sidecar(app: &AppHandle) {
     if is_backend_listening(8183) {
         return;
     }
@@ -271,15 +341,11 @@ fn start_embed_sidecar() {
     let exe_res_dir = std::env::current_exe()
         .ok()
         .and_then(|p| p.parent().map(|d| d.join("../Resources/resources")));
-    let llm_dir = [
-        Some(manifest_dir.join("resources/brenda_llm")),
-        exe_res_dir.as_ref().map(|r| r.join("brenda_llm")),
-    ]
-    .into_iter()
-    .flatten()
-    .find(|d| d.join("llama-server").exists())
-    .unwrap_or_else(|| manifest_dir.join("resources/brenda_llm"));
-    let llama_bin = llm_dir.join("llama-server");
+    let Some(llama_bin) = resolve_llama_bin(Some(app)) else {
+        eprintln!("VISIBLE WARNING: Semantic search is degraded; llama-server not found.");
+        return;
+    };
+    let llm_dir = llama_bin.parent().unwrap_or(&manifest_dir).to_path_buf();
 
     let home_models = dirs::home_dir().map(|h| h.join(".brenda/models"));
     let candidates = [
@@ -295,10 +361,6 @@ fn start_embed_sidecar() {
         eprintln!("VISIBLE WARNING: Semantic search is degraded; nomic-embed model not found for port 8183.");
         return;
     };
-    if !llama_bin.exists() {
-        eprintln!("VISIBLE WARNING: Semantic search is degraded; llama-server not found at {:?}", llama_bin);
-        return;
-    }
 
     let log_file = std::fs::File::create("/tmp/brenda_embed.log").ok();
     let mut cmd = Command::new(&llama_bin);
@@ -506,9 +568,9 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .setup(|app| {
             bootstrap_bundled_models(app.handle());
-            start_llm_sidecar();
-            start_embed_sidecar();
-            start_backend_sidecar();
+            start_llm_sidecar(app.handle());
+            start_embed_sidecar(app.handle());
+            start_backend_sidecar(app.handle());
             start_site_builder_sidecars();
             Ok(())
         })

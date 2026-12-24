@@ -279,3 +279,98 @@ class ReasonerProcessManager:
     def unload(self) -> None:
         with self._lock:
             self._unload_locked()
+
+
+_TIER1_LOCK = threading.Lock()
+_TIER1_PROC: Optional[subprocess.Popen] = None
+_TIER1_LOG: Any = None
+
+
+def is_tier1_healthy(port: int = 8180) -> bool:
+    try:
+        with httpx.Client(timeout=0.5, trust_env=False) as client:
+            return client.get(f"http://127.0.0.1:{port}/health").status_code == 200
+    except Exception:
+        return False
+
+
+def ensure_tier1_running(port: int = 8180, startup_timeout_s: float = 30.0) -> None:
+    """Start Tier 1 router llama-server on `port` if not already healthy."""
+    global _TIER1_PROC, _TIER1_LOG
+    if is_tier1_healthy(port):
+        return
+
+    with _TIER1_LOCK:
+        if is_tier1_healthy(port):
+            return
+        repo_root = Path(__file__).resolve().parents[2]
+        llama_bin = Path(
+            os.environ.get("BRENDA_LLAMA_BIN")
+            or repo_root / "desktop/src-tauri/resources/brenda_llm/llama-server"
+        )
+        if not llama_bin.exists():
+            raise FileNotFoundError(f"llama-server binary not found at {llama_bin}")
+
+        base_dir = Path(os.environ.get("BRENDA_HOME", str(Path.home() / ".brenda")))
+        models_dir = Path(os.environ.get("BRENDA_MODELS_DIR", str(base_dir / "models")))
+        candidates = [
+            models_dir / "brenda-operator-1.5b-4bit.gguf",
+            models_dir / "brenda-operator-1.5b-q4_k_m.gguf",
+        ]
+        if os.environ.get("BRENDA_ALLOW_DEV_MODELS") == "1":
+            candidates.append(repo_root / "models/router.gguf")
+        model_path = next((p for p in candidates if p.exists()), None)
+        if model_path is None:
+            raise FileNotFoundError(f"Tier 1 model not found in {models_dir}")
+
+        if _TIER1_PROC is None or _TIER1_PROC.poll() is not None:
+            try:
+                _TIER1_LOG = open("/tmp/brenda_llm.log", "a")
+                out_stream: Any = _TIER1_LOG
+            except OSError:
+                out_stream = subprocess.DEVNULL
+            _TIER1_PROC = subprocess.Popen(
+                [
+                    str(llama_bin),
+                    "-m", str(model_path),
+                    "--host", "127.0.0.1",
+                    "--port", str(port),
+                    "-ngl", "99",
+                    "-c", "4096",
+                    "--cache-ram", "0",
+                    "--metrics",
+                ],
+                cwd=str(llama_bin.parent),
+                stdout=out_stream,
+                stderr=out_stream,
+                start_new_session=True,
+            )
+
+    deadline = time.monotonic() + startup_timeout_s
+    while time.monotonic() < deadline:
+        if _TIER1_PROC is not None and _TIER1_PROC.poll() is not None:
+            raise RuntimeError(f"Tier 1 llama-server exited early with code {_TIER1_PROC.returncode}")
+        if is_tier1_healthy(port):
+            return
+        time.sleep(0.25)
+    raise TimeoutError(f"Tier 1 llama-server on :{port} did not become healthy within {startup_timeout_s}s")
+
+
+def stop_tier1_server() -> None:
+    global _TIER1_PROC, _TIER1_LOG
+    with _TIER1_LOCK:
+        proc = _TIER1_PROC
+        _TIER1_PROC = None
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=3.0)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=2.0)
+        if _TIER1_LOG is not None:
+            try:
+                _TIER1_LOG.close()
+            except Exception:
+                pass
+            _TIER1_LOG = None

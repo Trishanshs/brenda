@@ -2501,11 +2501,20 @@ function createChatImageCard(promptText) {
   return { root, frame, img, statusEl, stopTimer, setPhase, setError, setImage };
 }
 
+const pendingChatQueue = [];
+
 async function sendChat(overrideMsg = null) {
   const inp = document.getElementById("chat-input");
   const isOverride = typeof overrideMsg === "string";
   const msg = (isOverride ? overrideMsg : inp.value).trim();
   if (!msg) return;
+  const t1Status = currentOnboardingPlan?.tiers?.tier_1?.status;
+  if (!msg.startsWith("@") && ["queued", "downloading", "verifying", "starting"].includes(t1Status)) {
+    if (!isOverride) inp.value = "";
+    pendingChatQueue.push(msg);
+    appendChatMessage("assistant", "Tier 1 local router is still starting — your message is queued and will send automatically once ready.", null, false);
+    return;
+  }
   if (!isOverride) inp.value = "";
   appendChatMessage("user", msg);
   chatHistory.push({ role: "user", content: msg });
@@ -3524,19 +3533,31 @@ function renderOnboardingUI(plan) {
   const t1Pct = Math.round((t1.progress || 0) * 100);
   const t2Pct = Math.round((t2.progress || 0) * 100);
 
-  if (t1Status === "downloading" || t1Status === "queued") {
+  if (t1Status === "downloading" || t1Status === "queued" || t1Status === "verifying" || t1Status === "starting") {
     activeDownloadTier = "tier_1";
-    if (pill) pill.textContent = t1Status === "queued" ? "Preparing Tier 1…" : `Bootstrapping Tier 1 (${t1Pct}%)`;
+    if (pill) {
+      if (t1Status === "queued") pill.textContent = "Preparing Tier 1…";
+      else if (t1Status === "starting" || t1Status === "verifying") pill.textContent = "Starting Tier 1…";
+      else pill.textContent = `Bootstrapping Tier 1 (${t1Pct}%)`;
+    }
     if (chatInput) {
       chatInput.disabled = true;
-      chatInput.placeholder = "Warming up local router (1.6 GB)...";
+      chatInput.placeholder = (t1Status === "starting" || t1Status === "verifying")
+        ? "Starting local router…"
+        : "Warming up local router (1.6 GB)...";
     }
-    if (dlEl) dlEl.textContent = t1Status === "queued"
-      ? `Queued ${t1.model || "Tier 1"} download…`
-      : `Downloading ${t1.model || "Tier 1"} (${t1Pct}%)`;
+    if (dlEl) {
+      if (t1Status === "queued") dlEl.textContent = `Queued ${t1.model || "Tier 1"} download…`;
+      else if (t1Status === "starting" || t1Status === "verifying") dlEl.textContent = `Starting ${t1.model || "Tier 1"} local router…`;
+      else dlEl.textContent = `Downloading ${t1.model || "Tier 1"} (${t1Pct}%)`;
+    }
     if (pauseBtn) {
-      pauseBtn.classList.remove("hidden");
-      pauseBtn.textContent = "Pause";
+      if (t1Status === "downloading" || t1Status === "queued") {
+        pauseBtn.classList.remove("hidden");
+        pauseBtn.textContent = "Pause";
+      } else {
+        pauseBtn.classList.add("hidden");
+      }
     }
   } else if (t1Status === "paused" || t1Status === "error") {
     activeDownloadTier = "tier_1";
@@ -3576,6 +3597,10 @@ function renderOnboardingUI(plan) {
     if (pill) pill.textContent = "Tier 2 Connected";
     if (dlEl) dlEl.textContent = `${t1.model || "Tier 1"} & ${t2.model || "Tier 2"} ready.`;
     if (pauseBtn) pauseBtn.classList.add("hidden");
+    while (pendingChatQueue.length > 0) {
+      const queued = pendingChatQueue.shift();
+      if (queued) sendChat(queued);
+    }
   }
 }
 
@@ -3634,7 +3659,7 @@ function connectDownloadStream() {
 initOnboardingPopover();
 
 // ── Bootstrap with Sidecar Retry ─────────────────────────────────────────────
-async function bootstrap(retries = 6) {
+async function bootstrap(retries = 15) {
   for (let i = 0; i < retries; i++) {
     try {
       await api("/health");

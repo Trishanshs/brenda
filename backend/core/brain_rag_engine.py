@@ -63,7 +63,10 @@ def _ocr_pdf_page(raw_bytes: bytes, page_idx: int) -> str:
     try:
         import numpy as np
         import pypdfium2 as pdfium
-        from rapidocr_onnxruntime import RapidOCR
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+        except ImportError:
+            from rapidocr import RapidOCR
 
         if _RAPID_OCR is None:
             _RAPID_OCR = RapidOCR()

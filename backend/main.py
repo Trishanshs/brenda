@@ -85,8 +85,11 @@ def create_app() -> FastAPI:
 
         threading.Thread(target=_loop, daemon=True, name="dag-cron-scheduler").start()
         yield
-        if _RUNTIME is not None and _RUNTIME.reasoner_manager is not None:
-            _RUNTIME.reasoner_manager.unload()
+        if _RUNTIME is not None:
+            if _RUNTIME.reasoner_manager is not None:
+                _RUNTIME.reasoner_manager.unload()
+            from core.model_manager import stop_tier1_server
+            stop_tier1_server()
 
     app = FastAPI(title="Brenda Sovereign Backend", version="1.0.0", lifespan=lifespan)
 
@@ -158,4 +161,4 @@ if __name__ == "__main__":
     import uvicorn
 
     port = int(os.environ.get("BRENDA_PORT", "18765"))
-    uvicorn.run("main:app", host="127.0.0.1", port=port, reload=False)
+    uvicorn.run(app, host="127.0.0.1", port=port, reload=False)

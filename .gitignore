@@ -35,6 +35,8 @@ backend/models/
 
 # Build Outputs & Node
 desktop/src-tauri/target/
+desktop/src-tauri/resources/brenda-backend/*
+!desktop/src-tauri/resources/brenda-backend/.gitkeep
 apps/*/node_modules/
 apps/*/dist/
 dist/

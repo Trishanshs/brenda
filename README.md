@@ -142,30 +142,47 @@ Configured automatically via `hardware_profiler.py` (scales across 8 GB, 16 GB, 
 ### Option A — macOS Desktop App
 Download the latest `.dmg` from the link at the top of this page and drag **Brenda** into `Applications`.
 
-### Option B — Run from Source
-
-### Option B — Run from Source
+If macOS Gatekeeper reports `"Brenda" is damaged and can't be opened` (because Apple Developer ID notarization is not yet configured), clear the quarantine attribute after copying to `/Applications`:
 
 ```bash
-# Clone (with GitHub CLI)
-gh repo clone Trishanshs/brenda && cd brenda
+xattr -rd com.apple.quarantine /Applications/Brenda.app
+```
 
-# Or with standard Git
-# git clone --depth 1 [https://github.com/Trishanshs/brenda](https://github.com/Trishanshs/brenda) && cd brenda
+### Option B — Run from Source
 
-# 1. Setup environment and dependencies
+Clone the repository (with `gh` or `git`):
+
+```bash
+git clone --depth 1 https://github.com/Trishanshs/brenda && cd brenda
+```
+
+1. Setup environment and dependencies:
+
+```bash
 ./scripts/setup.sh
+```
 
-# 2. Start the Tier 2 FastAPI Agent Security Kernel
-uvicorn main:app --host 127.0.0.1 --port 18765
+2. Start the Tier 2 FastAPI Agent Security Kernel:
 
-# 3. Launch the Tauri v2 desktop shell
-cargo tauri dev
+```bash
+cd backend && source .venv/bin/activate && uvicorn main:app --host 127.0.0.1 --port 18765
+```
 
-# 4. (Optional) Run the Site Architect preview server
+3. Launch the Tauri v2 desktop shell (in a new terminal):
+
+```bash
+cd desktop && cargo tauri dev
+```
+
+4. (Optional) Run the Site Architect preview server:
+
+```bash
 ./scripts/start_site_builder.sh
+```
 
-# 5. Reproduce benchmarks
+5. Reproduce benchmarks:
+
+```bash
 python3 evals/run_bench.py
 ```
 

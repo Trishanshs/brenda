@@ -7,7 +7,33 @@ VENV_DIR="$BACKEND_DIR/.venv"
 MODELS_DIR="$ROOT_DIR/models"
 
 echo "==> [1/3] Setting up Python virtual environment in $VENV_DIR"
-python3 -m venv "$VENV_DIR"
+PYTHON_BIN=""
+for candidate in python3.12 python3.11 /opt/homebrew/opt/python@3.12/bin/python3.12 /opt/homebrew/opt/python@3.11/bin/python3.11; do
+  if command -v "$candidate" >/dev/null 2>&1; then
+    PYTHON_BIN="$(command -v "$candidate")"
+    break
+  fi
+done
+if [ -z "$PYTHON_BIN" ] && command -v uv >/dev/null 2>&1; then
+  PYTHON_BIN="$(uv python find 3.12 2>/dev/null || uv python find 3.11 2>/dev/null || true)"
+fi
+if [ -z "$PYTHON_BIN" ]; then
+  if command -v python3 >/dev/null 2>&1; then
+    PY_VER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+    if [ "${PY_VER%%.*}" -eq 3 ] && [ "${PY_VER#*.}" -ge 11 ] && [ "${PY_VER#*.}" -le 12 ]; then
+      PYTHON_BIN="$(command -v python3)"
+    else
+      echo "Error: Python 3.11 or 3.12 is required (found python3 $PY_VER)." >&2
+      echo "Install with: brew install python@3.12   (or: uv python install 3.12)" >&2
+      exit 1
+    fi
+  else
+    echo "Error: Python 3.11 or 3.12 not found. Install with: brew install python@3.12" >&2
+    exit 1
+  fi
+fi
+
+"$PYTHON_BIN" -m venv "$VENV_DIR"
 source "$VENV_DIR/bin/activate"
 pip install --upgrade pip -q
 pip install -r "$BACKEND_DIR/requirements.txt" -q

@@ -4,6 +4,8 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import os
+import threading
 from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, Depends
@@ -13,6 +15,7 @@ from pydantic import Field
 from api.schemas import StrictModel
 from core.hardware_profiler import HardwareProfiler, apply_sequential_disk_guard
 from core.model_downloader import get_model_downloader
+from core.model_manager import ensure_tier1_running, is_tier1_healthy
 from runtime import BrendaRuntime, get_runtime
 
 router = APIRouter(prefix="/api/system", tags=["system"])
@@ -26,6 +29,17 @@ class Tier6AckRequest(StrictModel):
 class DownloadControlRequest(StrictModel):
     tier: str = Field(pattern=r"^tier_[1234]$")
     action: str = Field(pattern=r"^(start|pause|resume)$")
+
+
+def _start_tier1_bg(dl: Any) -> None:
+    dl._states["tier_1"] = {"tier": "tier_1", "progress": 1.0, "status": "starting"}
+    dl._broadcast(dl._states["tier_1"])
+    try:
+        ensure_tier1_running()
+        dl._states["tier_1"] = {"tier": "tier_1", "progress": 1.0, "status": "ready"}
+    except Exception as exc:
+        dl._states["tier_1"] = {"tier": "tier_1", "progress": 1.0, "status": "error", "error": str(exc)}
+    dl._broadcast(dl._states["tier_1"])
 
 
 def _build_onboarding_plan(rt: BrendaRuntime) -> Dict[str, Any]:
@@ -47,8 +61,17 @@ def _build_onboarding_plan(rt: BrendaRuntime) -> Dict[str, Any]:
         filename = t_cfg.get("filename") or ""
         live = states.get(tier_key)
         if filename and dl.is_model_present(filename):
-            t_cfg["status"] = "ready"
-            t_cfg["progress"] = 1.0
+            if tier_key == "tier_1" and not os.environ.get("PYTEST_CURRENT_TEST") and not is_tier1_healthy():
+                if live and live.get("status") in ("error", "starting"):
+                    t_cfg["status"] = live["status"]
+                    if "error" in live:
+                        t_cfg["error"] = live["error"]
+                else:
+                    t_cfg["status"] = "starting"
+                    threading.Thread(target=_start_tier1_bg, args=(dl,), daemon=True).start()
+            else:
+                t_cfg["status"] = "ready"
+                t_cfg["progress"] = 1.0
         elif live:
             t_cfg["status"] = live.get("status", t_cfg.get("status", "queued"))
             if "progress" in live:

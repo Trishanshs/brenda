@@ -1,4 +1,3 @@
-import os
 """
 Tier 2 Core: Python DAG Runtime & Executor.
 Supports topological ordering, cycle detection, {{ node.<id>.<field> }} variable
@@ -11,6 +10,7 @@ import difflib
 import hashlib
 import json
 import logging
+import os
 import re
 import threading
 import time

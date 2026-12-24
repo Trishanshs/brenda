@@ -28,7 +28,7 @@ DEFAULT_MODEL_URLS: Dict[str, str] = {
     ),
     "nomic-embed-text-v1.5-Q4_K_M.gguf": os.environ.get(
         "BRENDA_TIER4_URL",
-        "https://github.com/brenda-ai/brenda/releases/latest/download/nomic-embed-text-v1.5-Q4_K_M.gguf",
+        "https://github.com/Trishanshs/brenda/releases/latest/download/nomic-embed-text-v1.5-Q4_K_M.gguf",
     ),
     "qwen2.5-1.5b-instruct-q4_k_m.gguf": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
     "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
@@ -258,6 +258,19 @@ class ModelDownloader:
                     raise ValueError(f"SHA-256 mismatch for {filename}: expected {expected_sha256}, got {actual}")
 
             part_path.replace(final_path)
+            if tier == "tier_1":
+                start_ev = {
+                    "tier": tier,
+                    "bytes_downloaded": offset,
+                    "total_bytes": offset,
+                    "mb_per_sec": 0.0,
+                    "progress": 1.0,
+                    "status": "starting",
+                }
+                self._states[tier] = start_ev
+                self._broadcast(start_ev)
+                from core.model_manager import ensure_tier1_running
+                await asyncio.to_thread(ensure_tier1_running)
             ready_ev = {
                 "tier": tier,
                 "bytes_downloaded": offset,
