@@ -3594,12 +3594,23 @@ function renderOnboardingUI(plan) {
       chatInput.disabled = false;
       chatInput.placeholder = "Ask anything, or use @brain / @ledger / @draft / @dag / @image / @web";
     }
-    if (pill) pill.textContent = "Tier 2 Connected";
-    if (dlEl) dlEl.textContent = `${t1.model || "Tier 1"} & ${t2.model || "Tier 2"} ready.`;
+    const llmHealthy = t1.healthy !== false;
+    if (pill) {
+      if (!llmHealthy) pill.textContent = "Local LLM Offline";
+      else if (t2Status === "ready") pill.textContent = "Tier 2 Connected";
+      else pill.textContent = "Tier 1 Connected";
+    }
+    if (dlEl) {
+      dlEl.textContent = llmHealthy
+        ? `${t1.model || "Tier 1"} & ${t2.model || "Tier 2"} ready.`
+        : "Local LLM endpoint is unreachable on :8180.";
+    }
     if (pauseBtn) pauseBtn.classList.add("hidden");
-    while (pendingChatQueue.length > 0) {
-      const queued = pendingChatQueue.shift();
-      if (queued) sendChat(queued);
+    if (llmHealthy) {
+      while (pendingChatQueue.length > 0) {
+        const queued = pendingChatQueue.shift();
+        if (queued) sendChat(queued);
+      }
     }
   }
 }
@@ -3646,6 +3657,8 @@ function connectDownloadStream() {
         const target = currentOnboardingPlan.tiers?.[ev.tier];
         if (target) {
           target.status = ev.status;
+          if (ev.tier === "tier_1" && ev.status === "ready") target.healthy = true;
+          if (ev.tier === "tier_1" && ev.status === "error") target.healthy = false;
           if (typeof ev.progress === "number") target.progress = ev.progress;
           if (typeof ev.mb_per_sec === "number") target.mb_per_sec = ev.mb_per_sec;
           if (ev.error) target.error = ev.error;

@@ -62,6 +62,7 @@ def _build_onboarding_plan(rt: BrendaRuntime) -> Dict[str, Any]:
         live = states.get(tier_key)
         if filename and dl.is_model_present(filename):
             if tier_key == "tier_1" and not os.environ.get("PYTEST_CURRENT_TEST") and not is_tier1_healthy():
+                t_cfg["healthy"] = False
                 if live and live.get("status") in ("error", "starting"):
                     t_cfg["status"] = live["status"]
                     if "error" in live:
@@ -72,6 +73,8 @@ def _build_onboarding_plan(rt: BrendaRuntime) -> Dict[str, Any]:
             else:
                 t_cfg["status"] = "ready"
                 t_cfg["progress"] = 1.0
+                if tier_key == "tier_1":
+                    t_cfg["healthy"] = is_tier1_healthy() if not os.environ.get("PYTEST_CURRENT_TEST") else True
         elif live:
             t_cfg["status"] = live.get("status", t_cfg.get("status", "queued"))
             if "progress" in live:

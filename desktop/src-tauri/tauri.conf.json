@@ -26,11 +26,11 @@
   "bundle": {
     "active": true,
     "targets": ["app", "dmg", "msi", "appimage"],
-    "resources": [
-      "resources/models/*",
-      "resources/brenda_llm/*",
-      "resources/brenda-backend/**/*"
-    ],
+    "resources": {
+      "resources/models/*": "resources/models/",
+      "resources/brenda_llm/*": "resources/brenda_llm/",
+      "resources/brenda-backend": "resources/brenda-backend"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

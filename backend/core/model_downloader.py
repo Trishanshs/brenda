@@ -154,6 +154,34 @@ class ModelDownloader:
 
         if final_path.exists():
             size = final_path.stat().st_size
+            if tier == "tier_1" and not os.environ.get("PYTEST_CURRENT_TEST"):
+                from core.model_manager import ensure_tier1_running, is_tier1_healthy
+                if not is_tier1_healthy():
+                    start_ev = {
+                        "tier": tier,
+                        "bytes_downloaded": size,
+                        "total_bytes": size,
+                        "mb_per_sec": 0.0,
+                        "progress": 1.0,
+                        "status": "starting",
+                    }
+                    self._states[tier] = start_ev
+                    self._broadcast(start_ev)
+                    try:
+                        await asyncio.to_thread(ensure_tier1_running)
+                    except Exception as exc:
+                        err_ev = {
+                            "tier": tier,
+                            "bytes_downloaded": size,
+                            "total_bytes": size,
+                            "mb_per_sec": 0.0,
+                            "progress": 1.0,
+                            "status": "error",
+                            "error": str(exc),
+                        }
+                        self._states[tier] = err_ev
+                        self._broadcast(err_ev)
+                        return err_ev
             ev = {
                 "tier": tier,
                 "bytes_downloaded": size,

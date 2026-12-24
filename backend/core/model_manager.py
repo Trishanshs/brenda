@@ -10,6 +10,7 @@ import logging
 import os
 from pathlib import Path
 import subprocess
+import sys
 import threading
 import time
 from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
@@ -133,6 +134,16 @@ class ModelManager:
             ram_mgr.restore_all()
 
 
+def _resolve_llama_bin(repo_root: Path) -> Path:
+    env_bin = os.environ.get("BRENDA_LLAMA_BIN")
+    if env_bin:
+        return Path(env_bin)
+    exe_sibling = Path(sys.executable).resolve().parents[1] / "brenda_llm/llama-server"
+    if exe_sibling.exists():
+        return exe_sibling
+    return repo_root / "desktop/src-tauri/resources/brenda_llm/llama-server"
+
+
 class ReasonerProcessManager:
     """Loads the Tier 2 reasoner llama-server on demand and unloads it after idle timeout."""
 
@@ -149,10 +160,7 @@ class ReasonerProcessManager:
     ) -> None:
         repo_root = Path(__file__).resolve().parents[2]
         self.model_manager = model_manager
-        self.llama_bin = llama_bin or Path(
-            os.environ.get("BRENDA_LLAMA_BIN")
-            or repo_root / "desktop/src-tauri/resources/brenda_llm/llama-server"
-        )
+        self.llama_bin = llama_bin or _resolve_llama_bin(repo_root)
         brenda_t2 = Path.home() / ".brenda/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
         repo_qwen3 = repo_root / "models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
         default_t2 = brenda_t2 if brenda_t2.exists() else (repo_qwen3 if repo_qwen3.exists() else repo_root / "models/reasoner.gguf")
@@ -314,10 +322,7 @@ def ensure_tier1_running(port: int = 8180, startup_timeout_s: float = 30.0) -> N
             return
         if not _is_port_listening(port) and (_TIER1_PROC is None or _TIER1_PROC.poll() is not None):
             repo_root = Path(__file__).resolve().parents[2]
-            llama_bin = Path(
-                os.environ.get("BRENDA_LLAMA_BIN")
-                or repo_root / "desktop/src-tauri/resources/brenda_llm/llama-server"
-            )
+            llama_bin = _resolve_llama_bin(repo_root)
             if not llama_bin.exists():
                 raise FileNotFoundError(f"llama-server binary not found at {llama_bin}")
 
