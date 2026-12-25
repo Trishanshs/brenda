@@ -216,3 +216,29 @@ def test_tier6_unloads_reranker_and_refuses_low_memory(monkeypatch):
     r = client.post("/v1/jobs", json={"type": "generate", "params": {"prompt": "logo"}})
     assert r.status_code == 503
     assert "Insufficient free memory" in r.json()["detail"]
+
+
+def test_sdxl_missing_torch_falls_back_to_flux(tmp_path, monkeypatch):
+    from image_service import engine as engine_mod
+    from image_service.schemas import JobCreate, JobParams, JobStatus
+
+    eng = engine_mod.ImageServiceEngine(storage_dir=str(tmp_path))
+
+    def _no_torch(*args, **kwargs):
+        raise ModuleNotFoundError("No module named 'torch'")
+
+    class _FakeFluxRunner:
+        def generate_image(self, *, prompt, output_path, **kwargs):
+            with open(output_path, "wb") as f:
+                f.write(b"png")
+            return True
+
+    monkeypatch.setattr(eng, "_run_sdxl", _no_torch)
+    monkeypatch.setattr(engine_mod, "get_flux_runner", lambda: _FakeFluxRunner())
+    monkeypatch.setattr(eng.executor, "submit", lambda fn, jid: fn(jid))
+
+    job = eng.create_job(JobCreate(params=JobParams(prompt="a fox", backend="sdxl")))
+    done = eng.get_job(job.id)
+    assert done is not None
+    assert done.status == JobStatus.SUCCEEDED
+    assert done.provenance["model"] == "FLUX.1 [schnell]"

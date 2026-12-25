@@ -30,7 +30,12 @@ ASPECT_RATIO_MAP: Dict[str, Tuple[int, int]] = {
 
 class ImageServiceEngine:
     def __init__(self, storage_dir: Optional[str] = None) -> None:
-        base_data = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "image_service"))
+        brenda_home = os.environ.get("BRENDA_HOME")
+        base_data = (
+            os.path.join(brenda_home, "data", "image_service")
+            if brenda_home
+            else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "image_service"))
+        )
         self.storage_dir = storage_dir or base_data
         self.assets_dir = os.path.join(self.storage_dir, "assets")
         os.makedirs(self.assets_dir, exist_ok=True)
@@ -337,16 +342,21 @@ class ImageServiceEngine:
         try:
             model_used = None
             errors: List[str] = []
+            sdxl_missing_deps = False
 
             if params.backend in ("auto", "sdxl"):
                 try:
                     model_used = self._run_sdxl(enhanced, output_path, width, height, params.seed, progress_cb=_on_prog)
+                except ImportError as sdxl_err:
+                    sdxl_missing_deps = True
+                    errors.append(f"SDXL: {sdxl_err}")
+                    logger.warning("SDXL dependencies unavailable (%s); falling back to FLUX.1-schnell", sdxl_err)
                 except Exception as sdxl_err:
                     errors.append(f"SDXL: {sdxl_err}")
                     if params.backend == "sdxl" or "Insufficient free memory" in str(sdxl_err):
                         raise
 
-            if model_used is None and params.backend in ("auto", "flux"):
+            if model_used is None and (params.backend in ("auto", "flux") or sdxl_missing_deps):
                 try:
                     get_flux_runner().generate_image(
                         prompt=enhanced,
