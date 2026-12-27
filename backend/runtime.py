@@ -40,6 +40,10 @@ def build_runtime(
     chroma_dir: str | None = None,
     audit_db_path: str | None = None,
 ) -> BrendaRuntime:
+    if db_path is None and chroma_dir is None and audit_db_path is None and not os.environ.get("BRENDA_DATA_DIR"):
+        from core.app_paths import migrate_legacy_data
+
+        migrate_legacy_data()
     db = SovereignDB(db_path=db_path)
     vs = VectorStore(persist_dir=chroma_dir)
     audit_repo = AuditLogRepository(db_path=audit_db_path)

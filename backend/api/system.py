@@ -14,7 +14,7 @@ from pydantic import Field
 
 from api.schemas import StrictModel
 from core.hardware_profiler import HardwareProfiler, apply_sequential_disk_guard
-from core.model_downloader import get_model_downloader
+from core.model_downloader import DEFAULT_MODEL_SHA256, get_model_downloader
 from core.model_manager import ensure_tier1_running, is_tier1_healthy
 from runtime import BrendaRuntime, get_runtime
 
@@ -149,6 +149,7 @@ async def control_download(
     dl.start_download(
         tier=req.tier,
         filename=filename,
+        expected_sha256=DEFAULT_MODEL_SHA256.get(filename),
         size_gb=float(t_cfg.get("size_gb") or 1.0),
     )
     return dl.get_state(req.tier) or {"tier": req.tier, "status": "downloading"}

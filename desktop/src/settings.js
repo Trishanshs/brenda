@@ -293,7 +293,7 @@
             </div>
             <div class="tier-model-actions">
               <select class="settings-select" data-setting="tier1Model" aria-label="Tier 1 model">
-                <option value="brenda-operator-1.5b-4bit">brenda-operator-1.5b-4bit (Default)</option>
+                <option value="brenda-operator-1.5b-4bit">brenda-operator 1.5B (8-bit Q8_0, Default)</option>
                 <option value="qwen2.5-1.5b-instruct-q8_0">Qwen2.5-1.5B-Instruct-Q8_0</option>
                 <option value="phi-3.5-mini-instruct-q4_k_m">Phi-3.5-mini-instruct-Q4_K_M</option>
                 <option value="llama-3.2-1b-instruct-q8_0">Llama-3.2-1B-Instruct-Q8_0</option>

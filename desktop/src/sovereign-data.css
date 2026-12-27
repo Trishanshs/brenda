@@ -864,6 +864,347 @@
   text-align: center;
 }
 
+/* Redesigned Ask Ledger Response Sheet (.ledger-sheet) */
+#sovereign-data .ledger-sheet {
+  background: var(--sd-panel);
+  border: 1px solid var(--sd-line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+}
+#sovereign-data .ledger-sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--sd-line);
+  font-size: 11px;
+  color: var(--sd-mute);
+}
+#sovereign-data .ledger-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#sovereign-data .ledger-kicker code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sd-ink);
+  background: none;
+  padding: 0;
+}
+#sovereign-data .ledger-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sd-ok);
+  flex-shrink: 0;
+}
+#sovereign-data .ledger-dot.is-coral {
+  background: var(--sd-bad);
+}
+#sovereign-data .ledger-source {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sovereign-data .ledger-telemetry {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#sovereign-data .ledger-prose {
+  padding: 10px 12px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sd-ink);
+}
+#sovereign-data .kpi-band {
+  margin: 2px 12px 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--sd-line);
+  border-bottom: 1px solid var(--sd-line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+#sovereign-data .kpi-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+#sovereign-data .kpi-col.is-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+#sovereign-data .kpi-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--sd-mute);
+}
+#sovereign-data .kpi-entity {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sd-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sovereign-data .kpi-metric {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sd-ok);
+  line-height: 1.2;
+}
+#sovereign-data .view-switch-row {
+  padding: 0 12px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#sovereign-data .view-switch-hint {
+  font-size: 11px;
+  color: var(--sd-mute);
+}
+#sovereign-data .mini-seg {
+  display: inline-flex;
+  background: var(--sd-hdr);
+  border: 1px solid var(--sd-line);
+  border-radius: 6px;
+  padding: 1px;
+  gap: 1px;
+}
+#sovereign-data .mini-seg button {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--sd-mute);
+  cursor: pointer;
+}
+#sovereign-data .mini-seg button.is-active {
+  background: var(--sd-panel);
+  color: var(--sd-ink);
+}
+#sovereign-data .ledger-table-wrap {
+  padding: 0 12px 10px;
+  overflow-x: auto;
+}
+#sovereign-data .ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+#sovereign-data .ledger-table th {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sd-mute);
+  text-align: left;
+  padding: 6px 6px 6px 0;
+  border-top: 1px solid var(--sd-line);
+  border-bottom: 1px solid var(--sd-line);
+  white-space: nowrap;
+}
+#sovereign-data .ledger-table th.num,
+#sovereign-data .ledger-table td.num {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0;
+  padding-left: 8px;
+}
+#sovereign-data .ledger-table td {
+  padding: 6px 6px 6px 0;
+  border-bottom: 1px solid var(--sd-rule);
+  color: var(--sd-ink);
+  vertical-align: middle;
+}
+#sovereign-data .ledger-table tbody tr:last-child td {
+  border-bottom: none;
+}
+#sovereign-data .rev-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+#sovereign-data .rev-bar-track {
+  width: 64px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--sd-hdr);
+  overflow: hidden;
+}
+#sovereign-data .rev-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--sd-ok);
+  opacity: 0.85;
+}
+#sovereign-data .sql-rail {
+  border-top: 1px solid var(--sd-line);
+  padding: 5px 8px 6px 12px;
+}
+#sovereign-data .sql-rail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#sovereign-data .sql-toggle-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 4px 4px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#sovereign-data .sql-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--sd-ok);
+  background: color-mix(in srgb, var(--sd-ok) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sd-ok) 28%, transparent);
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+#sovereign-data .sql-caret {
+  color: var(--sd-mute);
+  font-size: 10px;
+  transition: transform 0.14s ease;
+  flex-shrink: 0;
+}
+#sovereign-data .sql-rail.is-open .sql-caret {
+  transform: rotate(180deg);
+  color: var(--sd-ok);
+}
+#sovereign-data .sql-preview-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--sd-mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sovereign-data .sql-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+#sovereign-data .rail-action-btn {
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sd-mute);
+  cursor: pointer;
+}
+#sovereign-data .rail-action-btn:hover {
+  background: var(--sd-hdr);
+  color: var(--sd-ink);
+}
+#sovereign-data .sql-code-wrap {
+  display: none;
+  margin: 5px 4px 4px 2px;
+  padding: 5px 0 5px 10px;
+  border-left: 2px solid var(--sd-ok);
+  overflow-x: auto;
+}
+#sovereign-data .sql-rail.is-open .sql-code-wrap {
+  display: block;
+}
+#sovereign-data .sql-code {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--sd-mute);
+}
+#sovereign-data .sql-kw { color: var(--sd-accent); font-weight: 500; }
+#sovereign-data .sql-fn { color: var(--sd-ink); font-weight: 500; }
+#sovereign-data .sql-str { color: var(--sd-ok); }
+#sovereign-data .sql-num { color: var(--sd-warn); }
+
+/* Write Gate Strip */
+#sovereign-data .gate-strip {
+  border-top: 1px solid color-mix(in srgb, var(--sd-bad) 30%, transparent);
+  background: color-mix(in srgb, var(--sd-bad) 10%, transparent);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#sovereign-data .gate-strip.is-committed {
+  border-top-color: color-mix(in srgb, var(--sd-ok) 30%, transparent);
+  background: color-mix(in srgb, var(--sd-ok) 12%, transparent);
+}
+#sovereign-data .gate-strip.is-dismissed {
+  border-top-color: var(--sd-line);
+  background: var(--sd-hdr);
+}
+#sovereign-data .gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#sovereign-data .gate-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sd-bad);
+}
+#sovereign-data .gate-strip.is-committed .gate-title { color: var(--sd-ok); }
+#sovereign-data .gate-strip.is-dismissed .gate-title { color: var(--sd-mute); }
+#sovereign-data .gate-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+#sovereign-data .gate-diff-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#sovereign-data .gate-plus {
+  color: var(--sd-ok);
+  font-weight: 600;
+}
+#sovereign-data .gate-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Google Sheets-inspired Formatting & Tools Bar */
 #sovereign-data .sd-sheets-bar {
   grid-column: 2;

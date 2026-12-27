@@ -264,7 +264,9 @@ class VectorStore:
     """ChromaDB persistent cosine vector store adapter with graceful in-memory fallback."""
 
     def __init__(self, persist_dir: Optional[str] = None, collection_name: Optional[str] = None) -> None:
-        default_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "chroma")
+        from core.app_paths import get_data_dir
+
+        default_dir = str(get_data_dir() / "chroma")
         self.persist_dir = persist_dir or os.environ.get("BRENDA_CHROMA_DIR") or default_dir
         self.embed_backend = os.environ.get("BRENDA_EMBED_BACKEND", "nomic").lower().strip()
         self.collection_name = collection_name or f"brenda_brain_v2_{self.embed_backend}"

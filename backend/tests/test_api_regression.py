@@ -157,3 +157,26 @@ def test_dag_ssrf_returns_403(client: TestClient):
         json={"graph": {"nodes": [{"id": "w1", "type": "web_fetch", "params": {"url": "http://127.0.0.1:18765/health"}}], "edges": []}},
     )
     assert res.status_code == 403
+
+
+def test_tunnel_start_disabled_in_api_and_ui(client: TestClient, monkeypatch):
+    from pathlib import Path
+    from api import tunnel as tunnel_api
+
+    called = False
+
+    def _fail_start(*args, **kwargs):
+        nonlocal called
+        called = True
+        return {"status": "success", "public_url": "http://bore.pub:12345"}
+
+    monkeypatch.setattr(tunnel_api._tunnel_manager, "start_tunnel", _fail_start)
+    res = client.post("/api/tunnel/start", json={"port": 18765, "confirmed": True})
+    assert res.status_code == 403
+    assert called is False
+
+    repo_root = Path(__file__).resolve().parents[2]
+    html = (repo_root / "desktop" / "src" / "index.html").read_text(encoding="utf-8")
+    js = (repo_root / "desktop" / "src" / "app.js").read_text(encoding="utf-8")
+    assert 'id="brenda-tunnel-start-btn"' in html and "disabled" in html.split('id="brenda-tunnel-start-btn"')[1].split(">")[0]
+    assert '"/api/tunnel/start"' not in js

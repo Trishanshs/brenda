@@ -27,7 +27,9 @@ def list_documents(rt: BrendaRuntime = Depends(get_runtime)) -> dict:
 
 
 def _find_raw_file(doc_id: str) -> str | None:
-    uploads_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "uploads")
+    from core.app_paths import get_data_dir
+
+    uploads_dir = str(get_data_dir() / "uploads")
     if not os.path.isdir(uploads_dir):
         return None
     for fname in os.listdir(uploads_dir):

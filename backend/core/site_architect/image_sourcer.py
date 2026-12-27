@@ -36,7 +36,9 @@ try:
     from config import get_storage_path
 except ImportError:
     def get_storage_path(sub: str) -> str:
-        return os.path.join(os.path.dirname(__file__), "storage", sub)
+        from core.app_paths import get_data_dir
+
+        return str(get_data_dir() / "site_architect" / sub)
 
 
 # ─────────────────────────────────────────────

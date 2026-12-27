@@ -32,7 +32,9 @@ class SovereignDB(SovereignLedgerMixin, SovereignDocsMixin, SovereignDagLedgerMi
     """Thread-safe SQLite repository for all Brenda structured & FTS5 state."""
 
     def __init__(self, db_path: Optional[str] = None) -> None:
-        default_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
+        from core.app_paths import get_data_dir
+
+        default_dir = str(get_data_dir())
         self.db_path = db_path or os.environ.get("BRENDA_DB_PATH") or os.path.join(default_dir, "sovereign.db")
         os.makedirs(os.path.dirname(os.path.abspath(self.db_path)), exist_ok=True)
         self._lock = threading.RLock()

@@ -3254,7 +3254,7 @@ function updateBrendaTunnelUI(isRunning, publicUrl = null) {
     if (ind) ind.style.background = "#75758a";
     if (txt) txt.textContent = "Tunnel Offline";
     if (wrap) wrap.style.display = "none";
-    if (startBtn) startBtn.style.display = "block";
+    if (startBtn) { startBtn.style.display = "block"; startBtn.disabled = true; }
     if (stopBtn) stopBtn.style.display = "none";
   }
   updateBrendaUsageSnippet();
@@ -3306,41 +3306,8 @@ function showBrendaTunnelError(msg = "") {
   el.style.display = msg ? "block" : "none";
 }
 
-document.getElementById("brenda-tunnel-start-btn")?.addEventListener("click", async () => {
-  const btn = document.getElementById("brenda-tunnel-start-btn");
-  if (!btn) return;
-  // Tauri WKWebView drops window.confirm(), so use inline two-click confirmation
-  if (btn.dataset.confirm !== "1") {
-    btn.dataset.confirm = "1";
-    btn.textContent = "Confirm public exposure?";
-    showBrendaTunnelError("");
-    setTimeout(() => {
-      if (btn.isConnected && btn.dataset.confirm === "1") {
-        btn.dataset.confirm = "";
-        btn.textContent = "Start Tunnel";
-      }
-    }, 4000);
-    return;
-  }
-  btn.dataset.confirm = "";
-  btn.disabled = true;
-  btn.textContent = "Starting...";
-  showBrendaTunnelError("");
-  try {
-    const portMatch = API_BASE.match(/:(\d+)$/);
-    const port = portMatch ? parseInt(portMatch[1], 10) : 18765;
-    const data = await api("/api/tunnel/start", { method: "POST", body: JSON.stringify({ port, confirmed: true }) });
-    if (data.status === "success" && data.public_url) {
-      updateBrendaTunnelUI(true, data.public_url);
-    } else {
-      showBrendaTunnelError(`Failed to start tunnel: ${data.error || "Unknown error"}`);
-    }
-  } catch (err) {
-    showBrendaTunnelError(`Failed to start tunnel: ${err.message}`);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Start Tunnel";
-  }
+document.getElementById("brenda-tunnel-start-btn")?.addEventListener("click", () => {
+  showBrendaTunnelError("Public tunnel start is disabled.");
 });
 
 document.getElementById("brenda-tunnel-stop-btn")?.addEventListener("click", async () => {
@@ -3691,11 +3658,13 @@ async function bootstrap(retries = 15) {
       if (plan) {
         renderOnboardingUI(plan);
         connectDownloadStream();
-        if (plan.tiers?.tier_1?.status === "queued") {
-          api("/api/system/download-control", {
-            method: "POST",
-            body: JSON.stringify({ tier: "tier_1", action: "start" }),
-          }).catch(() => null);
+        for (const tierKey of ["tier_1", "tier_4"]) {
+          if (plan.tiers?.[tierKey]?.status === "queued") {
+            api("/api/system/download-control", {
+              method: "POST",
+              body: JSON.stringify({ tier: tierKey, action: "start" }),
+            }).catch(() => null);
+          }
         }
       } else {
         document.getElementById("health-pill").textContent = "Tier 2 Connected";

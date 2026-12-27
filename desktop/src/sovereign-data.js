@@ -1585,31 +1585,69 @@
   function appendAskConfirm(payload) {
     const log = $('#sd-asklog');
     if (!log) return;
-    const card = document.createElement('div');
-    card.className = 'sd-confirm-card';
+    const sheet = document.createElement('article');
+    sheet.className = 'ledger-sheet';
 
-    const title = document.createElement('strong');
-    title.textContent = payload.summary || 'Confirm change';
+    const bar = document.createElement('div');
+    bar.className = 'ledger-sheet-bar';
+    const kicker = document.createElement('span');
+    kicker.className = 'ledger-kicker';
+    const code = document.createElement('code');
+    code.textContent = '@ledger';
+    const dot = document.createElement('span');
+    dot.className = 'ledger-dot is-coral';
+    const src = document.createElement('span');
+    src.className = 'ledger-source';
+    src.textContent = payload.destination || 'SovereignDB';
+    kicker.append(code, dot, src);
+    const tel = document.createElement('span');
+    tel.className = 'ledger-telemetry';
+    tel.textContent = 'write gate';
+    bar.append(kicker, tel);
 
-    const dl = document.createElement('dl');
+    const prose = document.createElement('div');
+    prose.className = 'ledger-prose';
+    prose.textContent = payload.summary || 'Review mutation before writing to SovereignDB.';
+
+    const strip = document.createElement('div');
+    strip.className = 'gate-strip';
+
+    const head = document.createElement('div');
+    head.className = 'gate-head';
+    const title = document.createElement('span');
+    title.className = 'gate-title';
+    title.textContent = 'Human Gate · Write Approval';
+    head.append(title);
+
+    const diff = document.createElement('div');
+    diff.className = 'gate-diff';
     const after = payload.diff_after || {};
     Object.entries(after).forEach(([k, v]) => {
-      const dt = document.createElement('dt');
-      dt.textContent = k;
-      const dd = document.createElement('dd');
+      const row = document.createElement('div');
+      row.className = 'gate-diff-row';
+      const plus = document.createElement('span');
+      plus.className = 'gate-plus';
+      plus.textContent = '+';
+      const key = document.createElement('span');
+      key.textContent = k;
+      const eq = document.createElement('span');
+      eq.textContent = '=';
+      eq.style.color = 'var(--sd-mute)';
+      const val = document.createElement('span');
       const before = payload.diff_before && payload.diff_before[k] !== undefined ? `${payload.diff_before[k]} → ` : '';
-      dd.textContent = `${before}${v}`;
-      dl.append(dt, dd);
+      val.textContent = `${before}${v}`;
+      row.append(plus, key, eq, val);
+      diff.append(row);
     });
 
     const grp = document.createElement('div');
-    grp.className = 'sd-group';
+    grp.className = 'gate-actions';
     const applyBtn = document.createElement('button');
     applyBtn.className = 'sd-btn primary';
-    applyBtn.textContent = 'Apply change';
+    applyBtn.textContent = 'Approve & Write';
     const cancelBtn = document.createElement('button');
     cancelBtn.className = 'sd-btn';
-    cancelBtn.textContent = 'Cancel';
+    cancelBtn.textContent = 'Dismiss';
 
     applyBtn.addEventListener('click', async () => {
       applyBtn.disabled = true;
@@ -1621,7 +1659,10 @@
           body: JSON.stringify({ confirm_id: payload.confirm_id }),
         });
         if (resp.ok) {
-          applyBtn.textContent = 'Applied';
+          strip.classList.add('is-committed');
+          dot.classList.remove('is-coral');
+          title.textContent = 'Committed to SovereignDB';
+          grp.remove();
           toast('Change applied');
           await loadTableList();
           if (sdActiveTableId) await loadTableData(sdActiveTableId);
@@ -1643,16 +1684,255 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ confirm_id: payload.confirm_id }),
         });
-        cancelBtn.textContent = 'Cancelled';
+        strip.classList.add('is-dismissed');
+        dot.classList.remove('is-coral');
+        title.textContent = 'Mutation dismissed';
+        grp.remove();
       } catch (e) {
         cancelBtn.textContent = 'Error';
       }
     });
 
     grp.append(applyBtn, cancelBtn);
-    card.append(title, dl, grp);
-    log.append(card);
+    strip.append(head, diff, grp);
+    sheet.append(bar, prose, strip);
+    log.append(sheet);
     log.scrollTop = log.scrollHeight;
+  }
+
+  function highlightSqlInto(preEl, sql) {
+    const tokenRe = /('[^']*')|(\b(?:SELECT|FROM|WHERE|AND|OR|AS|GROUP BY|ORDER BY|DESC|ASC|LIMIT|JOIN|LEFT|INNER|ON|HAVING|DISTINCT|CASE|WHEN|THEN|ELSE|END|IS|NOT|NULL|IN|LIKE)\b)|(\b(?:SUM|COUNT|AVG|MIN|MAX|COALESCE|ROUND)\b)|(\b\d+(?:\.\d+)?\b)/gi;
+    let last = 0;
+    let m;
+    while ((m = tokenRe.exec(sql)) !== null) {
+      if (m.index > last) preEl.append(document.createTextNode(sql.slice(last, m.index)));
+      const span = document.createElement('span');
+      span.className = m[1] ? 'sql-str' : m[2] ? 'sql-kw' : m[3] ? 'sql-fn' : 'sql-num';
+      span.textContent = m[0];
+      preEl.append(span);
+      last = tokenRe.lastIndex;
+    }
+    if (last < sql.length) preEl.append(document.createTextNode(sql.slice(last)));
+  }
+
+  function renderLedgerSheet(el, nlData) {
+    if (!el) return;
+    const cols = Array.isArray(nlData.columns) ? nlData.columns : [];
+    const rows = Array.isArray(nlData.rows) ? nlData.rows : [];
+    const sql = (nlData.sql || '').trim();
+    const viewMatch = sql.match(/\bFROM\s+([a-zA-Z0-9_]+)/i);
+    const activeTbl = sdTables.find((t) => t.id === sdActiveTableId);
+    const sourceName = (viewMatch && viewMatch[1]) || (activeTbl && activeTbl.name) || 'Ledger';
+    const ms = nlData.execution_ms ?? 0;
+
+    el.className = 'ledger-sheet';
+    el.textContent = '';
+
+    // Header bar
+    const bar = document.createElement('div');
+    bar.className = 'ledger-sheet-bar';
+    const kicker = document.createElement('span');
+    kicker.className = 'ledger-kicker';
+    const tag = document.createElement('code');
+    tag.textContent = '@ledger';
+    const dot = document.createElement('span');
+    dot.className = nlData.error ? 'ledger-dot is-coral' : 'ledger-dot';
+    const src = document.createElement('span');
+    src.className = 'ledger-source';
+    src.textContent = sourceName;
+    kicker.append(tag, dot, src);
+    const tel = document.createElement('span');
+    tel.className = 'ledger-telemetry';
+    tel.textContent = `${rows.length} row${rows.length === 1 ? '' : 's'} · ${ms} ms`;
+    bar.append(kicker, tel);
+    el.append(bar);
+
+    const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+    const fmtVal = (v) => (isNum(v) ? v.toLocaleString() : String(v ?? ''));
+    const numCols = cols.filter((c) => rows.some((r) => isNum(r[c])));
+    const barCol = numCols.length ? numCols[numCols.length - 1] : null;
+    const maxBar = barCol ? Math.max(...rows.map((r) => (isNum(r[barCol]) ? Math.abs(r[barCol]) : 0)), 0) : 0;
+
+    const bodyHost = document.createElement('div');
+    el.append(bodyHost);
+
+    const buildTable = () => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ledger-table-wrap';
+      const tbl = document.createElement('table');
+      tbl.className = 'ledger-table';
+      const thead = document.createElement('thead');
+      const htr = document.createElement('tr');
+      cols.forEach((c) => {
+        const th = document.createElement('th');
+        if (numCols.includes(c)) th.className = 'num';
+        th.textContent = c;
+        htr.append(th);
+      });
+      thead.append(htr);
+      const tbody = document.createElement('tbody');
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        cols.forEach((c, idx) => {
+          const td = document.createElement('td');
+          if (numCols.includes(c)) td.className = 'num';
+          if (idx === 0 && !numCols.includes(c)) td.style.fontWeight = '500';
+          if (c === barCol && maxBar > 0 && isNum(r[c]) && rows.length > 1) {
+            const cell = document.createElement('div');
+            cell.className = 'rev-cell';
+            const valSpan = document.createElement('span');
+            valSpan.textContent = fmtVal(r[c]);
+            const track = document.createElement('div');
+            track.className = 'rev-bar-track';
+            const fill = document.createElement('div');
+            fill.className = 'rev-bar-fill';
+            fill.style.width = `${Math.round((Math.abs(r[c]) / maxBar) * 100)}%`;
+            track.append(fill);
+            cell.append(valSpan, track);
+            td.append(cell);
+          } else {
+            td.textContent = fmtVal(r[c]);
+          }
+          tr.append(td);
+        });
+        tbody.append(tr);
+      });
+      tbl.append(thead, tbody);
+      wrap.append(tbl);
+      return wrap;
+    };
+
+    const buildKpi = () => {
+      const band = document.createElement('div');
+      band.className = 'kpi-band';
+      const left = document.createElement('div');
+      left.className = 'kpi-col';
+      const lLbl = document.createElement('span');
+      lLbl.className = 'kpi-label';
+      lLbl.textContent = cols[0];
+      const lVal = document.createElement('span');
+      lVal.className = 'kpi-entity';
+      lVal.textContent = fmtVal(rows[0][cols[0]]);
+      left.append(lLbl, lVal);
+
+      const right = document.createElement('div');
+      right.className = 'kpi-col is-right';
+      const rLbl = document.createElement('span');
+      rLbl.className = 'kpi-label';
+      rLbl.textContent = cols[1];
+      const rVal = document.createElement('span');
+      rVal.className = 'kpi-metric';
+      rVal.textContent = fmtVal(rows[0][cols[1]]);
+      right.append(rLbl, rVal);
+
+      band.append(left, right);
+      return band;
+    };
+
+    if (nlData.error) {
+      const errDiv = document.createElement('div');
+      errDiv.className = 'ledger-prose';
+      errDiv.style.color = 'var(--sd-bad)';
+      errDiv.textContent = nlData.error;
+      bodyHost.append(errDiv);
+    } else if (!cols.length || !rows.length) {
+      const empty = document.createElement('div');
+      empty.className = 'ledger-prose';
+      empty.textContent = 'No matching rows found.';
+      bodyHost.append(empty);
+    } else if (rows.length === 1 && cols.length === 2) {
+      let mode = 'card';
+      const renderSingle = () => {
+        bodyHost.textContent = '';
+        bodyHost.append(mode === 'card' ? buildKpi() : buildTable());
+        const sw = document.createElement('div');
+        sw.className = 'view-switch-row';
+        const hint = document.createElement('span');
+        hint.className = 'view-switch-hint';
+        hint.textContent = 'Single result';
+        const seg = document.createElement('div');
+        seg.className = 'mini-seg';
+        ['card', 'table'].forEach((m) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = m === 'card' ? 'Card' : 'Table';
+          if (mode === m) b.className = 'is-active';
+          b.addEventListener('click', () => { mode = m; renderSingle(); });
+          seg.append(b);
+        });
+        sw.append(hint, seg);
+        bodyHost.append(sw);
+      };
+      renderSingle();
+    } else {
+      bodyHost.append(buildTable());
+    }
+
+    // Collapsible SQL & Actions rail
+    if (sql) {
+      const rail = document.createElement('div');
+      rail.className = 'sql-rail';
+      const row = document.createElement('div');
+      row.className = 'sql-rail-row';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'sql-toggle-btn';
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      const sqlTag = document.createElement('span');
+      sqlTag.className = 'sql-tag';
+      sqlTag.textContent = 'SQL';
+      const caret = document.createElement('span');
+      caret.className = 'sql-caret';
+      caret.textContent = '▾';
+      const preview = document.createElement('span');
+      preview.className = 'sql-preview-text';
+      preview.textContent = sql.replace(/\s+/g, ' ');
+      toggleBtn.append(sqlTag, caret, preview);
+
+      const actions = document.createElement('div');
+      actions.className = 'sql-actions';
+      const copySqlBtn = document.createElement('button');
+      copySqlBtn.type = 'button';
+      copySqlBtn.className = 'rail-action-btn';
+      copySqlBtn.textContent = 'Copy SQL';
+      copySqlBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(sql).then(() => toast('SQL copied')).catch(() => toast('Copy failed'));
+      });
+      actions.append(copySqlBtn);
+
+      if (cols.length && rows.length) {
+        const copyCsvBtn = document.createElement('button');
+        copyCsvBtn.type = 'button';
+        copyCsvBtn.className = 'rail-action-btn';
+        copyCsvBtn.textContent = 'CSV';
+        copyCsvBtn.addEventListener('click', () => {
+          const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const csv = [cols.map(escCsv).join(','), ...rows.map((r) => cols.map((c) => escCsv(r[c])).join(','))].join('\n');
+          navigator.clipboard?.writeText(csv).then(() => toast('CSV copied')).catch(() => toast('Copy failed'));
+        });
+        actions.append(copyCsvBtn);
+      }
+
+      row.append(toggleBtn, actions);
+      const codeWrap = document.createElement('div');
+      codeWrap.className = 'sql-code-wrap';
+      const pre = document.createElement('pre');
+      pre.className = 'sql-code';
+      highlightSqlInto(pre, sql);
+      codeWrap.append(pre);
+
+      toggleBtn.addEventListener('click', () => {
+        const open = rail.classList.toggle('is-open');
+        toggleBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      rail.append(row, codeWrap);
+      el.append(rail);
+    }
+
+    const log = $('#sd-asklog');
+    if (log) log.scrollTop = log.scrollHeight;
   }
 
   async function sendAskLedger() {
@@ -1711,6 +1991,8 @@
       return;
     }
 
+    const stripped = raw.replace(/^@ledger\s*/i, '').trim();
+    const isExplicitLedgerCmd = !stripped || /^(?:tables\b|add\s+|select\b|with\b)/i.test(stripped);
     const finalQuery = raw.toLowerCase().startsWith('@ledger') ? raw : `@ledger ${raw}`;
 
     const replyEl = appendAskMsg('Thinking…', false);
@@ -1718,6 +2000,30 @@
 
     try {
       const apiBase = getApiBase();
+      if (!isExplicitLedgerCmd) {
+        const nlResp = await fetch(`${getSdApi()}/nl2sql`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: stripped, table_id: sdActiveTableId || null }),
+        });
+        if (nlResp.ok) {
+          const nlData = await nlResp.json();
+          if (nlData.status === 'success') {
+            renderLedgerSheet(replyEl, nlData);
+            return;
+          }
+          renderLedgerSheet(replyEl, {
+            columns: [],
+            rows: [],
+            sql: nlData.sql || '',
+            execution_ms: 0,
+            error: nlData.error || 'Could not run SQL query against Ledger.',
+          });
+          return;
+        }
+        throw new Error(`HTTP ${nlResp.status}`);
+      }
+
       let resp = await fetch(`${apiBase}/api/chat/stream`, {
         method: 'POST',
         headers: {
@@ -1726,28 +2032,13 @@
         },
         body: JSON.stringify({
           message: finalQuery,
-          query: finalQuery,
-          session_id: sdAskSessionId,
-          ledger: 1,
-          tier: 'tier1',
+          session_id: sdAskSessionId || 'ledger',
+          model_tier: 'auto',
         }),
       });
       if (resp.status === 405) {
-        const params = new URLSearchParams({ query: finalQuery, ledger: '1', tier: 'tier1' });
-        if (sdAskSessionId) params.set('session_id', sdAskSessionId);
+        const params = new URLSearchParams({ message: finalQuery, session_id: sdAskSessionId || 'ledger' });
         resp = await fetch(`${apiBase}/api/chat/stream?${params.toString()}`);
-      }
-      if (resp.status === 404 && sdActiveTableId) {
-        const qResp = await fetch(`${getSdApi()}/query`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ table_id: sdActiveTableId, question: raw }),
-        });
-        if (qResp.ok) {
-          const qData = await qResp.json();
-          setAskMsgContent(replyEl, qData.answer || qData.reply || JSON.stringify(qData));
-          return;
-        }
       }
       if (!resp.ok || !resp.body) {
         const errText = await resp.text().catch(() => '');
@@ -1771,8 +2062,8 @@
           try {
             const data = JSON.parse(payloadStr);
             if (data.session_id) sdAskSessionId = data.session_id;
-            if (data.type === 'tool_confirm' && data.confirm_id) {
-              appendAskConfirm(data);
+            if (data.type === 'tool_confirm' && (data.proposal || data.confirm_id)) {
+              appendAskConfirm(data.proposal || data);
             } else if (data.token) {
               fullText += data.token;
               if (replyEl) renderAskMessage(replyEl, fullText);

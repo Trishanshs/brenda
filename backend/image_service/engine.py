@@ -30,12 +30,9 @@ ASPECT_RATIO_MAP: Dict[str, Tuple[int, int]] = {
 
 class ImageServiceEngine:
     def __init__(self, storage_dir: Optional[str] = None) -> None:
-        brenda_home = os.environ.get("BRENDA_HOME")
-        base_data = (
-            os.path.join(brenda_home, "data", "image_service")
-            if brenda_home
-            else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "image_service"))
-        )
+        from core.app_paths import get_data_dir
+
+        base_data = str(get_data_dir() / "image_service")
         self.storage_dir = storage_dir or base_data
         self.assets_dir = os.path.join(self.storage_dir, "assets")
         os.makedirs(self.assets_dir, exist_ok=True)

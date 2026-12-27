@@ -14,7 +14,8 @@ from typing import Any, Dict, Optional, Set
 
 import httpx
 
-from core.hardware_profiler import DEFAULT_BRENDA_DIR, has_sufficient_disk_space
+from core.app_paths import get_brenda_home
+from core.hardware_profiler import has_sufficient_disk_space
 
 # Default pinned GitHub Release / HF GGUF URLs (override via env for mirrors/tests)
 DEFAULT_MODEL_URLS: Dict[str, str] = {
@@ -28,16 +29,30 @@ DEFAULT_MODEL_URLS: Dict[str, str] = {
     ),
     "nomic-embed-text-v1.5-Q4_K_M.gguf": os.environ.get(
         "BRENDA_TIER4_URL",
-        "https://github.com/Trishanshs/brenda/releases/latest/download/nomic-embed-text-v1.5-Q4_K_M.gguf",
+        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_M.gguf",
     ),
     "qwen2.5-1.5b-instruct-q4_k_m.gguf": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
     "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
     "Qwen2.5-7B-Instruct-Q3_K_M.gguf": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q3_k_m.gguf",
-    "Qwen2.5-Coder-14B-Instruct-Q3_K_S.gguf": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q3_k_s.gguf",
-    "Qwen2.5-14B-Instruct-Q4_K_M.gguf": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-GGUF/resolve/main/qwen2.5-14b-instruct-q4_k_m.gguf",
+    "Qwen2.5-Coder-14B-Instruct-Q3_K_S.gguf": "https://huggingface.co/bartowski/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-14B-Instruct-Q3_K_S.gguf",
+    "Qwen2.5-14B-Instruct-Q4_K_M.gguf": "https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q4_K_M.gguf",
     "Qwen2.5-Coder-14B-Instruct-Q5_K_M.gguf": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q5_k_m.gguf",
-    "Qwen2.5-32B-Instruct-Q4_K_M.gguf": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct-GGUF/resolve/main/qwen2.5-32b-instruct-q4_k_m.gguf",
+    "Qwen2.5-32B-Instruct-Q4_K_M.gguf": "https://huggingface.co/bartowski/Qwen2.5-32B-Instruct-GGUF/resolve/main/Qwen2.5-32B-Instruct-Q4_K_M.gguf",
     "Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-GGUF/resolve/main/qwen2.5-coder-32b-instruct-q4_k_m.gguf",
+}
+
+DEFAULT_MODEL_SHA256: Dict[str, str] = {
+    "brenda-operator-1.5b-4bit.gguf": "7185d306cf45956c8c017cd0d3b05ecc6bc18b3ea8eb5c240dce40e87563db7f",
+    "brenda-operator-1.5b-q4_k_m.gguf": "7185d306cf45956c8c017cd0d3b05ecc6bc18b3ea8eb5c240dce40e87563db7f",
+    "nomic-embed-text-v1.5-Q4_K_M.gguf": "d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac",
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+    "Qwen2.5-7B-Instruct-Q3_K_M.gguf": "a96b16179dc6cc9afdf0cf7a96a80c199cbd00b9be207c3465be21cb721cca5e",
+    "Qwen2.5-Coder-14B-Instruct-Q3_K_S.gguf": "34bfe17406ee6b5b2f1b1d4842a4d29795134b91737bcc2c2708ed706763c055",
+    "Qwen2.5-14B-Instruct-Q4_K_M.gguf": "e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008",
+    "Qwen2.5-Coder-14B-Instruct-Q5_K_M.gguf": "98ab25e0132e3f1e6d3554e1b64de2b5021908819b740d9c208430117e49a775",
+    "Qwen2.5-32B-Instruct-Q4_K_M.gguf": "2e5f6daea180dbc59f65a40641e94d3973b5dbaa32b3c0acf54647fa874e519e",
+    "Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf": "4d64b316b5e6319d9613e0d97935d9ebd631fc7e334da400d00085eca749d085",
 }
 
 
@@ -56,7 +71,7 @@ class ModelDownloader:
     """Manages background resumable model downloads and SSE progress subscribers."""
 
     def __init__(self, models_dir: Optional[Path] = None) -> None:
-        base_dir = Path(os.environ.get("BRENDA_HOME", str(DEFAULT_BRENDA_DIR)))
+        base_dir = get_brenda_home()
         self.models_dir = models_dir or Path(os.environ.get("BRENDA_MODELS_DIR", str(base_dir / "models")))
         self.models_dir.mkdir(parents=True, exist_ok=True)
         self._states: Dict[str, Dict[str, Any]] = {}
@@ -126,12 +141,15 @@ class ModelDownloader:
         if existing and not existing.done():
             return existing
         target_url = url or DEFAULT_MODEL_URLS.get(filename, "")
+        resolved_sha = expected_sha256
+        if resolved_sha is None and target_url and target_url == DEFAULT_MODEL_URLS.get(filename):
+            resolved_sha = DEFAULT_MODEL_SHA256.get(filename)
         task = asyncio.create_task(
             self.download_file(
                 tier=tier,
                 filename=filename,
                 url=target_url,
-                expected_sha256=expected_sha256,
+                expected_sha256=resolved_sha,
                 size_gb=size_gb,
             )
         )
@@ -280,9 +298,13 @@ class ModelDownloader:
             self._states[tier] = verify_ev
             self._broadcast(verify_ev)
 
+            if expected_sha256 is None and url and url == DEFAULT_MODEL_URLS.get(filename):
+                expected_sha256 = DEFAULT_MODEL_SHA256.get(filename)
+
             if expected_sha256:
                 actual = await asyncio.to_thread(compute_sha256, part_path)
                 if actual.lower() != expected_sha256.lower():
+                    part_path.unlink(missing_ok=True)
                     raise ValueError(f"SHA-256 mismatch for {filename}: expected {expected_sha256}, got {actual}")
 
             part_path.replace(final_path)
@@ -299,6 +321,12 @@ class ModelDownloader:
                 self._broadcast(start_ev)
                 from core.model_manager import ensure_tier1_running
                 await asyncio.to_thread(ensure_tier1_running)
+            elif tier == "tier_4" and not os.environ.get("PYTEST_CURRENT_TEST"):
+                from core.model_manager import ensure_embed_running
+                try:
+                    await asyncio.to_thread(ensure_embed_running)
+                except Exception:
+                    pass
             ready_ev = {
                 "tier": tier,
                 "bytes_downloaded": offset,

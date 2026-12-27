@@ -87,3 +87,61 @@ def test_sovereign_docs_export_pdf(tmp_path, monkeypatch) -> None:
     assert "PDF Check" in text
     assert "Overview" in text
     assert "Item 1" in text
+
+
+def test_extract_tasks_requires_approval_before_writing(tmp_path, monkeypatch) -> None:
+    client = _make_client(tmp_path)
+    from runtime import get_runtime
+    rt = get_runtime()
+
+    llm_calls = 0
+
+    def _fake_chat(*args, **kwargs):
+        nonlocal llm_calls
+        llm_calls += 1
+        return {
+            "content": '[{"task": "Send invoice", "due_date": "2026-12-31", "priority": "HIGH", "notes": "Q4"}]'
+        }
+
+    monkeypatch.setattr(rt.llm, "chat", _fake_chat)
+
+    doc = client.post("/api/sovereign/docs", json={"title": "Ops", "markdown": "- Send invoice"}).json()["doc"]
+    doc_id = doc["id"]
+
+    # Without approval: previews via confirm_store without creating Tasks table or writing rows
+    preview = client.post(f"/api/sovereign/docs/{doc_id}/extract-tasks")
+    assert preview.status_code == 200
+    pbody = preview.json()
+    assert pbody["status"] == "approval_required"
+    assert pbody["confirm_id"]
+    assert pbody["tasks_extracted"] == 0
+    assert len(pbody["tasks"]) == 1
+    assert llm_calls == 1
+    assert not any(t["name"] == "Tasks" for t in rt.db.list_tables())
+    assert rt.confirm_store.get(pbody["confirm_id"]) is not None
+
+    # Attempting to approve without confirm_id is rejected
+    no_cid = client.post(f"/api/sovereign/docs/{doc_id}/extract-tasks", json={"approved": True})
+    assert no_cid.status_code == 400
+
+    # With confirm_id + approved: writes the stored tasks without calling the LLM again
+    approved = client.post(
+        f"/api/sovereign/docs/{doc_id}/extract-tasks",
+        json={"approved": True, "confirm_id": pbody["confirm_id"]},
+    )
+    assert approved.status_code == 200
+    abody = approved.json()
+    assert abody["status"] == "success"
+    assert abody["tasks_extracted"] == 1
+    assert llm_calls == 1
+    tasks_table = next(t for t in rt.db.list_tables() if t["name"] == "Tasks")
+    rows = client.get(f"/api/sovereign/tables/{tasks_table['id']}/data").json()["data"]
+    assert len(rows) == 1
+    assert rows[0][0] == "Send invoice"
+
+    # Re-using the same confirm_id is blocked
+    replay = client.post(
+        f"/api/sovereign/docs/{doc_id}/extract-tasks",
+        json={"approved": True, "confirm_id": pbody["confirm_id"]},
+    )
+    assert replay.status_code == 409

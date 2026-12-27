@@ -546,7 +546,9 @@ class LocalReranker:
         env_path = os.environ.get("BRENDA_RERANK_MODEL_PATH", "").strip()
         if env_path and os.path.exists(env_path):
             return env_path
-        brenda_local = Path.home() / ".brenda" / "models" / local_dirname
+        from core.app_paths import get_brenda_home
+
+        brenda_local = get_brenda_home() / "models" / local_dirname
         if brenda_local.exists():
             return str(brenda_local)
         return repo_id

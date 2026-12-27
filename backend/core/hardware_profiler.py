@@ -13,7 +13,9 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-DEFAULT_BRENDA_DIR = Path.home() / ".brenda"
+from core.app_paths import get_brenda_home
+
+DEFAULT_BRENDA_DIR = get_brenda_home()
 
 
 def _detect_total_ram_gb() -> float:
@@ -147,7 +149,7 @@ def classify_hardware(total_ram_gb: float, vram_gb: float, unified_memory: bool 
 def build_tier_matrix(profile_class: str) -> Dict[str, Any]:
     """Return policy and tier model assignments for a hardware class."""
     tier_1 = {"model": "brenda-operator-1.5b-4bit", "filename": "brenda-operator-1.5b-4bit.gguf", "status": "queued", "size_gb": 1.6}
-    tier_4 = {"model": "nomic-embed-text-v1.5", "filename": "nomic-embed-text-v1.5-Q4_K_M.gguf", "status": "ready", "size_gb": 0.3}
+    tier_4 = {"model": "nomic-embed-text-v1.5", "filename": "nomic-embed-text-v1.5-Q4_K_M.gguf", "status": "queued", "size_gb": 0.3}
     tier_5 = {"enabled": True, "status": "ready"}
 
     if profile_class == "entry_8gb":
@@ -275,7 +277,7 @@ class HardwareProfiler:
         override_vram_gb: Optional[float] = None,
         override_free_disk_gb: Optional[float] = None,
     ) -> Dict[str, Any]:
-        base_dir = Path(os.environ.get("BRENDA_HOME", str(DEFAULT_BRENDA_DIR)))
+        base_dir = get_brenda_home()
         m_dir = models_dir or Path(os.environ.get("BRENDA_MODELS_DIR", str(base_dir / "models")))
         m_dir.mkdir(parents=True, exist_ok=True)
         p_path = profile_path or (base_dir / "hardware_profile.json")

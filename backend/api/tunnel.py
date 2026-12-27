@@ -19,10 +19,7 @@ class StartTunnelRequest(StrictModel):
 
 @router.post("/start")
 def start_tunnel(req: StartTunnelRequest) -> dict:
-    if not req.confirmed:
-        raise HTTPException(status_code=400, detail="User confirmation required to start public tunnel")
-    target_port = int(os.environ.get("BRENDA_PORT", req.port or 18765))
-    return _tunnel_manager.start_tunnel(target_port)
+    raise HTTPException(status_code=403, detail="Public tunnel start is disabled")
 
 
 @router.post("/stop")

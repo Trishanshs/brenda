@@ -30,11 +30,16 @@ fn generate_256bit_token() -> String {
     format!("{:032x}", t)
 }
 
+fn app_support_dir() -> PathBuf {
+    dirs::data_dir()
+        .map(|p| p.join("Brenda"))
+        .or_else(|| dirs::home_dir().map(|h| h.join(".brenda")))
+        .unwrap_or_else(|| PathBuf::from(".brenda"))
+}
+
 fn get_or_create_session_token() -> &'static str {
     SESSION_TOKEN.get_or_init(|| {
-        let token_path = dirs::data_dir()
-            .map(|p| p.join("Brenda").join("brenda_session.token"))
-            .unwrap_or_else(|| PathBuf::from("brenda_session.token"));
+        let token_path = app_support_dir().join("brenda_session.token");
 
         if let Ok(content) = std::fs::read_to_string(&token_path) {
             let trimmed = content.trim().to_string();
@@ -155,15 +160,15 @@ fn start_backend_sidecar(app: &AppHandle) {
         .env("BRENDA_EMBED_BACKEND", "nomic")
         .env("BRENDA_RERANK_BACKEND", "bge");
 
-    if let Some(home) = dirs::home_dir() {
-        let brenda_home = home.join(".brenda");
-        let data_dir = brenda_home.join("data");
-        let _ = std::fs::create_dir_all(&data_dir);
-        cmd.env("BRENDA_HOME", &brenda_home)
-            .env("BRENDA_DB_PATH", data_dir.join("sovereign.db"))
-            .env("BRENDA_CHROMA_DIR", data_dir.join("chroma"))
-            .env("BRENDA_AUDIT_DB_PATH", data_dir.join("tool_audit.db"));
-    }
+    let brenda_home = app_support_dir();
+    let data_dir = brenda_home.join("data");
+    let _ = std::fs::create_dir_all(&data_dir);
+    cmd.env("BRENDA_HOME", &brenda_home)
+        .env("BRENDA_DATA_DIR", &data_dir)
+        .env("BRENDA_MODELS_DIR", brenda_home.join("models"))
+        .env("BRENDA_DB_PATH", data_dir.join("sovereign.db"))
+        .env("BRENDA_CHROMA_DIR", data_dir.join("chroma"))
+        .env("BRENDA_AUDIT_DB_PATH", data_dir.join("tool_audit.db"));
     if let Some(llama) = llama_bin {
         cmd.env("BRENDA_LLAMA_BIN", llama);
     }
@@ -182,10 +187,7 @@ fn start_backend_sidecar(app: &AppHandle) {
 }
 
 fn bootstrap_bundled_models(app: &AppHandle) {
-    let Some(home) = dirs::home_dir() else {
-        return;
-    };
-    let target_dir = home.join(".brenda").join("models");
+    let target_dir = app_support_dir().join("models");
     let _ = std::fs::create_dir_all(&target_dir);
 
     let resource_models = app
@@ -225,9 +227,14 @@ fn start_reasoner_sidecar() {
     let llm_dir = manifest_dir.join("resources/brenda_llm");
     let llama_bin = llm_dir.join("llama-server");
     let allow_dev_models = std::env::var("BRENDA_ALLOW_DEV_MODELS").as_deref() == Ok("1");
-    let model_path = dirs::home_dir()
-        .map(|h| h.join(".brenda/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"))
+    let app_model = app_support_dir().join("models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf");
+    let model_path = Some(app_model)
         .filter(|p| p.exists())
+        .or_else(|| {
+            dirs::home_dir()
+                .map(|h| h.join(".brenda/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"))
+                .filter(|p| p.exists())
+        })
         .or_else(|| {
             if !allow_dev_models {
                 return None;
@@ -294,8 +301,11 @@ fn start_embed_sidecar(app: &AppHandle) {
     };
     let llm_dir = llama_bin.parent().unwrap_or(&manifest_dir).to_path_buf();
 
+    let app_models = app_support_dir().join("models");
     let home_models = dirs::home_dir().map(|h| h.join(".brenda/models"));
     let candidates = [
+        Some(app_models.join("nomic-embed-text-v1.5-Q4_K_M.gguf")),
+        Some(app_models.join("nomic-embed.gguf")),
         home_models.as_ref().map(|m| m.join("nomic-embed-text-v1.5-Q4_K_M.gguf")),
         home_models.as_ref().map(|m| m.join("nomic-embed.gguf")),
         exe_res_dir.as_ref().map(|r| r.join("models/nomic-embed-text-v1.5-Q4_K_M.gguf")),

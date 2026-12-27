@@ -2673,6 +2673,86 @@ async function restoreDraftVersion(versionId) {
 }
 
 // ── Task Extraction (Ops Center Integration) ───────────────────
+let _pendingDraftExtract = null;
+
+function _renderDraftExtractTasksModal(tasks, docId, confirmId) {
+    _pendingDraftExtract = { docId, confirmId };
+    const modal = document.getElementById('draft-extract-tasks-modal');
+    const summaryEl = document.getElementById('draft-extract-tasks-summary');
+    const listEl = document.getElementById('draft-extract-tasks-list');
+    if (summaryEl) {
+        summaryEl.textContent = `Review ${tasks.length} extracted task(s) before adding them to Ops Center:`;
+    }
+    if (listEl) {
+        listEl.innerHTML = '';
+        tasks.forEach((t) => {
+            const row = document.createElement('div');
+            row.style.cssText = 'padding:10px 12px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-bg-secondary, rgba(255,255,255,0.03));';
+            const title = document.createElement('div');
+            title.style.cssText = 'font-weight:600;font-size:0.9rem;margin-bottom:4px;';
+            title.textContent = t.task || 'Untitled Task';
+            const meta = document.createElement('div');
+            meta.style.cssText = 'font-size:0.78rem;color:var(--color-text-dim);';
+            const parts = [
+                `Priority: ${String(t.priority || 'MEDIUM').toUpperCase()}`,
+                t.due_date ? `Due: ${t.due_date}` : null,
+                t.notes ? `Notes: ${t.notes}` : null,
+            ].filter(Boolean);
+            meta.textContent = parts.join(' · ');
+            row.appendChild(title);
+            row.appendChild(meta);
+            listEl.appendChild(row);
+        });
+    }
+    if (modal) modal.style.display = 'flex';
+}
+
+function closeDraftExtractTasksModal() {
+    const modal = document.getElementById('draft-extract-tasks-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+async function cancelDraftExtractTasks() {
+    const pending = _pendingDraftExtract;
+    _pendingDraftExtract = null;
+    closeDraftExtractTasksModal();
+    if (pending && pending.confirmId) {
+        try {
+            await fetch(`${API_BASE}/api/security/cancel/${encodeURIComponent(pending.confirmId)}`, { method: 'POST' });
+        } catch (e) { /* ignore */ }
+    }
+}
+
+async function confirmDraftExtractTasks() {
+    const pending = _pendingDraftExtract;
+    if (!pending || !pending.confirmId) {
+        closeDraftExtractTasksModal();
+        return;
+    }
+    const approveBtn = document.getElementById('draft-extract-tasks-approve-btn');
+    if (approveBtn) approveBtn.disabled = true;
+    try {
+        const resp = await fetch(`${getDraftApiBase()}/${pending.docId}/extract-tasks`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ approved: true, confirm_id: pending.confirmId })
+        });
+        const data = await resp.json();
+        _pendingDraftExtract = null;
+        closeDraftExtractTasksModal();
+        if (data.status === 'success') {
+            alert(`Successfully extracted ${data.count} task(s) to Ops Center Calendar!`);
+        } else {
+            alert('Task extraction failed: ' + (data.detail?.message || data.detail || 'Unknown error'));
+        }
+    } catch (e) {
+        console.error('Failed to approve extracted tasks:', e);
+        alert('Failed to connect to task extraction service.');
+    } finally {
+        if (approveBtn) approveBtn.disabled = false;
+    }
+}
+
 async function extractDraftTasks() {
     if (!draftActiveDocId) {
         alert('Please open or save a document first.');
@@ -2688,10 +2768,18 @@ async function extractDraftTasks() {
 
     try {
         const resp = await fetch(`${getDraftApiBase()}/${draftActiveDocId}/extract-tasks`, {
-            method: 'POST'
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ approved: false })
         });
         const data = await resp.json();
-        if (data.status === 'success') {
+        if (data.status === 'approval_required') {
+            if (!data.tasks || data.tasks.length === 0) {
+                alert('No actionable tasks were detected in this document.');
+                return;
+            }
+            _renderDraftExtractTasksModal(data.tasks, draftActiveDocId, data.confirm_id);
+        } else if (data.status === 'success') {
             if (data.count > 0) {
                 alert(`Successfully extracted ${data.count} task(s) to Ops Center Calendar!`);
             } else {

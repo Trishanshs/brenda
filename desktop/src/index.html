@@ -768,6 +768,24 @@
               </div>
             </div>
 
+            <!-- Extract Tasks Approval Modal -->
+            <div id="draft-extract-tasks-modal" class="draft-modal-overlay" style="display: none;"
+              onclick="if(event.target===this) cancelDraftExtractTasks()">
+              <div class="draft-modal-box" style="max-width: 540px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <h3 style="margin: 0; font-size: 1rem;"><i class="ph ph-check-square-offset"></i> Approve Extracted Tasks</h3>
+                  <button class="draft-modal-close-btn" onclick="cancelDraftExtractTasks()"><i class="ph ph-x"></i></button>
+                </div>
+                <div id="draft-extract-tasks-summary" style="font-size: 0.85rem; color: var(--color-text-dim); margin-bottom: 12px;"></div>
+                <div id="draft-extract-tasks-list"
+                  style="max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+                <div class="draft-modal-actions" style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px;">
+                  <button id="draft-extract-tasks-cancel-btn" onclick="cancelDraftExtractTasks()" class="btn keys-secondary-btn">Cancel</button>
+                  <button id="draft-extract-tasks-approve-btn" onclick="confirmDraftExtractTasks()" class="btn keys-primary-btn">Add Tasks</button>
+                </div>
+              </div>
+            </div>
+
             <!-- Confirm Delete Modal -->
             <div id="draft-confirm-overlay" onclick="if(event.target===this) draftCloseConfirm()">
               <div class="draft-confirm-box">
@@ -1631,7 +1649,7 @@
                     </div>
                   </div>
                   <div style="display:flex;gap:10px;">
-                    <button type="button" class="btn-primary" id="brenda-tunnel-start-btn" style="flex:1;">Start Tunnel</button>
+                    <button type="button" class="btn-primary" id="brenda-tunnel-start-btn" style="flex:1;" disabled title="Public tunnel start is disabled">Tunnel Disabled</button>
                     <button type="button" class="btn-danger-outline" id="brenda-tunnel-stop-btn" style="flex:1;display:none;">Stop Tunnel</button>
                   </div>
                   <div id="brenda-tunnel-error" style="display:none;margin-top:10px;font-size:12px;color:#ff7759;"></div>

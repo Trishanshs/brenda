@@ -161,7 +161,9 @@ class ReasonerProcessManager:
         repo_root = Path(__file__).resolve().parents[2]
         self.model_manager = model_manager
         self.llama_bin = llama_bin or _resolve_llama_bin(repo_root)
-        brenda_t2 = Path.home() / ".brenda/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+        from core.app_paths import get_brenda_home
+
+        brenda_t2 = get_brenda_home() / "models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
         repo_qwen3 = repo_root / "models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
         default_t2 = brenda_t2 if brenda_t2.exists() else (repo_qwen3 if repo_qwen3.exists() else repo_root / "models/reasoner.gguf")
         self.model_path = model_path or Path(
@@ -326,7 +328,9 @@ def ensure_tier1_running(port: int = 8180, startup_timeout_s: float = 30.0) -> N
             if not llama_bin.exists():
                 raise FileNotFoundError(f"llama-server binary not found at {llama_bin}")
 
-            base_dir = Path(os.environ.get("BRENDA_HOME", str(Path.home() / ".brenda")))
+            from core.app_paths import get_brenda_home
+
+            base_dir = get_brenda_home()
             models_dir = Path(os.environ.get("BRENDA_MODELS_DIR", str(base_dir / "models")))
             candidates = [
                 models_dir / "brenda-operator-1.5b-4bit.gguf",
@@ -388,3 +392,62 @@ def stop_tier1_server() -> None:
             except Exception:
                 pass
             _TIER1_LOG = None
+
+
+_EMBED_PROC: Optional[subprocess.Popen] = None
+_EMBED_LOCK = threading.Lock()
+
+
+def ensure_embed_running(port: int = 8183, startup_timeout_s: float = 20.0) -> None:
+    """Start nomic-embed llama-server on `port` if not already listening."""
+    global _EMBED_PROC
+    if is_tier1_healthy(port):
+        return
+    with _EMBED_LOCK:
+        if is_tier1_healthy(port):
+            return
+        if not _is_port_listening(port) and (_EMBED_PROC is None or _EMBED_PROC.poll() is not None):
+            from core.app_paths import get_brenda_home
+
+            repo_root = Path(__file__).resolve().parents[2]
+            llama_bin = _resolve_llama_bin(repo_root)
+            if not llama_bin.exists():
+                raise FileNotFoundError(f"llama-server binary not found at {llama_bin}")
+            models_dir = Path(os.environ.get("BRENDA_MODELS_DIR", str(get_brenda_home() / "models")))
+            candidates = [
+                models_dir / "nomic-embed-text-v1.5-Q4_K_M.gguf",
+                models_dir / "nomic-embed.gguf",
+            ]
+            if os.environ.get("BRENDA_ALLOW_DEV_MODELS") == "1":
+                candidates.append(repo_root / "models/nomic-embed.gguf")
+            model_path = next((p for p in candidates if p.exists()), None)
+            if model_path is None:
+                raise FileNotFoundError(f"Nomic embed model not found in {models_dir}")
+            try:
+                log_f: Any = open("/tmp/brenda_embed.log", "a")
+            except OSError:
+                log_f = subprocess.DEVNULL
+            _EMBED_PROC = subprocess.Popen(
+                [
+                    str(llama_bin),
+                    "-m", str(model_path),
+                    "--host", "127.0.0.1",
+                    "--port", str(port),
+                    "--embeddings",
+                    "-ngl", "99",
+                    "-c", "2048",
+                    "--cache-ram", "0",
+                ],
+                cwd=str(llama_bin.parent),
+                stdout=log_f,
+                stderr=log_f,
+                start_new_session=True,
+            )
+    deadline = time.monotonic() + startup_timeout_s
+    while time.monotonic() < deadline:
+        if _EMBED_PROC is not None and _EMBED_PROC.poll() is not None:
+            raise RuntimeError(f"Embed llama-server exited early with code {_EMBED_PROC.returncode}")
+        if is_tier1_healthy(port):
+            return
+        time.sleep(0.25)
+    raise TimeoutError(f"Embed llama-server on :{port} did not become healthy within {startup_timeout_s}s")

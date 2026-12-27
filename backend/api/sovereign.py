@@ -60,6 +60,7 @@ class SDQueryRequest(BaseModel):
 
 class SDNL2SQLRequest(BaseModel):
     question: str
+    table_id: Optional[int] = None
 
 
 class SDImportCSVRequest(BaseModel):
@@ -272,7 +273,7 @@ def sd_nl_query(request: SDQueryRequest, rt: BrendaRuntime = Depends(get_runtime
 
 @router.post("/api/sovereign/nl2sql")
 def sd_nl2sql(request: SDNL2SQLRequest, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
-    res = rt.db.nl2sql_query(request.question)
+    res = rt.db.nl2sql_query(request.question, table_id=request.table_id)
     if res.get("status") == "error":
         return {"status": "error", "error": res.get("error"), "sql": res.get("sql"), "question": request.question}
     return {"status": "success", **res}

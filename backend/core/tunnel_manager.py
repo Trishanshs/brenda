@@ -36,18 +36,28 @@ class TunnelManager:
         self.is_running = False
         self.bore_binary_path = self._get_bore_path()
 
+    def _tunnels_dir(self) -> str:
+        from core.app_paths import get_data_dir
+
+        tdir = str(get_data_dir() / "tunnels")
+        os.makedirs(tdir, exist_ok=True)
+        return tdir
+
     def _get_bore_path(self) -> str:
         """Get path to bore binary, installing if necessary"""
         # Check system path first
         if shutil.which("bore"):
             return "bore"
-            
-        # Check local directory
-        local_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bore")
-        if os.path.exists(local_path):
-            return local_path
-            
-        return local_path
+
+        # Check writable data dir first, then read-only bundled binary
+        writable_path = os.path.join(self._tunnels_dir(), "bore")
+        if os.path.exists(writable_path):
+            return writable_path
+        bundled_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bore")
+        if os.path.exists(bundled_path):
+            return bundled_path
+
+        return writable_path
 
     def _download_bore(self) -> bool:
         """Download bore binary for the current platform"""
@@ -71,7 +81,8 @@ class TunnelManager:
                 return False
 
             url = f"{base_url}/{filename}"
-            target_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bore_download.tar.gz")
+            tdir = self._tunnels_dir()
+            target_path = os.path.join(tdir, "bore_download.tar.gz")
             
             logger.info(f"Downloading bore from {url}...")
             urllib.request.urlretrieve(url, target_path)
@@ -90,7 +101,7 @@ class TunnelManager:
                 return False
 
             # Extract safely with TarSlip protection
-            abs_dest = os.path.abspath(os.path.dirname(os.path.abspath(__file__)))
+            abs_dest = os.path.abspath(tdir)
             with tarfile.open(target_path, "r:gz") as tar:
                 for member in tar.getmembers():
                     dest_path = os.path.abspath(os.path.join(abs_dest, member.name))
@@ -125,7 +136,11 @@ class TunnelManager:
 
     def _start_cloudflared_fallback(self, port: int) -> dict:
         """Start Cloudflare Tunnel: named tunnel if CLOUDFLARED_TUNNEL_TOKEN is set, else free quick tunnel."""
-        cf_bin = shutil.which("cloudflared") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "cloudflared")
+        cf_bin = (
+            shutil.which("cloudflared")
+            or next((p for p in (os.path.join(self._tunnels_dir(), "cloudflared"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "cloudflared")) if os.path.exists(p)), None)
+            or os.path.join(self._tunnels_dir(), "cloudflared")
+        )
         if not os.path.exists(cf_bin):
             return {"status": "error", "error": "cloudflared binary not found", "is_running": False}
 

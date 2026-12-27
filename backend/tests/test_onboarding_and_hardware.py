@@ -231,3 +231,63 @@ def test_tier1_default_url_points_to_huggingface():
     expected = "https://huggingface.co/trishansh/brenda-operator-1.5b-4bit/resolve/main/brenda-operator-1.5b-q4_k_m.gguf"
     assert DEFAULT_MODEL_URLS["brenda-operator-1.5b-4bit.gguf"] == expected
     assert DEFAULT_MODEL_URLS["brenda-operator-1.5b-q4_k_m.gguf"] == expected
+
+
+def test_default_model_urls_point_to_valid_hf_single_files():
+    from core.model_downloader import DEFAULT_MODEL_URLS
+
+    for name, url in DEFAULT_MODEL_URLS.items():
+        assert url.startswith("https://huggingface.co/")
+        assert "/resolve/main/" in url
+        assert not url.endswith("-00001-of-00003.gguf")
+        assert "github.com/Trishanshs/brenda/releases" not in url
+    assert "nomic-ai/nomic-embed-text-v1.5-GGUF" in DEFAULT_MODEL_URLS["nomic-embed-text-v1.5-Q4_K_M.gguf"]
+    assert "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF" in DEFAULT_MODEL_URLS["Qwen2.5-Coder-14B-Instruct-Q3_K_S.gguf"]
+    assert "bartowski/Qwen2.5-14B-Instruct-GGUF" in DEFAULT_MODEL_URLS["Qwen2.5-14B-Instruct-Q4_K_M.gguf"]
+    assert "bartowski/Qwen2.5-32B-Instruct-GGUF" in DEFAULT_MODEL_URLS["Qwen2.5-32B-Instruct-Q4_K_M.gguf"]
+
+
+def test_in_app_download_control_enforces_sha256(isolated_runtime, monkeypatch, tmp_path: Path):
+    """Real /api/system/download-control -> ModelDownloader.start_download rejects SHA-256 mismatch."""
+    import core.model_downloader as md_mod
+
+    models_dir = tmp_path / "models_sha_check"
+    dl = md_mod.ModelDownloader(models_dir=models_dir)
+    monkeypatch.setattr(md_mod, "get_model_downloader", lambda: dl)
+    import api.system as sys_mod
+    monkeypatch.setattr(sys_mod, "get_model_downloader", lambda: dl)
+
+    class _FakeResp:
+        status_code = 200
+        headers = {"content-length": "12"}
+        def raise_for_status(self): pass
+        async def aiter_bytes(self, chunk_size=65536):
+            yield b"corrupt-data"
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): return False
+
+    class _FakeClient:
+        def __init__(self, *a, **kw): pass
+        def stream(self, method, url, headers=None): return _FakeResp()
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): return False
+
+    monkeypatch.setattr(md_mod.httpx, "AsyncClient", _FakeClient)
+
+    app = create_app()
+    with TestClient(app) as tc:
+        res = tc.post("/api/system/download-control", json={"tier": "tier_4", "action": "start"})
+        assert res.status_code == 200
+        # Wait briefly for background asyncio task to finish verification
+        import time
+        for _ in range(40):
+            st = dl.get_state("tier_4")
+            if st and st.get("status") == "error":
+                break
+            time.sleep(0.05)
+        st = dl.get_state("tier_4")
+        assert st is not None
+        assert st["status"] == "error", st
+        assert "SHA-256 mismatch" in st.get("error", ""), st
+        assert not (models_dir / "nomic-embed-text-v1.5-Q4_K_M.gguf").exists()
+

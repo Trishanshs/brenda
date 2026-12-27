@@ -154,7 +154,9 @@ class BrainRAGService:
                 raw_bytes=raw_bytes,
                 delimiter="\t" if ext == ".tsv" else ",",
             )
-        uploads_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "uploads")
+        from core.app_paths import get_data_dir
+
+        uploads_dir = str(get_data_dir() / "uploads")
         os.makedirs(uploads_dir, exist_ok=True)
         with open(os.path.join(uploads_dir, f"{doc['id']}{ext}"), "wb") as f:
             f.write(raw_bytes)

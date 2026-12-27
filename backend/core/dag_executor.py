@@ -1216,10 +1216,9 @@ class DAGExecutor:
                             )
 
                     if dag_tainted and ntype in ("draft_create", "ledger_add_row", "create_table", "web_fetch", "brain_ingest_url", "http_request", "email_send", "webhook_post", "shell_exec", "mcp_call"):
-                        # Respect explicit owner auto_run override for external-effect/write nodes
-                        is_auto = bool(params.get("auto_run", False))
+                        # Never allow auto_run to bypass human_gate approval on tainted DAGs
                         is_read_http = ntype == "http_request" and str(params.get("method") or "GET").upper() == "GET"
-                        if not is_auto and not is_read_http:
+                        if not is_read_http:
                             raise PermissionError(
                                 f"Blocked unconfirmed '{ntype}' node after tainted step ({taint_reason or 'untrusted'}) without a human_gate."
                             )

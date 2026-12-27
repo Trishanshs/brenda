@@ -18,7 +18,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
 
+from api.schemas import StrictModel
 from runtime import BrendaRuntime, get_runtime
+from security.confirm_store import ConfirmError, compute_state_hash
 
 logger = logging.getLogger(__name__)
 
@@ -535,38 +537,84 @@ def draft_delete_comment(doc_id: str, comment_id: str, rt: BrendaRuntime = Depen
     return {"status": "success" if ok else "error"}
 
 
+class ExtractTasksRequest(StrictModel):
+    approved: bool = False
+    confirm_id: Optional[str] = None
+
+
 @router.post("/{doc_id}/extract-tasks")
-def draft_extract_tasks(doc_id: str, rt: BrendaRuntime = Depends(get_runtime)) -> dict:
+def draft_extract_tasks(
+    doc_id: str,
+    req: Optional[ExtractTasksRequest] = None,
+    rt: BrendaRuntime = Depends(get_runtime),
+) -> dict:
     doc = rt.db.get_doc(doc_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
-    doc_text = rt.db.export_doc_text(doc_id)
-    if not doc_text:
-        return {"status": "success", "tasks_extracted": 0, "tasks": []}
 
-    prompt = (
-        "Extract all action items, todos, and tasks from this document.\n"
-        'Return ONLY a valid JSON list of objects with keys: "task", "due_date" (YYYY-MM-DD), '
-        '"priority" ("HIGH", "MEDIUM", or "LOW"), and "notes".\n'
-        f"Document:\n{doc_text[:4000]}"
-    )
-    tasks = []
-    try:
-        res = rt.llm.chat(
-            [
-                {"role": "system", "content": "You are an expert project manager extracting structured tasks."},
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0.2,
-            max_tokens=800,
+    if req and req.approved:
+        if not req.confirm_id:
+            raise HTTPException(status_code=400, detail="confirm_id required to approve task extraction")
+        try:
+            rec = rt.confirm_store.claim_for_confirm(
+                req.confirm_id,
+                expected_tool_name="extract_tasks",
+                expected_destination=f"doc:{doc_id}",
+            )
+        except ConfirmError as exc:
+            raise HTTPException(status_code=exc.status_code, detail={"code": exc.code, "message": exc.message})
+        tasks = list(rec.resolved_args.get("tasks") or [])
+    else:
+        doc_text = rt.db.export_doc_text(doc_id)
+        if not doc_text:
+            return {"status": "success", "tasks_extracted": 0, "tasks": []}
+
+        prompt = (
+            "Extract all action items, todos, and tasks from this document.\n"
+            'Return ONLY a valid JSON list of objects with keys: "task", "due_date" (YYYY-MM-DD), '
+            '"priority" ("HIGH", "MEDIUM", or "LOW"), and "notes".\n'
+            f"Document:\n{doc_text[:4000]}"
         )
-        llm_out = res.get("content") or "[]"
-        clean_json = re.sub(r"```(?:json)?\s*", "", llm_out).strip("` \n")
-        parsed = json.loads(clean_json)
-        if isinstance(parsed, list):
-            tasks = parsed
-    except Exception as e:
-        logger.warning("Failed to extract tasks from draft: %s", e)
+        tasks = []
+        try:
+            res = rt.llm.chat(
+                [
+                    {"role": "system", "content": "You are an expert project manager extracting structured tasks."},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.2,
+                max_tokens=800,
+            )
+            llm_out = res.get("content") or "[]"
+            clean_json = re.sub(r"```(?:json)?\s*", "", llm_out).strip("` \n")
+            parsed = json.loads(clean_json)
+            if isinstance(parsed, list):
+                tasks = parsed
+        except Exception as e:
+            logger.warning("Failed to extract tasks from draft: %s", e)
+
+        confirm_id: Optional[str] = None
+        if tasks:
+            rec = rt.confirm_store.create_pending(
+                session_id="sovereign_docs",
+                tool_name="extract_tasks",
+                resolved_args={"doc_id": doc_id, "tasks": tasks},
+                summary=f"Extract {len(tasks)} task(s) from '{doc.get('title', 'Document')}'",
+                diff_before={"tasks_count": 0},
+                diff_after={"tasks_count": len(tasks)},
+                before_state_hash=compute_state_hash({"doc_id": doc_id, "tasks": tasks}),
+                origin="user_direct",
+                destination=f"doc:{doc_id}",
+            )
+            confirm_id = rec.confirm_id
+        return {
+            "status": "approval_required",
+            "approved": False,
+            "confirm_id": confirm_id,
+            "count": len(tasks),
+            "tasks_extracted": 0,
+            "tasks": tasks,
+        }
 
     table_id = rt.db.get_or_create_table("Tasks", [
         {"name": "Task", "type": "text", "width": 250},

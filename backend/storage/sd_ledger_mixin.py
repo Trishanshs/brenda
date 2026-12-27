@@ -910,7 +910,7 @@ Give a concise, data-driven answer."""
         finally:
             conn.close()
 
-    def nl2sql_query(self, question: str) -> dict:
+    def nl2sql_query(self, question: str, table_id: Optional[int] = None) -> dict:
         """
         Natural Language to SQL translator.
         Inspects all v_* view schemas + sample rows, prompts query_chairman,
@@ -922,6 +922,8 @@ Give a concise, data-driven answer."""
             views = conn.execute("SELECT name, sql FROM sqlite_master WHERE type='view' AND name LIKE 'v_%'").fetchall()
             
             schemas_context = []
+            active_view_name = None
+            target_marker = f"table_id = {int(table_id)}" if table_id is not None else None
             for v in views:
                 vname = v["name"]
                 vlow = vname.lower()
@@ -935,19 +937,25 @@ Give a concise, data-driven answer."""
                         {k: (str(val)[:100] + "…" if len(str(val or "")) > 100 else val) for k, val in dict(r).items()}
                         for r in sample_rows
                     ]
-                    schemas_context.append(
+                    entry = (
                         f"View: {vname}\n"
                         f"Columns: {', '.join(cols_list)}\n"
                         f"Sample: {json.dumps(sample_dict, default=str)}\n"
                     )
+                    if target_marker and target_marker in (v["sql"] or ""):
+                        active_view_name = vname
+                        schemas_context.insert(0, entry)
+                    else:
+                        schemas_context.append(entry)
                 except Exception as e:
                     logger.debug(f"Could not inspect view {vname}: {e}")
                     
         schema_text = "\n".join(schemas_context)[:10000] if schemas_context else "No active views found."
+        active_hint = f"\nPrimary active view (prefer this when applicable): {active_view_name}" if active_view_name else ""
         
         system_prompt = f"""You are Finch OS's Sovereign NL2SQL Engine.
 Translate the user's question into a single, valid, safe SQLite SELECT query using the views below.
-
+{active_hint}
 Available SQLite Views:
 {schema_text}
 
@@ -963,56 +971,66 @@ Rules:
         def _clean_sql_response(raw_resp: str) -> str:
             cleaned = re.sub(r'```(?:sql)?', '', raw_resp, flags=re.IGNORECASE).strip('`\n\r ')
             lines = [l.strip() for l in cleaned.splitlines() if l.strip() and not l.strip().startswith('--')]
-            return " ".join(lines)
+            joined = " ".join(lines)
+            m = re.search(r'\b(SELECT|WITH)\b', joined, re.IGNORECASE)
+            if m:
+                joined = joined[m.start():]
+            if ';' in joined:
+                joined = joined.split(';', 1)[0].strip()
+            return joined
 
         candidate_sql = ""
-        try:
-            raw_sql = query_chairman(f"{system_prompt}\n\n{user_prompt}", tier="tier1", clean_response=False)
-            candidate_sql = _clean_sql_response(raw_sql)
-            
+        last_err: Optional[Exception] = None
+        for tier_name in ("tier1", "tier2"):
             try:
-                result = self.execute_readonly_sql(candidate_sql)
-                return {
-                    "status": "success",
-                    "sql": candidate_sql,
-                    "result": result,
-                    "columns": result.get("columns", []),
-                    "rows": result.get("rows", []),
-                    "row_count": result.get("row_count", 0),
-                    "execution_ms": result.get("execution_ms", 0),
-                    "question": question
-                }
-            except Exception as sql_err:
-                logger.warning(f"NL2SQL attempt 1 failed ({sql_err}), attempting 1 retry...")
-                retry_prompt = f"""{system_prompt}
+                raw_sql = query_chairman(f"{system_prompt}\n\n{user_prompt}", tier=tier_name, clean_response=False)
+                candidate_sql = _clean_sql_response(raw_sql)
+                try:
+                    result = self.execute_readonly_sql(candidate_sql)
+                    return {
+                        "status": "success",
+                        "sql": candidate_sql,
+                        "result": result,
+                        "columns": result.get("columns", []),
+                        "rows": result.get("rows", []),
+                        "row_count": result.get("row_count", 0),
+                        "execution_ms": result.get("execution_ms", 0),
+                        "question": question
+                    }
+                except Exception as sql_err:
+                    last_err = sql_err
+                    logger.warning(f"NL2SQL {tier_name} attempt 1 failed ({sql_err}), retrying...")
+                    retry_prompt = f"""{system_prompt}
 
 The previous query you generated failed with SQLite error:
 Query: {candidate_sql}
 Error: {str(sql_err)}
 
 Please fix the query. Return ONLY the corrected SQLite SELECT statement without markdown:"""
-                raw_sql2 = query_chairman(retry_prompt, tier="tier1", clean_response=False)
-                candidate_sql2 = _clean_sql_response(raw_sql2)
-                result2 = self.execute_readonly_sql(candidate_sql2)
-                return {
-                    "status": "success",
-                    "sql": candidate_sql2,
-                    "result": result2,
-                    "columns": result2.get("columns", []),
-                    "rows": result2.get("rows", []),
-                    "row_count": result2.get("row_count", 0),
-                    "execution_ms": result2.get("execution_ms", 0),
-                    "question": question,
-                    "retried": True
-                }
-        except Exception as e:
-            logger.error(f"NL2SQL failed: {e}")
-            return {
-                "status": "error",
-                "error": str(e),
-                "sql": candidate_sql,
-                "question": question
-            }
+                    raw_sql2 = query_chairman(retry_prompt, tier=tier_name, clean_response=False)
+                    candidate_sql2 = _clean_sql_response(raw_sql2)
+                    result2 = self.execute_readonly_sql(candidate_sql2)
+                    return {
+                        "status": "success",
+                        "sql": candidate_sql2,
+                        "result": result2,
+                        "columns": result2.get("columns", []),
+                        "rows": result2.get("rows", []),
+                        "row_count": result2.get("row_count", 0),
+                        "execution_ms": result2.get("execution_ms", 0),
+                        "question": question,
+                        "retried": True
+                    }
+            except Exception as e:
+                last_err = e
+                logger.warning(f"NL2SQL {tier_name} failed: {e}")
+        logger.error(f"NL2SQL failed: {last_err}")
+        return {
+            "status": "error",
+            "error": str(last_err or "NL2SQL failed"),
+            "sql": candidate_sql,
+            "question": question
+        }
 
     # ═══════════════════════════════════════════
     # Multi-Format Export (Excel .xlsx & Branded PDF)

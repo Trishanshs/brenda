@@ -176,24 +176,41 @@ def test_taint_propagation_and_multi_artifact_drawer(client: TestClient):
     graph = {
         "nodes": [
             {"id": "1", "type": "trigger_manual", "x": 80, "y": 100, "params": {"input": "A"}},
-            {"id": "2", "type": "draft_create", "x": 260, "y": 100, "params": {"title": "Doc One", "content": "One", "auto_run": True}},
-            {"id": "3", "type": "draft_create", "x": 440, "y": 100, "params": {"title": "Doc Two", "content": "Two", "auto_run": True}},
+            {"id": "2", "type": "draft_create", "x": 260, "y": 100, "params": {"title": "Doc One", "content": "One"}},
+            {"id": "3", "type": "draft_create", "x": 440, "y": 100, "params": {"title": "Doc Two", "content": "Two"}},
         ],
         "edges": [{"from": "1", "to": "2"}, {"from": "2", "to": "3"}],
     }
     wf = client.post("/api/dag/workflows", json={"name": "Multi Art Agent", "graph": graph}).json()["workflow"]
     rt = get_runtime()
-    run = rt.dag.execute(graph, workflow_id=wf["id"], initial_tainted=True, initial_taint_reason="web_fetch")
+    run = rt.dag.execute(graph, workflow_id=wf["id"])
     assert run["status"] == "completed"
 
     arts_res = client.get(f"/api/dag/runs/{run['run_id']}/artifacts")
     assert arts_res.status_code == 200
     arts = arts_res.json()["artifacts"]
     assert len(arts) == 2
-    assert all(a["taint_level"] == "tainted" for a in arts)
+    assert all(a["taint_level"] == "clean" for a in arts)
 
     sheet = client.get(f"/api/sovereign/tables/{int(wf['ledger_sheet_id'])}/data").json()
     col_names = [c["name"] for c in sheet["columns"]]
     row_map = dict(zip(col_names, sheet["data"][0]))
     assert "(+1 more)" in row_map["draft_link"]
-    assert row_map["taint_level"] == "tainted"
+    assert row_map["taint_level"] == "clean"
+
+
+def test_auto_run_blocked_on_tainted_dag(client: TestClient):
+    import pytest
+
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "x": 80, "y": 100, "params": {"input": "A"}},
+            {"id": "2", "type": "draft_create", "x": 260, "y": 100, "params": {"title": "Tainted Doc", "content": "Blocked", "auto_run": True}},
+        ],
+        "edges": [{"from": "1", "to": "2"}],
+    }
+    wf = client.post("/api/dag/workflows", json={"name": "Tainted AutoRun Agent", "graph": graph}).json()["workflow"]
+    rt = get_runtime()
+    with pytest.raises(PermissionError, match="without a human_gate"):
+        rt.dag.execute(graph, workflow_id=wf["id"], initial_tainted=True, initial_taint_reason="web_fetch")
+    assert not any(d["title"] == "Tainted Doc" for d in rt.db.list_docs())
