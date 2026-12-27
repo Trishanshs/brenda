@@ -541,8 +541,6 @@ class LocalReranker:
 
     @staticmethod
     def _resolve_local_path(repo_id: str, local_dirname: str) -> str:
-        from pathlib import Path
-
         env_path = os.environ.get("BRENDA_RERANK_MODEL_PATH", "").strip()
         if env_path and os.path.exists(env_path):
             return env_path

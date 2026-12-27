@@ -1,8 +1,6 @@
 """Tier 2 API: Public Tunnel (bore.pub) Router."""
 from __future__ import annotations
 
-import os
-
 from fastapi import APIRouter, HTTPException
 
 from api.schemas import StrictModel
