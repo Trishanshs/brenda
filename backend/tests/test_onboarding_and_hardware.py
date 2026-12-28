@@ -55,7 +55,7 @@ def test_hardware_profiler_tiers_and_persistence(tmp_path: Path, isolated_runtim
         models_dir=tmp_path / "models",
         profile_path=prof_path,
         override_ram_gb=16.0,
-        override_vram_gb=16.0,
+        override_vram_gb=8.0,
     )
     assert p16["hardware"]["profile_class"] == "standard_16gb"
     assert p16["policy"]["max_chat_tokens"] == 16384
@@ -216,7 +216,7 @@ def test_sequential_disk_guard_skips_tier3_on_low_disk(tmp_path: Path):
         models_dir=tmp_path / "models",
         profile_path=tmp_path / "hw_disk.json",
         override_ram_gb=16.0,
-        override_vram_gb=16.0,
+        override_vram_gb=8.0,
         override_free_disk_gb=10.5,
     )
     assert plan["tiers"]["tier_1"]["status"] == "queued"

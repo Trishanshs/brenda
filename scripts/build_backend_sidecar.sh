@@ -25,7 +25,14 @@ mkdir -p "$OUT_DIR" "$WORK_DIR"
 
 DATA_SEP=":"
 case "$(uname -s)" in
-  MINGW*|MSYS*|CYGWIN*) DATA_SEP=";" ;;
+  MINGW*|MSYS*|CYGWIN*)
+    DATA_SEP=";"
+    ROOT_DIR="$(cygpath -m "$ROOT_DIR")"
+    BACKEND_DIR="$ROOT_DIR/backend"
+    OUT_DIR="$ROOT_DIR/desktop/src-tauri/resources/brenda-backend"
+    WORK_DIR="$ROOT_DIR/build/pyinstaller-backend"
+    export MSYS_NO_PATHCONV=1
+    ;;
 esac
 
 "$PYTHON_BIN" -m PyInstaller \
