@@ -1023,6 +1023,9 @@ class DAGExecutor:
             if prev:
                 context = dict(prev["state"].get("node_results", {}))
                 trace = list(prev["state"].get("trace", []))
+                if isinstance(prev["state"].get("inputs"), dict):
+                    for k, v in prev["state"]["inputs"].items():
+                        pl.setdefault(k, v)
                 dag_tainted = False  # Human gate approved resumption
                 if prev.get("status") in ("interrupted", "unknown_outcome"):
                     skip_completed_on_resume = True
@@ -1158,6 +1161,11 @@ class DAGExecutor:
                         params["sub_node_params"] = deferred_sub
                     else:
                         params = self.resolve_template(raw_params, context, pl, strict=True)
+                    if ntype == "brain_ingest_url":
+                        m = re.fullmatch(r"\s*\{\{\s*node\.([^.\s]+)\.text\s*\}\}\s*", str(raw_params.get("url") or ""))
+                        if m and isinstance(context.get(m.group(1)), dict) and context[m.group(1)].get("url"):
+                            src_node = context[m.group(1)]
+                            params = {**params, "url": str(src_node["url"]), "_prefetched_text": str(src_node.get("text") or "")}
                     if ntype == "human_gate" and resume_from_node != nid:
                         duration_ms = round((time.monotonic() - t0) * 1000)
                         context[nid] = {"status": "awaiting_approval", "prompt": params.get("prompt", "Approve step?")}
@@ -2070,7 +2078,8 @@ class DAGExecutor:
             from core.web_fetch import fetch_public_text
 
             url = str(params.get("url") or "")
-            txt = fetch_public_text(url, max_chars=4000)
+            prefetched = params.get("_prefetched_text")
+            txt = str(prefetched)[:4000] if prefetched is not None else fetch_public_text(url, max_chars=4000)
             chunks = chunk_text(txt)
             doc = self.db.add_brain_document(title=url, source=f"web:{url}", sha256=hashlib.sha256(txt.encode()).hexdigest(), chunks=chunks) if self.db else {}
             return {"document": doc, "text": f"Ingested {url}"}

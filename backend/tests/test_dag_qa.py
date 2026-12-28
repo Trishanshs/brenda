@@ -1342,5 +1342,36 @@ def test_execute_seeds_input_schema_defaults() -> None:
     assert res_override["node_results"]["2"]["text"] == "https://override.org"
 
 
+def test_resume_brain_ingest_url_from_web_fetch_text_and_inputs(db: SovereignDB) -> None:
+    ex = DAGExecutor(db=db)
+    graph = {
+        "nodes": [
+            {"id": "1", "type": "trigger_manual", "params": {"input_schema": [{"name": "url", "type": "url"}]}},
+            {"id": "2", "type": "web_fetch", "params": {"url": "{{ node.1.input.url }}"}},
+            {"id": "3", "type": "human_gate", "params": {"prompt": "Approve?"}},
+            {"id": "4", "type": "brain_ingest_url", "params": {"url": "{{ node.2.text }}"}},
+            {"id": "5", "type": "output", "params": {"text": "{{ url }}"}},
+        ],
+        "edges": [
+            {"source": "1", "target": "2"},
+            {"source": "2", "target": "3"},
+            {"source": "3", "target": "4"},
+            {"source": "4", "target": "5"},
+        ],
+    }
+    with patch(
+        "core.web_fetch.fetch_public_article",
+        return_value={"url": "https://example.org", "title": "Ex", "status_code": 200, "raw_chars": 11, "truncated": False, "text": "hello world"},
+    ):
+        paused = ex.execute(graph, workflow_id="wf_bi", payload={"url": "https://example.org"}, run_id="run_bi_1")
+    assert paused["status"] == "awaiting_approval"
+
+    resumed = ex.execute(graph, workflow_id="wf_bi", run_id="run_bi_1", resume_from_node="3")
+    assert resumed["status"] == "completed"
+    assert resumed["node_results"]["4"]["text"] == "Ingested https://example.org"
+    assert resumed["node_results"]["5"]["text"] == "https://example.org"
+
+
+
 
 
