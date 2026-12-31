@@ -177,6 +177,8 @@ def test_chat_stream_hackernews_routes_to_web_before_nl(monkeypatch):
         return {"content": "Detailed Tier 2 summary: Show HN: Local AI", "model": "reasoner.gguf"}
 
     rt = get_runtime()
+    # The page is faked, so don't let the SSRF guard do a real DNS lookup.
+    monkeypatch.setattr("core.web_fetch.validate_public_url", lambda url, **kw: url)
     monkeypatch.setattr(chat_mod, "fetch_public_page", _fake_page)
     monkeypatch.setattr(chat_mod, "fetch_public_text", _fake_fetch)
     monkeypatch.setattr(rt.reasoner_llm, "chat", _fake_reasoner_chat)
@@ -210,6 +212,11 @@ def test_tier6_unloads_reranker_and_refuses_low_memory(monkeypatch):
     ok, _, pressure = mgr.check_free_memory(min_free_gb=1.0)
     assert pressure == 4
     assert ok is False
+
+    # Get past the <= 8 GB risk gate so this checks memory pressure on any host.
+    from runtime import get_runtime
+
+    monkeypatch.setattr(get_runtime().model_manager, "is_tier6_allowed", lambda: True)
 
     app = create_app()
     client = TestClient(app)
