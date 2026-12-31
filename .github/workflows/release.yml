@@ -48,16 +48,6 @@ jobs:
           pip install -r backend/requirements.txt
           bash scripts/build_backend_sidecar.sh
 
-      - name: Inject Tier 1 & Tier 4 GGUF weights
-        shell: bash
-        env:
-          TIER1_URL: https://huggingface.co/trishansh/brenda-operator-1.5b-4bit/resolve/main/brenda-operator-1.5b-q4_k_m.gguf
-          TIER4_URL: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_M.gguf
-        run: |
-          mkdir -p desktop/src-tauri/resources/models
-          curl -fL "$TIER1_URL" -o desktop/src-tauri/resources/models/brenda-operator-1.5b-4bit.gguf
-          curl -fL "$TIER4_URL" -o desktop/src-tauri/resources/models/nomic-embed-text-v1.5-Q4_K_M.gguf
-
       - name: Verify required bundled resources
         shell: bash
         run: |
@@ -66,8 +56,6 @@ jobs:
             ext=".exe"
           fi
           required=(
-            "desktop/src-tauri/resources/models/brenda-operator-1.5b-4bit.gguf"
-            "desktop/src-tauri/resources/models/nomic-embed-text-v1.5-Q4_K_M.gguf"
             "desktop/src-tauri/resources/brenda-backend/brenda-backend${ext}"
             "desktop/src-tauri/resources/brenda_llm/llama-server${ext}"
           )
@@ -86,7 +74,7 @@ jobs:
           projectPath: desktop
           tagName: v__VERSION__
           releaseName: "Brenda v__VERSION__"
-          releaseBody: "Zero-friction local-first Brenda desktop installers (.dmg, .msi, .AppImage)."
+          releaseBody: "Local-first Brenda desktop installers (.dmg, .msi, .AppImage). Models download on first launch."
           releaseDraft: true
           prerelease: false
 

@@ -28,7 +28,6 @@
     "active": true,
     "targets": ["app", "dmg", "msi", "appimage"],
     "resources": {
-      "resources/models/*": "resources/models/",
       "resources/brenda_llm/*": "resources/brenda_llm/",
       "resources/brenda-backend": "resources/brenda-backend"
     },
