@@ -1,5 +1,11 @@
 name: Brenda Release
 
+# Push a tag like v1.0.5 -> builds the Mac app and prepares a DRAFT release with Brenda.dmg.
+# Run manually          -> builds and checks the app only; nothing is released.
+#
+# The site and README download from releases/latest/download/Brenda.dmg, so every
+# published release must contain a file with exactly that name.
+
 on:
   push:
     tags:
@@ -9,81 +15,109 @@ on:
 permissions:
   contents: write
 
-jobs:
-  release-desktop:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-latest
-            target: aarch64-apple-darwin
-          - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
-    runs-on: ${{ matrix.os }}
+jobs:
+  # Apple Silicon only: the bundled llama-server and its .dylib files are macOS arm64 binaries.
+  release-macos:
+    runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - name: Use the tag as the app version
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag must look like v1.2.3, got $GITHUB_REF_NAME"
+            exit 1
+          fi
+          VERSION="$VERSION" python3 - <<'PY'
+          import json, os
+          path = "desktop/src-tauri/tauri.conf.json"
+          with open(path) as f:
+              conf = json.load(f)
+          conf["version"] = os.environ["VERSION"]
+          with open(path, "w") as f:
+              json.dump(conf, f, indent=2)
+          PY
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Linux Tauri dependencies
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Build standalone backend sidecar
-        shell: bash
         run: |
           python -m pip install --upgrade pip
           pip install -r backend/requirements.txt
           bash scripts/build_backend_sidecar.sh
 
-      - name: Verify required bundled resources
-        shell: bash
-        run: |
-          ext=""
-          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
-            ext=".exe"
-          fi
-          required=(
-            "desktop/src-tauri/resources/brenda-backend/brenda-backend${ext}"
-            "desktop/src-tauri/resources/brenda_llm/llama-server${ext}"
-          )
-          for path in "${required[@]}"; do
-            if [ ! -s "$path" ]; then
-              echo "ERROR: Missing or empty required resource: $path" >&2
-              exit 1
-            fi
-          done
-
-      - name: Build Tauri Installer
-        uses: tauri-apps/tauri-action@v0
+      - name: Build app and DMG
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          projectPath: desktop
-          tagName: v__VERSION__
-          releaseName: "Brenda v__VERSION__"
-          releaseBody: "Local-first Brenda desktop installers (.dmg, .msi, .AppImage). Models download on first launch."
-          releaseDraft: true
-          prerelease: false
-
-      - name: Ad-hoc sign macOS bundle & print SHA-256 checksums
-        if: matrix.os == 'macos-latest'
-        shell: bash
+          # "-" is ad-hoc signing. It has to happen before the DMG is made, not after.
+          APPLE_SIGNING_IDENTITY: "-"
         run: |
-          APP_PATH="desktop/src-tauri/target/release/bundle/macos/Brenda.app"
-          if [ -d "$APP_PATH" ] && [ -z "${APPLE_SIGNING_IDENTITY:-}" ]; then
-            codesign --deep --force --sign - "$APP_PATH"
+          npm install --global @tauri-apps/cli@2
+          cd desktop
+          tauri build --bundles app,dmg
+
+      - name: Check the DMG
+        run: |
+          mkdir -p out
+          DMGS=(desktop/src-tauri/target/release/bundle/dmg/*.dmg)
+          if [ "${#DMGS[@]}" -ne 1 ]; then
+            echo "::error::Expected one DMG, found ${#DMGS[@]}"
+            exit 1
           fi
-          find desktop/src-tauri/target -maxdepth 5 -name "*.dmg" -exec shasum -a 256 {} + | tee SHA256SUMS.txt
+          cp "${DMGS[0]}" out/Brenda.dmg
+
+          # The app is about 180 MB. Around 1.8 GB means model weights were bundled by mistake.
+          SIZE_MB=$(( $(stat -f%z out/Brenda.dmg) / 1000000 ))
+          echo "Brenda.dmg is ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -lt 100 ] || [ "$SIZE_MB" -gt 250 ]; then
+            echo "::error::Brenda.dmg is ${SIZE_MB} MB, expected 100-250 MB"
+            exit 1
+          fi
+
+          MOUNT="$RUNNER_TEMP/brenda-dmg"
+          hdiutil attach out/Brenda.dmg -nobrowse -readonly -mountpoint "$MOUNT"
+          trap 'hdiutil detach "$MOUNT" -force' EXIT
+          APP="$MOUNT/Brenda.app"
+          codesign --verify --strict --verbose=2 "$APP"
+          test -x "$APP/Contents/Resources/resources/brenda-backend/brenda-backend"
+          "$APP/Contents/Resources/resources/brenda_llm/llama-server" --version
+          if find "$APP" -name '*.gguf' | grep -q .; then
+            echo "::error::Model weights are inside the app"
+            exit 1
+          fi
+          (cd out && shasum -a 256 Brenda.dmg | tee SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Brenda-dmg
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Prepare draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA="$(cut -d' ' -f1 out/SHA256SUMS.txt)"
+          {
+            echo "Apple Silicon, macOS 14+. Not notarized. Models download on first launch."
+            echo
+            echo "SHA-256 of Brenda.dmg: \`$SHA\`"
+          } > notes.md
+          # Stays a draft until someone publishes it, so the live download never breaks mid-build.
+          # Re-running a tag that is already released fails here instead of overwriting its files.
+          gh release create "$GITHUB_REF_NAME" out/Brenda.dmg out/SHA256SUMS.txt \
+            --draft --verify-tag --title "Brenda $GITHUB_REF_NAME" --notes-file notes.md

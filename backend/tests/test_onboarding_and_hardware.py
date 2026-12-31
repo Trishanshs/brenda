@@ -32,7 +32,10 @@ def isolated_runtime(tmp_path: Path, monkeypatch):
     return rt
 
 
-def test_hardware_profiler_tiers_and_persistence(tmp_path: Path, isolated_runtime):
+def test_hardware_profiler_tiers_and_persistence(tmp_path: Path, isolated_runtime, monkeypatch):
+    # These expectations describe Apple Silicon unified memory; pin the host so CI on Linux agrees.
+    monkeypatch.setattr("core.hardware_profiler.platform.system", lambda: "Darwin")
+    monkeypatch.setattr("core.hardware_profiler.platform.machine", lambda: "arm64")
     prof_path = tmp_path / "hw.json"
     p8 = HardwareProfiler.scan(
         models_dir=tmp_path / "models",
