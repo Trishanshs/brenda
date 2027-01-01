@@ -14,17 +14,31 @@ def raw_chat_completion(
     clean_response: bool = True,
     temperature: float = 0.7,
     max_tokens: int = 4096,
+    response_format: Optional[Dict[str, Any]] = None,
+    seed: Optional[int] = None,
 ) -> str:
     """Route chat completions to Brenda's LocalLLMClient (coder_llm for tier2/3, llm for tier1)."""
     rt = get_runtime()
     client = rt.llm if tier == "tier1" else rt.coder_llm
     try:
-        res = client.chat(messages, temperature=temperature, max_tokens=max_tokens)
+        res = client.chat(
+            messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            response_format=response_format,
+            seed=seed,
+        )
         return res.get("content") or ""
     except Exception:
         # Fallback to primary llm if coder_llm fails
         if client is not rt.llm:
-            res = rt.llm.chat(messages, temperature=temperature, max_tokens=max_tokens)
+            res = rt.llm.chat(
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                response_format=response_format,
+                seed=seed,
+            )
             return res.get("content") or ""
         raise
 

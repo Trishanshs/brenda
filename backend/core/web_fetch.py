@@ -140,12 +140,8 @@ def _clean_html_text(raw: str, max_chars: int, *, prefer_main: bool = False) -> 
         if len(para_text) >= 120:
             return para_text[:max_chars]
     source = _NOISE_TAG_RE.sub(" ", source)
+    source = _WIKI_TABLE_RE.sub(" ", source)
     source = _SUP_REF_RE.sub("", source)
-    # Try stripping data/infobox tables first; fall back to keeping them for table-layout pages (e.g. paulgraham.com)
-    no_tbl = _TABLE_RE.sub(" ", source)
-    text_no_tbl = unescape(_WS_RE.sub(" ", _MW_TPL_RE.sub(" ", _TAG_RE.sub(" ", no_tbl)))).strip()
-    if len(text_no_tbl) >= 120:
-        return text_no_tbl[:max_chars]
     text = unescape(_WS_RE.sub(" ", _MW_TPL_RE.sub(" ", _TAG_RE.sub(" ", source)))).strip()
     return text[:max_chars]
 

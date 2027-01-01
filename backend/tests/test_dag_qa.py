@@ -303,6 +303,23 @@ def test_web_fetch_drops_infobox_and_nav_tables() -> None:
     assert "self-contained, embedded relational database engine" in art["text"]
 
 
+def test_web_fetch_preserves_table_layout_pages() -> None:
+    html = (
+        "<html><title>Hacker News</title><body>"
+        "<div>Consider applying for YC's batch! Applications are open till February 22. "
+        "Guidelines | FAQ | Lists | API | Security | Legal | Apply to YC | Contact</div>"
+        "<table><tr><td>1. Linux man-pages are no longer maintained (lwn.net)</td></tr>"
+        "<tr><td>125 points by LawnGnome 42 minutes ago | 57 comments</td></tr></table>"
+        "</body></html>"
+    )
+    with patch("core.web_fetch.validate_public_url", side_effect=lambda u, **kw: u), patch(
+        "core.web_fetch.httpx.Client", return_value=_mock_httpx_response(200, html)
+    ):
+        art = fetch_public_article("https://news.ycombinator.com")
+    assert "Linux man-pages are no longer maintained" in art["text"]
+    assert "125 points by LawnGnome" in art["text"]
+
+
 def test_platform_captions_validation_rules() -> None:
     from core.dag_executor import _parse_captions_json
 

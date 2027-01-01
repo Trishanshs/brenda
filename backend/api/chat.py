@@ -620,7 +620,7 @@ async def stream_chat(req: ChatMessageRequest, request: Request, rt: BrendaRunti
             yield f"data: <!-- telemetry:{json.dumps({'status': 'Freeing memory (unloading other models)...'})} -->\n\n"
             job = None
             last_step = None
-            for _ in range(400):
+            for _ in range(1200):
                 job = eng.get_job(job_id)
                 if job and job.step and job.step != last_step:
                     last_step = job.step
@@ -636,7 +636,11 @@ async def stream_chat(req: ChatMessageRequest, request: Request, rt: BrendaRunti
                 msg_txt = f"Generated with **{model_name}**\n> {enhanced}"
                 yield f"data: {json.dumps({'token': msg_txt, 'session_id': req.session_id})}\n\n"
             else:
-                err = (job.error if job and job.error else "Image generation did not complete.")
+                err = (
+                    job.error
+                    if job and job.error
+                    else "Timed out waiting for image generation after 600s (job still running)."
+                )
                 yield f"data: {json.dumps({'token': f'Image generation failed: {err}', 'session_id': req.session_id})}\n\n"
             yield "data: [DONE]\n\n"
             return

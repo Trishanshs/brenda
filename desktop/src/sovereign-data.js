@@ -1996,6 +1996,10 @@
     const finalQuery = raw.toLowerCase().startsWith('@ledger') ? raw : `@ledger ${raw}`;
 
     const replyEl = appendAskMsg('Thinking…', false);
+    if (replyEl && typeof window.createPixelThinkEl === 'function') {
+      replyEl.textContent = '';
+      replyEl.appendChild(window.createPixelThinkEl('Thinking…').wrap);
+    }
     let fullText = '';
 
     try {

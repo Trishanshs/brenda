@@ -1,6 +1,6 @@
 [package]
 name = "brenda"
-version = "1.0.1"
+version = "1.0.0"
 description = "Brenda — Local-First Sovereign AI Workspace"
 license = "MIT"
 authors = ["Brenda Contributors"]

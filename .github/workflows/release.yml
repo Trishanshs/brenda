@@ -97,6 +97,24 @@ jobs:
             echo "::error::Model weights are inside the app"
             exit 1
           fi
+          # Start the packaged backend from the read-only DMG and wait for it to answer.
+          LOG="$RUNNER_TEMP/backend.log"
+          BRENDA_HOME="$RUNNER_TEMP/brenda-home" BRENDA_PORT=18999 \
+            "$APP/Contents/Resources/resources/brenda-backend/brenda-backend" > "$LOG" 2>&1 &
+          BACKEND_PID=$!
+          HEALTHY=""
+          for _ in $(seq 90); do
+            if curl -fsS http://127.0.0.1:18999/health; then HEALTHY=1; break; fi
+            kill -0 "$BACKEND_PID" 2>/dev/null || break
+            sleep 1
+          done
+          kill "$BACKEND_PID" 2>/dev/null || true
+          wait "$BACKEND_PID" 2>/dev/null || true
+          if [ -z "$HEALTHY" ]; then
+            tail -60 "$LOG"
+            echo "::error::The packaged backend did not start"
+            exit 1
+          fi
           (cd out && shasum -a 256 Brenda.dmg | tee SHA256SUMS.txt)
 
       - uses: actions/upload-artifact@v5

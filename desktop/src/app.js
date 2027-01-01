@@ -2149,6 +2149,25 @@ function renderCitationRail(containerEl, mdEl, sources) {
   containerEl.appendChild(rail);
 }
 
+function createPixelThinkEl(label = "Thinking...") {
+  const wrap = document.createElement("div");
+  wrap.className = "pixel-think";
+  const grid = document.createElement("span");
+  grid.className = "pixel-think-grid";
+  grid.setAttribute("aria-hidden", "true");
+  [0, 1, 2, 1, 2, 3, 2, 3, 4].forEach((v) => {
+    const cell = document.createElement("i");
+    cell.style.animationDelay = `${(v * 0.12).toFixed(2)}s`;
+    grid.appendChild(cell);
+  });
+  const text = document.createElement("span");
+  text.className = "pixel-think-label";
+  text.textContent = label;
+  wrap.append(grid, text);
+  return { wrap, setLabel: (s) => { text.textContent = s; } };
+}
+window.createPixelThinkEl = createPixelThinkEl;
+
 function appendChatMessage(role, text, proposal = null, persist = true, sources = null) {
   chatEmpty.classList.add("hidden");
   chatMsgsBox.classList.remove("hidden");
@@ -2519,11 +2538,13 @@ async function sendChat(overrideMsg = null) {
   appendChatMessage("user", msg);
   chatHistory.push({ role: "user", content: msg });
 
-  const assistantDiv = appendChatMessage("assistant", "Thinking...", null, false);
+  const assistantDiv = appendChatMessage("assistant", "", null, false);
   const textEl = document.createElement("div");
   textEl.className = "chat-md";
+  const thinking = createPixelThinkEl("Thinking...");
   assistantDiv.textContent = "";
   assistantDiv.appendChild(textEl);
+  textEl.appendChild(thinking.wrap);
   let fullReply = "";
   let toolSources = null;
   let imageAssetUrl = null;
@@ -2584,7 +2605,7 @@ async function sendChat(overrideMsg = null) {
                 if (t.status && /queued|freeing memory|hibernating|synthesizing/i.test(t.status)) {
                   ensureImageCard().setPhase(t.status);
                 } else if (t.status) {
-                  textEl.textContent = t.status;
+                  thinking.setLabel(t.status);
                 }
               } catch {}
             }
