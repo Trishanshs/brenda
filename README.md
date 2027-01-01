@@ -13,7 +13,7 @@ See the source passages, and approve chat edits before they're saved.
 
 ### [Download for Apple Silicon](https://github.com/Trishanshs/brenda/releases/latest/download/Brenda.dmg)
 
-170 MB app · about 1.75 GB of models on first run · macOS 14+ · free beta
+175 MB app · about 1.75 GB of models on first run · macOS 14+ · free beta
 
 [![CI](https://github.com/Trishanshs/brenda/actions/workflows/ci.yml/badge.svg)](https://github.com/Trishanshs/brenda/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/release-v1.0.0-1b1b19)](https://github.com/Trishanshs/brenda/releases/tag/v1.0.0)
@@ -137,7 +137,7 @@ Check answers against the cited passages, especially for CSV files.
    shasum -a 256 ~/Downloads/Brenda.dmg
    ```
    ```text
-   2f0e868057a9da78b2ee3239c349ab4c40035b6ad1535f0424852ab33559afd9
+   ccc3857bf1b6237841488fba4993f3cd2b6c5fc3a9e6b42b0196d64fa35851f7
    ```
 3. Drag **Brenda** into **Applications** and open it.
 
