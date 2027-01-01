@@ -132,6 +132,13 @@ def _classify_pdf_heading(line: str, font_size: float, is_bold: bool, body_size:
 
 
 def parse_pdf_bytes(raw_bytes: bytes) -> Tuple[List[Dict[str, Any]], int]:
+    """Parse PDF bytes in an isolated single-worker process with timeout and crash recovery."""
+    from core.pdf_worker import parse_pdf_bytes_isolated
+
+    return parse_pdf_bytes_isolated(raw_bytes)
+
+
+def _parse_pdf_bytes_direct(raw_bytes: bytes) -> Tuple[List[Dict[str, Any]], int]:
     from collections import Counter
     from pypdf import PdfReader
 

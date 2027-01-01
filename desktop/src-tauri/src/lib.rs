@@ -1,13 +1,18 @@
 use std::net::{SocketAddr, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_opener::OpenerExt;
+
+const MAX_BACKEND_RESTARTS: u32 = 3;
 
 static SESSION_TOKEN: OnceLock<String> = OnceLock::new();
 static BACKEND_CHILD: Mutex<Option<Child>> = Mutex::new(None);
+static BACKEND_STOPPING: AtomicBool = AtomicBool::new(false);
+static BACKEND_ERROR: Mutex<Option<String>> = Mutex::new(None);
 static EMBED_CHILD: Mutex<Option<Child>> = Mutex::new(None);
 static REASONER_CHILD: Mutex<Option<Child>> = Mutex::new(None);
 static SITE_BUILDER_CHILDREN: Mutex<Vec<Child>> = Mutex::new(Vec::new());
@@ -184,6 +189,66 @@ fn start_backend_sidecar(app: &AppHandle) {
             *guard = Some(proc_child);
         }
     }
+}
+
+fn spawn_backend_watchdog(app: AppHandle) {
+    std::thread::spawn(move || {
+        let mut restarts: u32 = 0;
+        loop {
+            std::thread::sleep(Duration::from_secs(1));
+            if BACKEND_STOPPING.load(Ordering::Relaxed) {
+                break;
+            }
+            let exited = {
+                let mut guard = match BACKEND_CHILD.lock() {
+                    Ok(g) => g,
+                    Err(_) => break,
+                };
+                match guard.as_mut() {
+                    Some(child) => match child.try_wait() {
+                        Ok(Some(status)) => {
+                            *guard = None;
+                            Some(format!("{}", status))
+                        }
+                        Ok(None) => None,
+                        Err(e) => {
+                            *guard = None;
+                            Some(format!("wait error: {}", e))
+                        }
+                    },
+                    None => None,
+                }
+            };
+            if let Some(status_str) = exited {
+                if BACKEND_STOPPING.load(Ordering::Relaxed) {
+                    break;
+                }
+                if restarts < MAX_BACKEND_RESTARTS {
+                    restarts += 1;
+                    eprintln!(
+                        "brenda-backend exited unexpectedly ({}); restarting ({}/{})",
+                        status_str, restarts, MAX_BACKEND_RESTARTS
+                    );
+                    let _ = app.emit(
+                        "backend-restarting",
+                        format!("Backend crashed ({}); restarting ({}/{})...", status_str, restarts, MAX_BACKEND_RESTARTS),
+                    );
+                    start_backend_sidecar(&app);
+                } else {
+                    let msg = format!(
+                        "Brenda backend exited ({}) and could not be restarted after {} attempts. Check /tmp/brenda_backend.log for details.",
+                        status_str, MAX_BACKEND_RESTARTS
+                    );
+                    eprintln!("{}", msg);
+                    if let Ok(mut err_guard) = BACKEND_ERROR.lock() {
+                        *err_guard = Some(msg.clone());
+                    }
+                    let _ = app.emit("backend-crashed", msg);
+                    break;
+                }
+            }
+        }
+    });
 }
 
 fn bootstrap_bundled_models(app: &AppHandle) {
@@ -482,6 +547,7 @@ fn terminate_child_gracefully(mut child: Child) {
 }
 
 fn stop_backend_sidecar() {
+    BACKEND_STOPPING.store(true, Ordering::Relaxed);
     if let Ok(mut guard) = BACKEND_CHILD.lock() {
         if let Some(child) = guard.take() {
             terminate_child_gracefully(child);
@@ -515,6 +581,11 @@ fn backend_health() -> bool {
 }
 
 #[tauri::command]
+fn backend_error() -> Option<String> {
+    BACKEND_ERROR.lock().ok().and_then(|g| g.clone())
+}
+
+#[tauri::command]
 fn open_external_url(app: AppHandle, url: String) -> Result<(), String> {
     if !url.starts_with("http://") && !url.starts_with("https://") {
         return Err("Only http and https schemes are permitted".to_string());
@@ -533,6 +604,7 @@ pub fn run() {
             bootstrap_bundled_models(app.handle());
             start_embed_sidecar(app.handle());
             start_backend_sidecar(app.handle());
+            spawn_backend_watchdog(app.handle().clone());
             start_site_builder_sidecars();
             Ok(())
         })
@@ -544,6 +616,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_session_token,
             backend_health,
+            backend_error,
             open_external_url
         ])
         .run(tauri::generate_context!())

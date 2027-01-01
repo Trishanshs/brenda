@@ -333,7 +333,7 @@ function renderBrainDocs() {
       <div class="doc-footer"><span>UPDATED ${updated}</span></div>
     `;
     const previewEl = document.createElement("div");
-    const isPdf = d.has_raw_pdf ?? (d.title || "").toLowerCase().endsWith(".pdf");
+    const isPdf = (d.has_raw_pdf ?? (d.title || "").toLowerCase().endsWith(".pdf")) && !d.pdf_failed;
     if (isPdf) {
       previewEl.className = "doc-preview doc-preview-pdf";
       const img = document.createElement("img");
@@ -3670,9 +3670,47 @@ function connectDownloadStream() {
 
 initOnboardingPopover();
 
+// ── Backend Crash / Restart Listeners ────────────────────────────────────────
+function showBackendFatalError(msg) {
+  const pill = document.getElementById("health-pill");
+  if (pill) pill.textContent = "Backend Error";
+  let banner = document.getElementById("backend-fatal-banner");
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "backend-fatal-banner";
+    banner.setAttribute("role", "alert");
+    banner.style.cssText =
+      "position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:640px;" +
+      "background:#7f1d1d;color:#fef2f2;border:1px solid #ef4444;border-radius:8px;" +
+      "padding:12px 16px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,0.35);";
+    document.body.appendChild(banner);
+  }
+  banner.textContent = msg;
+}
+
+if (window.__TAURI__?.event?.listen) {
+  window.__TAURI__.event.listen("backend-restarting", (ev) => {
+    const pill = document.getElementById("health-pill");
+    if (pill) pill.textContent = "Restarting Backend…";
+    if (ev?.payload) console.warn(ev.payload);
+  });
+  window.__TAURI__.event.listen("backend-crashed", (ev) => {
+    showBackendFatalError(
+      ev?.payload || "Brenda backend stopped unexpectedly and failed to restart after 3 attempts."
+    );
+  });
+}
+
 // ── Bootstrap with Sidecar Retry ─────────────────────────────────────────────
 async function bootstrap(retries = 15) {
   for (let i = 0; i < retries; i++) {
+    if (window.__TAURI__?.core?.invoke) {
+      const fatal = await window.__TAURI__.core.invoke("backend_error").catch(() => null);
+      if (fatal) {
+        showBackendFatalError(fatal);
+        return;
+      }
+    }
     try {
       await api("/health");
       const plan = await api("/api/system/onboarding-plan").catch(() => null);

@@ -135,7 +135,7 @@ jobs:
             echo
             echo "SHA-256 of Brenda.dmg: \`$SHA\`"
           } > notes.md
-          # Stays a draft until someone publishes it, so the live download never breaks mid-build.
+          # Publish as a pre-release only (--latest=false keeps releases/latest on v1.0.0).
           # Re-running a tag that is already released fails here instead of overwriting its files.
           gh release create "$GITHUB_REF_NAME" out/Brenda.dmg out/SHA256SUMS.txt \
-            --draft --verify-tag --title "Brenda $GITHUB_REF_NAME" --notes-file notes.md
+            --prerelease --latest=false --verify-tag --title "Brenda $GITHUB_REF_NAME" --notes-file notes.md

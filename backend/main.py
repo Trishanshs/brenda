@@ -4,8 +4,14 @@ Mounts all scoped routers and enforces localhost-only CORS.
 """
 from __future__ import annotations
 
-import logging
 import os
+import sys
+
+if len(sys.argv) >= 2 and sys.argv[1] == "--pdf-worker":
+    from core.pdf_worker import worker_main
+    raise SystemExit(worker_main())
+
+import logging
 
 logging.basicConfig(
     level=logging.INFO,
@@ -85,13 +91,15 @@ def create_app() -> FastAPI:
 
         threading.Thread(target=_loop, daemon=True, name="dag-cron-scheduler").start()
         yield
+        from core.pdf_worker import shutdown_pdf_worker
+        shutdown_pdf_worker()
         if _RUNTIME is not None:
             if _RUNTIME.reasoner_manager is not None:
                 _RUNTIME.reasoner_manager.unload()
             from core.model_manager import stop_tier1_server
             stop_tier1_server()
 
-    app = FastAPI(title="Brenda Sovereign Backend", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="Brenda Sovereign Backend", version="1.0.1", lifespan=lifespan)
 
     app.add_middleware(
         CORSMiddleware,
